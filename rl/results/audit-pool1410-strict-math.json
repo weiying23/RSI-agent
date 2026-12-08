@@ -1,0 +1,43 @@
+{
+ "strong_gain": 56,
+ "format_or_mixed": 30,
+ "strict_math": 26,
+ "strict_math_ids": [
+  "efb67ec55dce2051",
+  "ea64624a16dd165a",
+  "4f7670d133aa4df0",
+  "26456294611f2111",
+  "d0746fdc6cff751e",
+  "8031f9152114a081",
+  "5553771d040f8b6c",
+  "82ece05d566e6d12",
+  "ec90c6e7dcc6cc9b",
+  "8cd3c72c86c75435",
+  "c0ecb2eb127f0ab5",
+  "ffd1e7ce330141fa",
+  "9e81288a4f39aa26",
+  "f5fc4d1a56f86e63",
+  "46b98c20c7ac851b",
+  "a84c018ed433f697",
+  "3ac79dea5bccbad7",
+  "10e8cbb1295a8075",
+  "2f2d7b9d0c2421a7",
+  "3f596ec2a530c678",
+  "78982f8fbb75e129",
+  "792b78f364a58a41",
+  "3911bc3e56d62266",
+  "03c73f431d85a824",
+  "2df8ea42147debdc",
+  "1d7afff2ce542271"
+ ],
+ "regressions": 19,
+ "templates": {
+  "percent": 2,
+  "lcm": 4,
+  "frac_addsub": 8,
+  "discount": 3,
+  "average": 1,
+  "rect_area": 1,
+  "mult_chain": 7
+ }
+}

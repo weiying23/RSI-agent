@@ -1,0 +1,68 @@
+{
+  "experiment": "generalization check: init vs v2 (GRPO literature recipe) on the FULL 1410-problem training pool",
+  "protocol": "1410 problems, avg@3, H0-core, no thinking, 768 tokens; identical to held-out protocol",
+  "motivation": "held-out delta(+11.70pp) vs full-pool delta separates memorization/exposure bonus from generalizable math gains",
+  "accuracy": {
+    "init": 0.7002369368285951,
+    "v2": 0.8304964539007093
+  },
+  "paired": {
+    "delta_pp": 13.03,
+    "ci95_pp": [
+      11.35,
+      14.73
+    ],
+    "mcnemar_p": 1.41e-18,
+    "b": 276,
+    "c": 106
+  },
+  "heldout_reference": {
+    "init": 0.6963,
+    "v2": 0.8133,
+    "delta_pp": 11.7
+  },
+  "exposure_bonus_estimate_pp": 1.33,
+  "pass_at_3": {
+    "init": 0.905,
+    "v2": 0.9433,
+    "heldout_init": 0.8956,
+    "heldout_v2": 0.9311
+  },
+  "decomposition": {
+    "delta_pp": 13.03,
+    "T": 0.0,
+    "F": 10.09,
+    "W": 2.93,
+    "note": "held-out W was +0.81pp; pool includes ~500 v2-trained problems"
+  },
+  "counts": {
+    "init": {
+      "C": 2962,
+      "T": 4,
+      "F": 510,
+      "W": 754
+    },
+    "v2": {
+      "C": 3513,
+      "T": 11,
+      "F": 9,
+      "W": 697
+    }
+  },
+  "audit": {
+    "strong_gain": 56,
+    "format_or_mixed": 30,
+    "strict_math": 26,
+    "strong_regressions": 19,
+    "strict_math_templates": {
+      "percent": 2,
+      "lcm": 4,
+      "frac_addsub": 8,
+      "discount": 3,
+      "average": 1,
+      "rect_area": 1,
+      "mult_chain": 7
+    },
+    "hand_verified": "26/26 values correct (all 7 templates); 2 responses have minor prose flaws (irreducibility claims) but values exactly equal gold"
+  }
+}

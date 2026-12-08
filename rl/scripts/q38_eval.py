@@ -29,7 +29,9 @@ def write_jsonl(path, rows):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--split', choices=['train', 'probe', 'promo', 'heldout'], required=True)
+    ap.add_argument('--split', choices=['train', 'probe', 'promo', 'heldout'], default=None)
+    ap.add_argument('--input', type=Path, default=None,
+                    help='自定义题集 jsonl（行含 messages/solution/id/template），优先于 --split；判分与生成协议不变')
     ap.add_argument('--adapter', default='')
     ap.add_argument('--model', default='/opt/models/Qwen3.8-27B-FP8')
     ap.add_argument('--model_type', default='qwen3_5')
@@ -45,7 +47,9 @@ def main():
     args = ap.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
-    if args.split == 'heldout':
+    if args.input:
+        rows = read_jsonl(args.input)
+    elif args.split == 'heldout':
         source = REPO / 'lockbox/heldout_v1.jsonl'
         actual = hashlib.sha256(source.read_bytes()).hexdigest()
         expected = (REPO / 'lockbox/heldout_v1.sha256').read_text().split()[0]
@@ -56,6 +60,8 @@ def main():
                  'solution': p['answer_frac'], 'id': p['id'], 'template': p['template']}
                 for p in problems]
     else:
+        if args.split is None:
+            ap.error('必须提供 --split 或 --input')
         name = 'train-hard' if args.split == 'train' else args.split
         rows = read_jsonl(LEARNING / f'rsi-q38/{name}.jsonl')
     input_path = args.output_dir / 'input.jsonl'
@@ -119,7 +125,7 @@ def main():
                             'mean_accuracy': sum(values) / len(values)})
     write_jsonl(args.output_dir / 'per_problem.jsonl', per_problem)
     flat = [x for rep_grades in all_grades for x in rep_grades]
-    summary = {'split': args.split, 'n': len(rows), 'reps': args.reps,
+    summary = {'split': args.split or f'custom:{args.input.name}', 'n': len(rows), 'reps': args.reps,
                'accuracy_avg_at_reps': sum(x['mean_accuracy'] for x in per_problem) / len(rows),
                'attempt_metrics': grade.summarize(flat),
                'adapter': args.adapter or None, 'model': args.model,
