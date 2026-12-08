@@ -1,0 +1,21 @@
+{
+  "protocol": "heldout 450, rep0 only; same seed across arms",
+  "accuracy": {
+    "init": 0.6244444444444445,
+    "sft": 0.6622222222222223,
+    "grpo": 0.7711111111111111
+  },
+  "sft_minus_init_pp": 3.77777777777778,
+  "grpo_minus_init_pp": 14.66666666666666,
+  "grpo_minus_sft_pp": 10.888888888888882,
+  "sft_vs_init": {
+    "better": 78,
+    "worse": 61,
+    "p": 0.17453244937059034
+  },
+  "grpo_vs_init": {
+    "better": 91,
+    "worse": 25,
+    "p": 5.313343225051396e-10
+  }
+}

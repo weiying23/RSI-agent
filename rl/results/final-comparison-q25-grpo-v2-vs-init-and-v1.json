@@ -1,0 +1,77 @@
+{
+  "experiment": "3B GRPO v2 (literature recipe: DAPO dynamic sampling + 1410-problem full pool + multi-component reward + 500 steps) vs baseline and v1",
+  "protocol": "450 held-out, avg@3, H0-core, no thinking, 768 tokens",
+  "init_accuracy": 0.6962962962962963,
+  "v1_accuracy": 0.78,
+  "v2_accuracy": 0.8133333333333334,
+  "v2_pass_at_3": 0.9311111111111111,
+  "pass_at_3_series": {
+    "init": 0.8955555555555555,
+    "v1": 0.92,
+    "v2": 0.9311111111111111
+  },
+  "v2_vs_init": {
+    "delta_pp": 11.703703703703706,
+    "ci95_pp": [
+      8.88888888888889,
+      14.592592592592593
+    ],
+    "mcnemar_rep0": {
+      "plus": 102,
+      "minus": 31,
+      "p": 4.907183565421113e-10
+    }
+  },
+  "v2_vs_v1": {
+    "delta_pp": 3.333333333333334,
+    "ci95_pp": [
+      0.8888888888888888,
+      5.777777777777778
+    ],
+    "mcnemar_rep0": {
+      "plus": 54,
+      "minus": 31,
+      "p": 0.016508822028535212
+    }
+  },
+  "decomposition": {
+    "init_to_v2": {
+      "delta_pp": 11.7,
+      "T": -0.07,
+      "F": 10.96,
+      "W": 0.81
+    },
+    "v1_to_v2": {
+      "delta_pp": 3.33,
+      "T": -0.07,
+      "F": 1.7,
+      "W": 1.7
+    }
+  },
+  "promo_768": {
+    "init": 0.6,
+    "grpo100": 0.675,
+    "grpo200": 0.6,
+    "grpo300": 0.625,
+    "grpo400": 0.775,
+    "grpo500": 0.825,
+    "selected": "checkpoint-500"
+  },
+  "parse_fail": {
+    "init": 0.1289,
+    "v1": 0.0244,
+    "v2": 0.0044
+  },
+  "training": {
+    "run_id": "20261207-041356",
+    "steps": 500,
+    "hours": 5.99,
+    "pool_correct_rate_trend": [
+      0.741,
+      0.757,
+      0.758,
+      0.77,
+      0.828
+    ]
+  }
+}

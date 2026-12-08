@@ -1,0 +1,29 @@
+{
+  "method": "per-problem paired audit init vs v2 (450 problems x 3 reps), corrected gold-detection incl. LaTeX \\frac{N}{D} forms",
+  "strong_gain_init0_v2ge2": 17,
+  "strong_gain_breakdown": {
+    "format_or_finalization_gold_appeared": 11,
+    "mixed_gold_in_minority_of_fails": 4,
+    "strict_math_never_computed_gold": 6
+  },
+  "strict_math_problem_ids": [
+    "e184c58535ab254c",
+    "27ec7b9d4b7d856a",
+    "4de61da0f3bf82ac",
+    "9772edffcbf9d842",
+    "9d80ee47bd0410cd",
+    "bd00609730e9812b"
+  ],
+  "strict_math_fix_patterns": {
+    "e184c58535ab254c(rect_area 73x107)": "init直接乘错(7771); v2分解107=100+7=>7300+511=7811",
+    "27ec7b9d4b7d856a(rect_area 63x91)": "init直接乘错(5673); v2=5733",
+    "4de61da0f3bf82ac(percent 86%)": "init小数除法有损(781.5); v2精确有理数x100/86=>66908/86=778",
+    "9772edffcbf9d842(mult_chain 11x23x29x18)": "init两大数相乘253x522算错(132726); v2小步链式253x29=7337, x18=132066",
+    "9d80ee47bd0410cd(frac_addsub)": "init约分胡乱(885/378=>49/18); v2直接用最小LCM=126得295/126免约分",
+    "bd00609730e9812b(mult_chain 14x23x18x17)": "init252x391算错(98412); v2链式322x18=5796, x17=98532"
+  },
+  "all_10_v2_solutions_hand_verified": true,
+  "regressions_strong_init3_v2le1": 8,
+  "consistency_gain_init1_2_v2_3": 113,
+  "note": "6 strict problems / 450 = 1.3pp, consistent with +0.81pp net W contribution (net of regressions/churn). No train/heldout overlap (verified earlier), so improvements are procedural, not memorization."
+}

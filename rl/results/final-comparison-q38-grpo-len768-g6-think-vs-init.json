@@ -1,0 +1,44 @@
+{
+  "experiment": "27B 768/G6 GRPO vs shared one-step-SFT initial checkpoint; thinking enabled everywhere",
+  "protocol": "450 held-out, avg@3, H0-core, enable_thinking=true, max_new_tokens=768",
+  "init_accuracy": 0.985925925925926,
+  "grpo_accuracy": 0.9888888888888889,
+  "comparison": {
+    "delta_pp": 0.2962962962962963,
+    "ci95_pp": [
+      -0.29629629629629634,
+      0.9629629629629629
+    ],
+    "mcnemar_rep0": {
+      "b_grpo1_init0": 2,
+      "c_grpo0_init1": 3,
+      "p_two_sided": 1.0
+    }
+  },
+  "init_attempt_metrics": {
+    "n": 1350,
+    "accuracy": 0.9859,
+    "mean_resp_chars": 550.2,
+    "multi_boxed_rate": 0.3163,
+    "parse_fail_rate": 0.0133,
+    "no_reasoning_rate": 0.0
+  },
+  "grpo_attempt_metrics": {
+    "n": 1350,
+    "accuracy": 0.9889,
+    "mean_resp_chars": 553.2,
+    "multi_boxed_rate": 0.3667,
+    "parse_fail_rate": 0.0104,
+    "no_reasoning_rate": 0.0
+  },
+  "init_per_rep": [
+    0.9888888888888889,
+    0.9777777777777777,
+    0.9911111111111112
+  ],
+  "grpo_per_rep": [
+    0.9866666666666667,
+    0.9888888888888889,
+    0.9911111111111112
+  ]
+}

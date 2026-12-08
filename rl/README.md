@@ -1,0 +1,77 @@
+# rl/ · GRPO 数学能力归因实验线（3×DGX Spark, 2026-12-04 ~ 12-07）
+
+> 一句话：**GRPO 提升的是数学还是格式？——先用四层归因把问题拆开，
+> 再用文献配方把数学学习真正打开。**
+
+## 背景与位置
+
+主仓（RSI 双通道回路）用单机闭环研究"权重×harness"协同进化；
+本目录是姊妹实验线：在 **3×NVIDIA GB10（DGX Spark）+ ms-swift
+PP3 三机**上，对 Qwen2.5-3B-Instruct（配 Qwen3.8-27B-FP8 参照臂）做
+GRPO 训练，研究 RLVR 收益的**归属**。评测纪律完全继承主仓
+（纪律 §4/§8）：probe/promo 做选择，held-out 450 题 avg@3 出结论，
+单一判分实现，训练池与 held-out 零重叠。
+
+## 故事线（六篇，按时间顺序）
+
+| 篇 | 内容 | 一句话结论 |
+|---|---|---|
+| [01](docs/01-truncation-accident-and-question.md) | 截断事故与问题诞生 | GRPO +10.52pp，但 81% 是格式；76% 的格式失败"其实算对了" |
+| [02](docs/02-attribution-method.md) | 四层归因方法 | C/T/F/W 分解 + 反事实基线 + pass@k + 逐题审计 |
+| [03](docs/03-grpo-v1-format-only.md) | 3B v1：768 训练 | 数学 −0.74pp、低于反事实 79.41%、pass@3 不动——**格式假提升** |
+| [04](docs/04-27b-saturation.md) | 27B 参照臂 | 98.59→98.89 不显著（p=1.0）——饱和；3B 差距是容量不是题库 |
+| [05](docs/05-literature-recipe-v2.md) | v2 文献配方 | DAPO+全池+多分量奖励+500 步：**数学 +0.81pp 转正**，pass@3 破顶 93.11% |
+| [06](docs/06-per-problem-audit.md) | 逐题审计 | 6 道严格数学改进全部手工验算通过——修复模式聚类为程序升级 |
+
+## 总结果表（450 题 held-out avg@3，协议全程一致）
+
+| 臂 | avg@3 | pass@3 | parse_fail | 数学净贡献(vs init) |
+|---|---:|---:|---:|---:|
+| init（共享一步 SFT） | 69.63% | 89.56% | 12.89% | — |
+| v1（旧配方 GRPO） | 78.00% | 92.00% | 2.44% | **−0.74pp** |
+| **v2（文献配方 GRPO）** | **81.33%** | **93.11%** | 0.44% | **+0.81pp** |
+| 27B 参照 | 98.59% | 99.33% | 1.33% | — |
+
+关键显著性：v2−init +11.70pp [8.89, 14.59] p=4.9e-10；
+v2−v1 配方效应 +3.33pp [0.89, 5.78] p=0.017（其中一半来自数学）。
+
+## 核心结论
+
+1. **格式假提升是真实现象**：旧配方 GRPO 的全部净收益可由格式合规
+   解释（甚至跑不赢"只修格式"的反事实基线 79.41%）。RLVR 报告
+   净提升前必须做格式/数学分解。
+2. **配方责任大于容量责任（3B 上）**：换用文献配方后数学学习真实
+   发生（+0.81pp、可解集合首次扩大、逐题验算确认程序级改进）。
+3. **但 RL 有天花板**：on-policy RL 只能放大采样分布，3B 的
+   pass@3=93.11% 距 27B 的 99.3% 就是容量差距，配方填不平。
+4. **归因方法本身是本线最大产出**：四层方法栈（转移分解/反事实/
+   pass@k/逐题审计）可移植到任何 RLVR 归因场景。
+
+## 目录
+
+```
+docs/         六篇时间线文档（方法+数据+结论）
+scripts/      全部可运行脚本：
+  q38_eval.py               评测 harness（与 lockbox/ 同源；held-out 唯一读方）
+  q38-rsi-reward-v1.py      二元奖励插件（v1）
+  q38-rsi-reward-v2.py      多分量奖励插件（v2：1.0/0.2/0.05/0）
+  compare_evals.py          配对 bootstrap CI + 精确 McNemar
+  analyze_transitions.py    C/T/F/W 错误转移分解
+  analyze_passk.py          pass@k 采样天花板
+  audit_math_improvement.py 逐题审计（LaTeX-aware gold 检测）
+experiments/  四个实验配置（共享 init / v1 / v2 / 27B 参照），
+              ms-swift launcher 格式（另见 multi-dgx-setup 仓库）
+results/      判定用的全部 JSON/MD 原始分析产物
+```
+
+## 复现要点
+
+- 环境：ms-swift（Megatron 后端）+ vLLM rollout 分离，三机 PP3、
+  rollout/评测只在 node2/3（node1 驱动与 FA 不兼容）。
+  工程坑全表见 `multi-dgx-setup` 仓库 `03-ms-swift三机训练.md`（40 条）。
+- 数据：frozen_academic_v1 固定题库 1500（一源五角色：probe/promo/
+  train-pool/held-out 各司其职，SHA 校验零重叠）；v2 训练池 1410 =
+  1500 − probe 50 − promo 40。
+- 判分：`rsi/grade.py` 唯一算法（继承纪律 §2）。
+- 已知遗留（v3 候选变量）：LoRA rank 8→64（与文献最大差距）、
+  G3→G8、训练池仅消耗约 49%（500 步×每步 1 题 < 1410，未跑满 epoch）。

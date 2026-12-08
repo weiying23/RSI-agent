@@ -1,0 +1,253 @@
+{
+  "protocol": "450 held-out, avg@3, max_new_tokens=384; same data as final-comparison-q25",
+  "categories": {
+    "C": "correct",
+    "T": "incorrect parse failure at 383/384 response tokens (cap/truncation proxy)",
+    "F": "incorrect parse failure below 383 tokens (mostly format/non-boxed)",
+    "W": "incorrect but parseable answer"
+  },
+  "arms": {
+    "init": {
+      "counts": {
+        "C": 872,
+        "W": 217,
+        "F": 172,
+        "T": 89
+      },
+      "accuracy": 0.6459259259259259,
+      "parse_fail_rate": 0.19333333333333333,
+      "mean_response_chars": null
+    },
+    "sft": {
+      "counts": {
+        "W": 318,
+        "C": 903,
+        "T": 67,
+        "F": 62
+      },
+      "accuracy": 0.6688888888888889,
+      "parse_fail_rate": 0.09555555555555556,
+      "mean_response_chars": null
+    },
+    "grpo": {
+      "counts": {
+        "W": 241,
+        "C": 1014,
+        "T": 68,
+        "F": 27
+      },
+      "accuracy": 0.7511111111111111,
+      "parse_fail_rate": 0.07037037037037037,
+      "mean_response_chars": null
+    }
+  },
+  "comparisons": {
+    "init_to_grpo": {
+      "transition_counts": {
+        "C->C": 764,
+        "C->T": 15,
+        "C->F": 14,
+        "C->W": 79,
+        "T->C": 33,
+        "T->T": 31,
+        "T->F": 1,
+        "T->W": 24,
+        "F->C": 129,
+        "F->T": 7,
+        "F->F": 12,
+        "F->W": 24,
+        "W->C": 88,
+        "W->T": 15,
+        "W->F": 0,
+        "W->W": 114
+      },
+      "net_correct_count": 142,
+      "delta_pp": 10.518518518518519,
+      "net_pp_contribution": {
+        "T": 1.3333333333333335,
+        "F": 8.518518518518519,
+        "W": 0.6666666666666667
+      },
+      "gross_gains_to_correct": {
+        "T": 33,
+        "F": 129,
+        "W": 88
+      },
+      "losses_from_correct": {
+        "T": 15,
+        "F": 14,
+        "W": 79
+      }
+    },
+    "sft_to_grpo": {
+      "transition_counts": {
+        "C->C": 772,
+        "C->T": 24,
+        "C->F": 20,
+        "C->W": 87,
+        "T->C": 40,
+        "T->T": 14,
+        "T->F": 1,
+        "T->W": 12,
+        "F->C": 43,
+        "F->T": 1,
+        "F->F": 3,
+        "F->W": 15,
+        "W->C": 159,
+        "W->T": 29,
+        "W->F": 3,
+        "W->W": 127
+      },
+      "net_correct_count": 111,
+      "delta_pp": 8.222222222222223,
+      "net_pp_contribution": {
+        "T": 1.1851851851851851,
+        "F": 1.7037037037037037,
+        "W": 5.333333333333334
+      },
+      "gross_gains_to_correct": {
+        "T": 40,
+        "F": 43,
+        "W": 159
+      },
+      "losses_from_correct": {
+        "T": 24,
+        "F": 20,
+        "W": 87
+      }
+    }
+  },
+  "sft_to_grpo_by_template": [
+    {
+      "template": "average",
+      "attempts": 138,
+      "sft_accuracy": 0.8043478260869565,
+      "grpo_accuracy": 0.8188405797101449,
+      "delta_pp": 1.4492753623188406,
+      "T_to_C": 0,
+      "F_to_C": 2,
+      "W_to_C": 9,
+      "C_to_T": 0,
+      "C_to_F": 0,
+      "C_to_W": 9
+    },
+    {
+      "template": "chicken_rabbit",
+      "attempts": 135,
+      "sft_accuracy": 0.9259259259259259,
+      "grpo_accuracy": 0.8592592592592593,
+      "delta_pp": -6.666666666666667,
+      "T_to_C": 0,
+      "F_to_C": 6,
+      "W_to_C": 1,
+      "C_to_T": 0,
+      "C_to_F": 16,
+      "C_to_W": 0
+    },
+    {
+      "template": "discount",
+      "attempts": 132,
+      "sft_accuracy": 0.8712121212121212,
+      "grpo_accuracy": 0.9393939393939394,
+      "delta_pp": 6.8181818181818175,
+      "T_to_C": 0,
+      "F_to_C": 2,
+      "W_to_C": 12,
+      "C_to_T": 0,
+      "C_to_F": 0,
+      "C_to_W": 5
+    },
+    {
+      "template": "frac_addsub",
+      "attempts": 135,
+      "sft_accuracy": 0.34074074074074073,
+      "grpo_accuracy": 0.3851851851851852,
+      "delta_pp": 4.444444444444445,
+      "T_to_C": 4,
+      "F_to_C": 2,
+      "W_to_C": 22,
+      "C_to_T": 15,
+      "C_to_F": 0,
+      "C_to_W": 7
+    },
+    {
+      "template": "gcd",
+      "attempts": 135,
+      "sft_accuracy": 0.6888888888888889,
+      "grpo_accuracy": 0.7777777777777778,
+      "delta_pp": 8.88888888888889,
+      "T_to_C": 7,
+      "F_to_C": 14,
+      "W_to_C": 7,
+      "C_to_T": 1,
+      "C_to_F": 4,
+      "C_to_W": 11
+    },
+    {
+      "template": "lcm",
+      "attempts": 135,
+      "sft_accuracy": 0.3925925925925926,
+      "grpo_accuracy": 0.6074074074074074,
+      "delta_pp": 21.48148148148148,
+      "T_to_C": 11,
+      "F_to_C": 2,
+      "W_to_C": 31,
+      "C_to_T": 3,
+      "C_to_F": 0,
+      "C_to_W": 12
+    },
+    {
+      "template": "mult_chain",
+      "attempts": 135,
+      "sft_accuracy": 0.5111111111111111,
+      "grpo_accuracy": 0.8148148148148148,
+      "delta_pp": 30.37037037037037,
+      "T_to_C": 14,
+      "F_to_C": 9,
+      "W_to_C": 26,
+      "C_to_T": 1,
+      "C_to_F": 0,
+      "C_to_W": 7
+    },
+    {
+      "template": "percent",
+      "attempts": 138,
+      "sft_accuracy": 0.45652173913043476,
+      "grpo_accuracy": 0.572463768115942,
+      "delta_pp": 11.594202898550725,
+      "T_to_C": 4,
+      "F_to_C": 2,
+      "W_to_C": 32,
+      "C_to_T": 4,
+      "C_to_F": 0,
+      "C_to_W": 18
+    },
+    {
+      "template": "rect_area",
+      "attempts": 135,
+      "sft_accuracy": 0.762962962962963,
+      "grpo_accuracy": 0.7777777777777778,
+      "delta_pp": 1.4814814814814816,
+      "T_to_C": 0,
+      "F_to_C": 2,
+      "W_to_C": 16,
+      "C_to_T": 0,
+      "C_to_F": 0,
+      "C_to_W": 16
+    },
+    {
+      "template": "travel",
+      "attempts": 132,
+      "sft_accuracy": 0.946969696969697,
+      "grpo_accuracy": 0.9696969696969697,
+      "delta_pp": 2.272727272727273,
+      "T_to_C": 0,
+      "F_to_C": 2,
+      "W_to_C": 3,
+      "C_to_T": 0,
+      "C_to_F": 0,
+      "C_to_W": 2
+    }
+  ],
+  "conclusion": "Relative to init, GRPO net gains are dominated by parse/format-category recovery, but not solely token truncation. Relative to SFT, most net gains come from parseable-wrong to correct transitions, so the 8.22pp improvement is not merely truncation correction. Transition analyses include stochastic churn across paired-seed generations."
+}

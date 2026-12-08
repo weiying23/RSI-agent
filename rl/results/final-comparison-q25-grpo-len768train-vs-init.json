@@ -1,0 +1,70 @@
+{
+  "experiment": "3B 768-token-trained GRPO vs shared one-step-SFT baseline; no thinking, 768 eval budget everywhere",
+  "protocol": "450 held-out, avg@3, H0-core, enable_thinking=null, max_new_tokens=768",
+  "init_accuracy": 0.6962962962962963,
+  "grpo768_accuracy": 0.78,
+  "comparison": {
+    "delta_pp": 8.37037037037037,
+    "ci95_pp": [
+      5.555555555555556,
+      11.11111111111111
+    ],
+    "mcnemar_rep0": {
+      "b_grpo1_init0": 88,
+      "c_grpo0_init1": 40,
+      "p_two_sided": 2.6629957497431587e-05
+    }
+  },
+  "decomposition": {
+    "transition_counts": {
+      "C->C": 815,
+      "W->W": 136,
+      "F->C": 144,
+      "C->W": 104,
+      "W->C": 94,
+      "F->F": 7,
+      "W->F": 5,
+      "C->F": 21,
+      "F->W": 23,
+      "W->T": 1
+    },
+    "net_correct_count": 113,
+    "delta_pp": 8.37,
+    "net_pp_contribution": {
+      "T": 0.0,
+      "F": 9.11,
+      "W": -0.74
+    }
+  },
+  "init_attempt_metrics": {
+    "n": 1350,
+    "accuracy": 0.6963,
+    "mean_resp_chars": 315.1,
+    "multi_boxed_rate": 0.0022,
+    "parse_fail_rate": 0.1289,
+    "no_reasoning_rate": 0.0
+  },
+  "grpo768_attempt_metrics": {
+    "n": 1350,
+    "accuracy": 0.78,
+    "mean_resp_chars": 318.4,
+    "multi_boxed_rate": 0.0089,
+    "parse_fail_rate": 0.0252,
+    "no_reasoning_rate": 0.0
+  },
+  "promo_768": {
+    "init": 0.6,
+    "grpo40": 0.8,
+    "grpo80": 0.8,
+    "selected": "checkpoint-80"
+  },
+  "training_diagnostics": {
+    "steps_with_grad": "44/80",
+    "mean_reward": 0.5292,
+    "zero_var_frac": 0.45,
+    "mean_completion_len": 281.5,
+    "max_completion_len_seen": 510,
+    "touches_768": "0/80"
+  },
+  "counterfactual_format_fixed_baseline": 0.7941
+}

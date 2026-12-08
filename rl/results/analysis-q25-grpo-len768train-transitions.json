@@ -1,0 +1,100 @@
+{
+  "protocol": "450 held-out, avg@3, max_new_tokens=768, no thinking; T=parse_fail且retokenize>=767 tokens",
+  "arms": {
+    "init": {
+      "counts": {
+        "C": 940,
+        "F": 174,
+        "T": 0,
+        "W": 236
+      },
+      "accuracy": 0.6963
+    },
+    "grpo384": {
+      "counts": {
+        "C": 1018,
+        "F": 49,
+        "T": 3,
+        "W": 280
+      },
+      "accuracy": 0.7541
+    },
+    "grpo768": {
+      "counts": {
+        "C": 1053,
+        "F": 33,
+        "T": 1,
+        "W": 263
+      },
+      "accuracy": 0.78
+    }
+  },
+  "comparisons": {
+    "init_to_grpo768": {
+      "transition_counts": {
+        "C->C": 815,
+        "W->W": 136,
+        "F->C": 144,
+        "C->W": 104,
+        "W->C": 94,
+        "F->F": 7,
+        "W->F": 5,
+        "C->F": 21,
+        "F->W": 23,
+        "W->T": 1
+      },
+      "net_correct_count": 113,
+      "delta_pp": 8.37,
+      "net_pp_contribution": {
+        "T": 0.0,
+        "F": 9.11,
+        "W": -0.74
+      }
+    },
+    "init_to_grpo384": {
+      "transition_counts": {
+        "C->C": 796,
+        "W->C": 94,
+        "F->C": 128,
+        "C->W": 117,
+        "C->F": 26,
+        "W->W": 133,
+        "F->F": 15,
+        "F->W": 30,
+        "C->T": 1,
+        "W->F": 8,
+        "F->T": 1,
+        "W->T": 1
+      },
+      "net_correct_count": 78,
+      "delta_pp": 5.78,
+      "net_pp_contribution": {
+        "T": -0.07,
+        "F": 7.56,
+        "W": -1.7
+      }
+    },
+    "grpo384_to_grpo768": {
+      "transition_counts": {
+        "C->C": 885,
+        "C->W": 109,
+        "W->C": 131,
+        "F->C": 37,
+        "F->W": 7,
+        "W->W": 144,
+        "F->F": 5,
+        "C->F": 24,
+        "T->W": 3,
+        "W->F": 4,
+        "W->T": 1
+      },
+      "net_correct_count": 35,
+      "delta_pp": 2.59,
+      "net_pp_contribution": {
+        "T": 0.0,
+        "F": 0.96,
+        "W": 1.63
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "scope": "warm-start: shared one-step SFT checkpoint, not raw base",
+  "protocol": "450 held-out problems, avg@3, H0-core",
+  "arms": {
+    "init": {
+      "accuracy_avg_at_3": 0.645925925925926,
+      "per_rep_accuracy": [
+        0.6244444444444445,
+        0.6444444444444445,
+        0.6688888888888889
+      ]
+    },
+    "sft": {
+      "accuracy_avg_at_3": 0.6688888888888889,
+      "per_rep_accuracy": [
+        0.6622222222222223,
+        0.6644444444444444,
+        0.68
+      ]
+    },
+    "grpo": {
+      "accuracy_avg_at_3": 0.7511111111111111,
+      "per_rep_accuracy": [
+        0.7711111111111111,
+        0.7044444444444444,
+        0.7777777777777778
+      ]
+    }
+  },
+  "comparisons": {
+    "sft-minus-init": {
+      "delta_pp": 2.2962962962962963,
+      "ci95_pp": [
+        -1.1851851851851851,
+        5.777777777777779
+      ],
+      "mcnemar_rep0": {
+        "b_arm1_init0": 78,
+        "c_arm0_init1": 61,
+        "p_two_sided": 0.17453244937059034
+      }
+    },
+    "grpo-minus-init": {
+      "delta_pp": 10.518518518518519,
+      "ci95_pp": [
+        7.703703703703704,
+        13.185185185185185
+      ],
+      "mcnemar_rep0": {
+        "b_arm1_init0": 91,
+        "c_arm0_init1": 25,
+        "p_two_sided": 5.313343225051396e-10
+      }
+    }
+  }
+}
