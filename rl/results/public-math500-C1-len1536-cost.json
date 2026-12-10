@@ -1,0 +1,26 @@
+{
+  "scope": "C1 MATH-500 three reps; tokenizer completion-token cost",
+  "arms": {
+    "768": {
+      "n": 1500,
+      "completion_tokens_total": 791268,
+      "completion_tokens_mean": 527.512,
+      "median": 525.5,
+      "p90": 768,
+      "p95": 768,
+      "max": 769,
+      "at_or_above_cap_minus_1": 383
+    },
+    "1536": {
+      "n": 1500,
+      "completion_tokens_total": 910197,
+      "completion_tokens_mean": 606.798,
+      "median": 522.0,
+      "p90": 1087,
+      "p95": 1268,
+      "max": 1536,
+      "at_or_above_cap_minus_1": 35
+    }
+  },
+  "token_increase_1536_vs_768": 0.1503017940824094
+}

@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-10",
+  "scope": "C1 MATH-500 rep0 only; 768 versus 1536 generation-token diagnostic",
+  "model": "C1 checkpoint-400",
+  "n": 500,
+  "same_evaluation_seed": true,
+  "accuracy": {
+    "tokens_768": 0.50,
+    "tokens_1536": 0.58,
+    "delta_pp": 8.0,
+    "wrong_to_correct": 78,
+    "correct_to_wrong": 38,
+    "mcnemar_rep0_exact_two_sided_p": 0.000258261024055893
+  },
+  "category_counts": {
+    "tokens_768": {"C": 250, "T": 129, "F": 15, "W": 106},
+    "tokens_1536": {"C": 290, "T": 13, "F": 1, "W": 196}
+  },
+  "transitions_768_to_1536": {
+    "C->C": 212,
+    "C->T": 1,
+    "C->W": 37,
+    "F->C": 1,
+    "F->F": 1,
+    "F->W": 13,
+    "T->C": 40,
+    "T->T": 12,
+    "T->W": 77,
+    "W->C": 37,
+    "W->W": 69
+  },
+  "net_pp_contribution": {
+    "T": 7.8,
+    "F": 0.2,
+    "W": 0.0
+  },
+  "parse_fail_rate": {
+    "tokens_768": 0.288,
+    "tokens_1536": 0.028
+  },
+  "mean_response_characters": {
+    "tokens_768": 1167.194,
+    "tokens_1536": 1369.756
+  },
+  "source_directories": {
+    "tokens_768": "node3:rsi-q38/eval/math500-q25-C1-h0core-k3",
+    "tokens_1536": "node3:rsi-q38/eval/math500-q25-C1-h0core-k3-len1536"
+  },
+  "cautions": [
+    "Single rep only; final avg@3, pass@3 and paired CI require all three reps.",
+    "Same-seed sampling is not a deterministic continuation of the truncated answer; C->W=37 and W->C=37 show bidirectional sampling changes.",
+    "No v2 1536-token control yet, so this is a C1 budget sensitivity result, not a new C1-v2 comparison.",
+    "Supplementary protocol; it does not replace the preregistered 768-token main result."
+  ]
+}

@@ -76,6 +76,8 @@ def main():
     ap.add_argument('--baseline-label', default='baseline')
     ap.add_argument('--candidate-label', default='candidate')
     ap.add_argument('--title', default='Paired evaluation')
+    ap.add_argument('--allow-generation-budget-mismatch', action='store_true',
+                    help='Allow only harness.max_new_tokens to differ; disclose both harnesses')
     ap.add_argument('--output', type=Path, required=True)
     args = ap.parse_args()
 
@@ -85,8 +87,15 @@ def main():
     assert len(baseline['inputs']) == len(candidate['inputs']) > 0
     assert [x['id'] for x in baseline['inputs']] == [x['id'] for x in candidate['inputs']]
     assert [x['messages'] for x in baseline['inputs']] == [x['messages'] for x in candidate['inputs']]
-    for key in ('harness', 'reps', 'model', 'model_type', 'template'):
+    for key in ('reps', 'model', 'model_type', 'template'):
         assert bs[key] == cs[key], (key, bs[key], cs[key])
+    if args.allow_generation_budget_mismatch:
+        bh = dict(bs['harness'])
+        ch = dict(cs['harness'])
+        assert bh.pop('max_new_tokens') != ch.pop('max_new_tokens')
+        assert bh == ch, (bh, ch)
+    else:
+        assert bs['harness'] == cs['harness'], (bs['harness'], cs['harness'])
     assert bs.get('grader', 'numeric') == cs.get('grader', 'numeric')
 
     n = len(baseline['inputs'])
@@ -110,10 +119,13 @@ def main():
         'baseline_only': pass_overlap['1->0'],
         'p_two_sided': exact_mcnemar(pass_overlap['0->1'], pass_overlap['1->0']),
     }
+    protocol = {'n': n, 'reps': bs['reps'], 'harness': bs['harness'],
+                'grader': bs.get('grader', 'numeric'), 'model': bs['model']}
+    if args.allow_generation_budget_mismatch:
+        protocol['candidate_harness'] = cs['harness']
     report = {
         'title': args.title,
-        'protocol': {'n': n, 'reps': bs['reps'], 'harness': bs['harness'],
-                     'grader': bs.get('grader', 'numeric'), 'model': bs['model']},
+        'protocol': protocol,
         'baseline': {'label': args.baseline_label, 'dir': str(args.baseline), **arm_metrics(baseline)},
         'candidate': {'label': args.candidate_label, 'dir': str(args.candidate), **arm_metrics(candidate)},
         'candidate_minus_baseline': comparison,

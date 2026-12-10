@@ -98,7 +98,7 @@ C1并非靠更多非零梯度步获胜。一个与结果一致的机制假设是
 3. C2（1.0/0.05/0）已完成训练并用promo选择checkpoint-400；当前不补450 held-out。
    1410复测完成：C2 80.24%，C1 86.43%，详见 `13-c1-multidimensional-report.md`。
 4. A组（池构成）仍未单独隔离，不能把全池贡献写成已归因事实。
-5. C1公共MATH-500和GSM8K FlashInfer结果见docs/13；GSM默认后端三轮仍在复核。
+5. C1公共MATH-500和GSM8K结果见docs/13；GSM默认后端三轮与FlashInfer独立重复均已完成。
 
 数据：`results/final-comparison-q25-C1-binary-vs-v2.json`、
 `results/final-comparison-q25-C1-binary-vs-init.json`、

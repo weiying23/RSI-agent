@@ -1,0 +1,121 @@
+{
+  "scope": "C1 GSM8K complete three-rep backend replication; not a formal model comparison",
+  "backends": {
+    "flashinfer": {
+      "dir": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/gsm8k-q25-C1-h0core-k3",
+      "summary": {
+        "split": "custom:gsm8k-test.q38.jsonl",
+        "n": 1319,
+        "reps": 3,
+        "accuracy_avg_at_reps": 0.7998483699772555,
+        "attempt_metrics": {
+          "n": 3957,
+          "accuracy": 0.7998,
+          "mean_resp_chars": 728.4,
+          "multi_boxed_rate": 0.02,
+          "parse_fail_rate": 0.0139,
+          "no_reasoning_rate": 0.0
+        },
+        "adapter": "/workspace/learning/output/q38-mg-q25-grpo-rsi-v2-binary-20261209-075749/v0-20261209-155834/checkpoint-400",
+        "model": "/workspace/learning/models/Qwen2.5-3B-Instruct",
+        "grader": "numeric",
+        "model_type": "qwen2",
+        "template": "qwen2_5",
+        "harness": {
+          "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+          "k_shots": 0,
+          "format_retry": 0,
+          "self_consistency_k": 1,
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_new_tokens": 768,
+          "enable_thinking": null
+        },
+        "vllm_engine_kwargs": "{\"attention_backend\":\"flashinfer\"}",
+        "raw_files": [
+          "raw-r0.jsonl",
+          "raw-r1.jsonl",
+          "raw-r2.jsonl"
+        ]
+      },
+      "vllm_engine_kwargs": "{\"attention_backend\":\"flashinfer\"}"
+    },
+    "default": {
+      "dir": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/gsm8k-q25-C1-default-h0core-k3",
+      "summary": {
+        "split": "custom:gsm8k-test.q38.jsonl",
+        "n": 1319,
+        "reps": 3,
+        "accuracy_avg_at_reps": 0.8043972706595905,
+        "attempt_metrics": {
+          "n": 3957,
+          "accuracy": 0.8044,
+          "mean_resp_chars": 716.1,
+          "multi_boxed_rate": 0.0232,
+          "parse_fail_rate": 0.0144,
+          "no_reasoning_rate": 0.0
+        },
+        "adapter": "/workspace/learning/output/q38-mg-q25-grpo-rsi-v2-binary-20261209-075749/v0-20261209-155834/checkpoint-400",
+        "model": "/workspace/learning/models/Qwen2.5-3B-Instruct",
+        "grader": "numeric",
+        "model_type": "qwen2",
+        "template": "qwen2_5",
+        "harness": {
+          "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+          "k_shots": 0,
+          "format_retry": 0,
+          "self_consistency_k": 1,
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_new_tokens": 768,
+          "enable_thinking": null
+        },
+        "vllm_engine_kwargs": null,
+        "raw_files": [
+          "raw-r0.jsonl",
+          "raw-r1.jsonl",
+          "raw-r2.jsonl"
+        ]
+      },
+      "vllm_engine_kwargs": null
+    }
+  },
+  "per_rep": [
+    {
+      "rep": 0,
+      "n": 1319,
+      "flashinfer_accuracy": 0.7975739196360879,
+      "default_accuracy": 0.8021228203184231,
+      "verbatim_response_match_rate": 0.0,
+      "correctness_agreement_rate": 0.8316906747536013,
+      "flashinfer_mean_resp_chars": 717.9302501895376,
+      "default_mean_resp_chars": 713.8483699772555
+    },
+    {
+      "rep": 1,
+      "n": 1319,
+      "flashinfer_accuracy": 0.800606520090978,
+      "default_accuracy": 0.8119787717968158,
+      "verbatim_response_match_rate": 0.0,
+      "correctness_agreement_rate": 0.844579226686884,
+      "flashinfer_mean_resp_chars": 731.9264594389689,
+      "default_mean_resp_chars": 718.6747536012131
+    },
+    {
+      "rep": 2,
+      "n": 1319,
+      "flashinfer_accuracy": 0.8013646702047005,
+      "default_accuracy": 0.799090219863533,
+      "verbatim_response_match_rate": 0.0,
+      "correctness_agreement_rate": 0.8354814253222138,
+      "flashinfer_mean_resp_chars": 735.1948445792267,
+      "default_mean_resp_chars": 715.8817285822593
+    }
+  ],
+  "all_attempts": {
+    "n": 3957,
+    "verbatim_response_match_rate": 0.0,
+    "correctness_agreement_rate": 0.837250442254233
+  },
+  "interpretation": "Aggregate scores are close, but generations are not cross-backend reproducible; formal paired model comparisons use default only."
+}

@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-10",
+  "scope": "C1@400 MATH-500 1536-token supplementary diagnostic, three completed reps",
+  "source": "node3:/home/j00937444/yw/learning/rsi-q38/eval/math500-q25-C1-h0core-k3-len1536",
+  "raw_data_policy": "Raw generations remain in eval/eval-import on the worker and control copies; git archives metrics, transitions, hashes and recovery scripts.",
+  "baseline_768": {
+    "files": {
+      "grades-r0.jsonl": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-C1-h0core-k3/grades-r0.jsonl",
+        "bytes": 156747,
+        "sha256": "f258f5b1d51a270e11c2ba66876c191f12842af7b178705c7b25c457e2711888"
+      },
+      "grades-r1.jsonl": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-C1-h0core-k3/grades-r1.jsonl",
+        "bytes": 157103,
+        "sha256": "a1257e6a74467cd534596b6119085ed5aca1366562592d162cf39c43e21648a1"
+      },
+      "grades-r2.jsonl": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-C1-h0core-k3/grades-r2.jsonl",
+        "bytes": 157129,
+        "sha256": "a53643babfd0891c20b659417a8aa9dfda55112f5dba5b290996ff171ad9fa3c"
+      },
+      "input.jsonl": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-C1-h0core-k3/input.jsonl",
+        "bytes": 290785,
+        "sha256": "5e5655323f3285894a809c3e0f94d74598fa6c52a0b6773fc68d5f820806eddb"
+      },
+      "per_problem.jsonl": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-C1-h0core-k3/per_problem.jsonl",
+        "bytes": 46634,
+        "sha256": "8d3a60e1add3a048e8ec2cd53360394dd1cbb531d0fab46839a8951552f7bbbd"
+      },
+      "raw-r0.jsonl": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-C1-h0core-k3/raw-r0.jsonl",
+        "bytes": 1831295,
+        "sha256": "cd307d86ab7dfc3f4cb246584b4550db23b5bbff764100fb37caa73c3b721172"
+      },
+      "raw-r1.jsonl": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-C1-h0core-k3/raw-r1.jsonl",
+        "bytes": 1844093,
+        "sha256": "8a20df11e4a815ee602cf1afa9b18eadfa8f11e9ac320490cb90e471b853913a"
+      },
+      "raw-r2.jsonl": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-C1-h0core-k3/raw-r2.jsonl",
+        "bytes": 1830237,
+        "sha256": "f4af5720909ab2dce21cf1c1ca812fb181a76cd11afc9720f96461d3bcab6a03"
+      },
+      "summary.json": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-C1-h0core-k3/summary.json",
+        "bytes": 1082,
+        "sha256": "70b3c65b45cf6d10c95ac72ffec45f454c08b899e43659e9f804366a1bfa1b2b"
+      }
+    }
+  },
+  "candidate_1536": {
+    "files": {
+      "grades-r0.jsonl": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/grades-r0.jsonl",
+        "bytes": 160379,
+        "sha256": "5f0a58564e87f63c2203d4d0681a999468696afc34307f39e9d53201103a1885"
+      },
+      "grades-r1.jsonl": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/grades-r1.jsonl",
+        "bytes": 160210,
+        "sha256": "199dc69aa0006d85954f39995556f4205635bdb2b7403741e3ff138f52feca73"
+      },
+      "grades-r2.jsonl": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/grades-r2.jsonl",
+        "bytes": 160516,
+        "sha256": "fcafa36ebff8a37d010d7ebbf3efe31901a4c404ad8f3eeee5302816329b56f8"
+      },
+      "input.jsonl": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/input.jsonl",
+        "bytes": 290785,
+        "sha256": "5e5655323f3285894a809c3e0f94d74598fa6c52a0b6773fc68d5f820806eddb"
+      },
+      "per_problem.jsonl": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/per_problem.jsonl",
+        "bytes": 46769,
+        "sha256": "d25093ac50d3a57e2d3da83e01bde591e8631bf52fd8fe8a71e0757458a03ce3"
+      },
+      "raw-r0.jsonl": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/raw-r0.jsonl",
+        "bytes": 2048875,
+        "sha256": "b07d73881cd7ab7eaaf1ae4fe906a5f64c75c853b886c2155fbc52c36bf97806"
+      },
+      "raw-r1.jsonl": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/raw-r1.jsonl",
+        "bytes": 2032239,
+        "sha256": "0024b94203b7a91f15409fb539f1f29fb4030b5939597ed947ea66d891da93ca"
+      },
+      "raw-r2.jsonl": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/raw-r2.jsonl",
+        "bytes": 2021737,
+        "sha256": "690ec3bb5992811a9979af54c90f240d83ea3bd4cb21b9e59bbbd4d628f96bce"
+      },
+      "summary.json": {
+        "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/summary.json",
+        "bytes": 1084,
+        "sha256": "dd987b8710a983b1f2d46019d3b44f74c47b83186817c534680c5007eaf44b58"
+      }
+    }
+  },
+  "summary": {
+    "split": "custom:math500-test.q38.jsonl",
+    "n": 500,
+    "reps": 3,
+    "accuracy_avg_at_reps": 0.5753333333333334,
+    "attempt_metrics": {
+      "n": 1500,
+      "accuracy": 0.5753,
+      "mean_resp_chars": 1347.8,
+      "multi_boxed_rate": 0.0153,
+      "parse_fail_rate": 0.0233,
+      "no_reasoning_rate": 0.0
+    },
+    "adapter": "/workspace/learning/output/q38-mg-q25-grpo-rsi-v2-binary-20261209-075749/v0-20261209-155834/checkpoint-400",
+    "model": "/workspace/learning/models/Qwen2.5-3B-Instruct",
+    "grader": "math_verify",
+    "model_type": "qwen2",
+    "template": "qwen2_5",
+    "harness": {
+      "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+      "k_shots": 0,
+      "format_retry": 0,
+      "self_consistency_k": 1,
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "max_new_tokens": 1536,
+      "enable_thinking": null
+    },
+    "vllm_engine_kwargs": null,
+    "raw_files": [
+      "raw-r0.jsonl",
+      "raw-r1.jsonl",
+      "raw-r2.jsonl"
+    ]
+  },
+  "analyses": [
+    "public-comparison-math500-C1-len1536-vs-768.json",
+    "public-math500-C1-len1536-vs-768-transitions.json",
+    "public-math500-C1-len1536-cost.json"
+  ]
+}

@@ -22,7 +22,7 @@ GRPO 训练，研究 RLVR 收益的**归属**。评测纪律完全继承主仓
 | [04](docs/04-27b-saturation.md) | 27B 参照臂 | 98.59→98.89 不显著（p=1.0）——饱和；3B 差距是容量不是题库 |
 | [05](docs/05-literature-recipe-v2.md) | v2 文献配方 | DAPO+全池+多分量奖励+500 步：**数学 +0.81pp 转正**，pass@3 破顶 93.11% |
 | [06](docs/06-per-problem-audit.md) | 逐题审计 | 6 道严格数学改进全部手工验算通过——修复模式聚类为程序升级 |
-| [07](docs/07-pool-generalization.md) | 全池泛化检验 | 1410题复测：delta +13.03pp，记忆红利仅约1.3pp；26道严格数学题100%验算通过，可解集合扩大在两集合一致（+3.8pp） |
+| [07](docs/07-pool-generalization.md) | 全池泛化检验 | 1410题复测delta +13.03pp；26道严格数学题100%验算通过；按恢复ID分层后，v2/C1在未接受题上仍有增益 |
 | [08](docs/08-ablation-B-and-D.md) | B/D组消融 | 动态采样是必要条件：净效应+3.63pp且98%来自数学；步数收益在400步后进入平台期 |
 | [09](docs/09-c2-training-complete.md) | C2训练阶段记录 | 无0.2部分分的C2完成500步并选择400；1410 avg@3 80.24%，低于v2，无held-out结论 |
 | [10](docs/10-c1-binary-reward.md) | C组奖励消融 | **纯二元C1达85.33%，显著高于v2的81.33%；+4.00pp全部来自数学错误减少，多分量奖励不必要** |
@@ -50,12 +50,15 @@ v2−v1 配方效应 +3.33pp [0.89, 5.78] p=0.017（其中一半来自数学）�
 | 数据集 | init avg/pass@3 | v2 avg/pass@3 | C1 avg/pass@3 | C1−v2 avg | C1−v2 W |
 |---|---:|---:|---:|---:|---:|
 | MATH-500 | 46.20 / 61.60% | 48.93 / 63.00% | **50.87 / 65.40%** | +1.93pp（不显著） | **+4.40pp** |
-| GSM8K（C1-FI） | 73.16 / 89.54% | 77.15 / 88.78% | **79.98 / 90.90%** | **+2.83pp [+1.36,+4.30]** | **+2.55pp** |
+| GSM8K（默认后端） | 73.16 / 89.54% | 77.15 / 88.78% | **80.44 / 91.28%** | **+3.29pp [+1.87,+4.65]** | **+3.11pp** |
 
 v2单独的公共增益由格式主导；C1则在两个公共集都出现正W数学贡献。
-MATH-500中T截断−2.33pp抵消了大部分数学收益；GSM8K avg与pass均显著高于v2。
-GSM8K C1完整三轮当前来自FlashInfer，默认后端rep0为80.21%且无后端单向抬分迹象，
-其余轮次仍在复核。C1回答更长、成本更高，不能称所有维度全面占优。
+MATH-500中T截断−2.33pp抵消了大部分数学收益；C1的1536-token补充诊断为57.53/72.00%，
+较768提高6.67/6.60pp，实际completion token总量增加15.03%，但无v2同预算对照，不替换主结果。
+GSM8K默认后端avg与pass均显著高于v2
+（pass +2.50pp，p=0.00246）。FlashInfer独立重复为79.98/90.90%，默认−FI仅+0.45pp
+[−0.83,+1.74]，无单向抬分迹象；但三轮逐字回答相同率为0，正式比较不混用后端。
+C1回答更长、成本更高，不能称所有维度全面占优。
 详见[12](docs/12-public-external-validation.md)和[13](docs/13-c1-multidimensional-report.md)。
 
 ## 核心结论
@@ -86,6 +89,8 @@ scripts/      全部可运行脚本：
   run_pool1410_arm.sh       锁定输入哈希和生成参数的1410复测
   analyze_transitions.py    C/T/F/W 错误转移分解
   analyze_rsi_signal.py     同一G=3重rollout的二元/多分量信号审计
+  recover_accepted_training_sets.py 从post-DS completions精确恢复原题ID/顺序
+  analyze_training_exposure.py 按评测checkpoint的实际接受题流分层1410结果
   analyze_passk.py          pass@k 采样天花板
   audit_math_improvement.py 逐题审计（LaTeX-aware gold 检测）
 experiments/  共享init、v1/v2、27B参照及B/C组消融配置，
@@ -96,13 +101,15 @@ results/      判定用的全部 JSON/MD 原始分析产物
 ## 复现要点
 
 - 环境：ms-swift（Megatron 后端）+ vLLM rollout 分离，三机 PP3。
-  node2/3使用默认vLLM后端；node1评测需显式切换FlashInfer以规避FA/驱动不兼容。
-  跨后端只做聚合一致性复核，正式配对使用相同默认后端。
+  node1的FA故障已定位为容器缺少`cuda/compat/lib -> lib.real`软链接；补齐后
+  默认FlashAttention冒烟通过，三机均可使用默认后端。历史FlashInfer结果仅作独立重复验证。
   工程坑全表见 `multi-dgx-setup` 仓库 `03-ms-swift三机训练.md`（40 条）。
 - 数据：frozen_academic_v1 固定题库 1500（一源五角色：probe/promo/
   train-pool/held-out 各司其职，SHA 校验零重叠）；v2 训练池 1410 =
   1500 − probe 50 − promo 40。
 - 判分：`rsi/grade.py` 唯一算法（继承纪律 §2）。
-- 已知遗留（v3 候选变量）：LoRA rank 8→64（与文献最大差距）、
-  G3→G8、500个接受训练组小于1410池；动态重抽的逐题completions/接受ID未保存，
-  不能把估计曝光量当作精确消费集合。
+- 已知遗留（v3 候选变量）：LoRA rank 8→64（与文献最大差距）、G3→G8、
+  500个接受训练组小于1410池。2026-12-10已从node3的post-DS `completions.jsonl`
+  精确恢复接受题流：完整500步的v2/C1/C2分别覆盖388/385/389道唯一题；
+  `results/recovered-training-logs/`保存原始日志、逐步ID和原序replay数据。
+  按实际评测checkpoint的1410曝光分层见`results/pool1410-training-exposure.{json,md}`。

@@ -1,0 +1,117 @@
+{
+  "eval_dir": "/workspace/learning/rsi-q38/eval/rsi-r0-pool1410-C1-g3-t1-default",
+  "n": 1410,
+  "group_size": 3,
+  "input_sha256": "547f1a144002cf423fb5f5f91b944ad80969e8e0724d98a6bf47b4400c938742",
+  "raw_sha256": {
+    "raw-r0.jsonl": "709ee1401bf4e536ffaff43d851fe887f60280dac539c9c5dd55258acf8f0c15",
+    "raw-r1.jsonl": "554f35c7525b0125032702a6e67eb07eed942e405ebc7a6d0c24d3119a21c73e",
+    "raw-r2.jsonl": "f09b8be35693d8e5e467a9d92df248ab7b78a657a755ddca78a39a5b16971eb2"
+  },
+  "counts": {
+    "binary_mixed": 556,
+    "all_correct": 779,
+    "all_wrong": 75,
+    "both_nonzero": 556,
+    "multi_only_nonzero": 33,
+    "no_signal": 821
+  },
+  "rates": {
+    "binary_mixed": 0.3943262411347518,
+    "multi_nonzero": 0.4177304964539007,
+    "multi_only_nonzero": 0.023404255319148935,
+    "no_signal": 0.5822695035460993
+  },
+  "reward_hist": {
+    "0.0": 71,
+    "0.05": 774,
+    "0.2": 106,
+    "1.0": 3279
+  },
+  "by_template": {
+    "average": {
+      "n": 151,
+      "all_correct": 109,
+      "none": 112,
+      "binary_mixed": 39,
+      "both": 39,
+      "all_wrong": 3
+    },
+    "chicken_rabbit": {
+      "n": 145,
+      "all_correct": 133,
+      "none": 133,
+      "binary_mixed": 12,
+      "both": 12
+    },
+    "discount": {
+      "n": 136,
+      "all_correct": 72,
+      "none": 77,
+      "binary_mixed": 58,
+      "both": 58,
+      "all_wrong": 6,
+      "multi_only": 1
+    },
+    "frac_addsub": {
+      "n": 138,
+      "binary_mixed": 73,
+      "both": 73,
+      "all_correct": 30,
+      "none": 43,
+      "all_wrong": 35,
+      "multi_only": 22
+    },
+    "gcd": {
+      "n": 147,
+      "binary_mixed": 64,
+      "both": 64,
+      "all_correct": 81,
+      "none": 81,
+      "all_wrong": 2,
+      "multi_only": 2
+    },
+    "lcm": {
+      "n": 140,
+      "binary_mixed": 75,
+      "both": 75,
+      "all_correct": 60,
+      "none": 63,
+      "all_wrong": 5,
+      "multi_only": 2
+    },
+    "mult_chain": {
+      "n": 141,
+      "all_correct": 48,
+      "none": 52,
+      "binary_mixed": 86,
+      "both": 86,
+      "all_wrong": 7,
+      "multi_only": 3
+    },
+    "percent": {
+      "n": 142,
+      "all_wrong": 15,
+      "none": 50,
+      "all_correct": 38,
+      "binary_mixed": 89,
+      "both": 89,
+      "multi_only": 3
+    },
+    "rect_area": {
+      "n": 151,
+      "all_correct": 100,
+      "none": 102,
+      "binary_mixed": 49,
+      "both": 49,
+      "all_wrong": 2
+    },
+    "travel": {
+      "n": 119,
+      "all_correct": 108,
+      "none": 108,
+      "binary_mixed": 11,
+      "both": 11
+    }
+  }
+}

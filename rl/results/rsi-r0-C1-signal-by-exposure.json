@@ -1,0 +1,131 @@
+{
+  "scope": "Current-policy G=3 pool1410 re-rollouts at temperature=1.0; v2@500 and C1@400; not historical training-time signals",
+  "strata": {
+    "all_pool": {
+      "n": 1410,
+      "counts": {
+        "all_correct": 779,
+        "binary_mixed": 556,
+        "all_wrong": 75,
+        "multi_only_nonzero": 33,
+        "no_signal": 821
+      },
+      "rates": {
+        "all_correct": 0.5524822695035461,
+        "binary_mixed": 0.3943262411347518,
+        "all_wrong": 0.05319148936170213,
+        "multi_nonzero": 0.4177304964539007,
+        "multi_only_nonzero": 0.023404255319148935,
+        "no_signal": 0.5822695035460993
+      }
+    },
+    "v2_accepted_at_500": {
+      "n": 388,
+      "counts": {
+        "all_correct": 191,
+        "binary_mixed": 174,
+        "all_wrong": 23,
+        "multi_only_nonzero": 14,
+        "no_signal": 200
+      },
+      "rates": {
+        "all_correct": 0.49226804123711343,
+        "binary_mixed": 0.4484536082474227,
+        "all_wrong": 0.059278350515463915,
+        "multi_nonzero": 0.4845360824742268,
+        "multi_only_nonzero": 0.03608247422680412,
+        "no_signal": 0.5154639175257731
+      }
+    },
+    "v2_never_accepted_at_500": {
+      "n": 1022,
+      "counts": {
+        "all_correct": 588,
+        "binary_mixed": 382,
+        "all_wrong": 52,
+        "multi_only_nonzero": 19,
+        "no_signal": 621
+      },
+      "rates": {
+        "all_correct": 0.5753424657534246,
+        "binary_mixed": 0.37377690802348335,
+        "all_wrong": 0.050880626223091974,
+        "multi_nonzero": 0.3923679060665362,
+        "multi_only_nonzero": 0.018590998043052837,
+        "no_signal": 0.6076320939334638
+      }
+    },
+    "C1_accepted_at_400": {
+      "n": 308,
+      "counts": {
+        "all_correct": 156,
+        "binary_mixed": 138,
+        "all_wrong": 14,
+        "multi_only_nonzero": 7,
+        "no_signal": 163
+      },
+      "rates": {
+        "all_correct": 0.5064935064935064,
+        "binary_mixed": 0.44805194805194803,
+        "all_wrong": 0.045454545454545456,
+        "multi_nonzero": 0.4707792207792208,
+        "multi_only_nonzero": 0.022727272727272728,
+        "no_signal": 0.5292207792207793
+      }
+    },
+    "C1_never_accepted_at_400": {
+      "n": 1102,
+      "counts": {
+        "all_correct": 623,
+        "binary_mixed": 418,
+        "all_wrong": 61,
+        "multi_only_nonzero": 26,
+        "no_signal": 658
+      },
+      "rates": {
+        "all_correct": 0.5653357531760436,
+        "binary_mixed": 0.3793103448275862,
+        "all_wrong": 0.05535390199637023,
+        "multi_nonzero": 0.4029038112522686,
+        "multi_only_nonzero": 0.023593466424682397,
+        "no_signal": 0.5970961887477314
+      }
+    },
+    "both_v2_and_C1_accepted": {
+      "n": 227,
+      "counts": {
+        "all_correct": 101,
+        "binary_mixed": 112,
+        "all_wrong": 14,
+        "multi_only_nonzero": 7,
+        "no_signal": 108
+      },
+      "rates": {
+        "all_correct": 0.44493392070484583,
+        "binary_mixed": 0.4933920704845815,
+        "all_wrong": 0.06167400881057269,
+        "multi_nonzero": 0.5242290748898678,
+        "multi_only_nonzero": 0.030837004405286344,
+        "no_signal": 0.47577092511013214
+      }
+    },
+    "neither_v2_nor_C1_accepted": {
+      "n": 941,
+      "counts": {
+        "all_correct": 533,
+        "binary_mixed": 356,
+        "all_wrong": 52,
+        "multi_only_nonzero": 19,
+        "no_signal": 566
+      },
+      "rates": {
+        "all_correct": 0.5664187035069076,
+        "binary_mixed": 0.3783209351753454,
+        "all_wrong": 0.05526036131774708,
+        "multi_nonzero": 0.3985122210414453,
+        "multi_only_nonzero": 0.020191285866099893,
+        "no_signal": 0.6014877789585548
+      }
+    }
+  }
+}

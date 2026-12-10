@@ -1,0 +1,66 @@
+{
+  "scope": "v2 checkpoint-500 current-policy G=3 re-rollout, temperature=1.0; not historical training-time signal",
+  "source": "rsi-r0-pool1410-v2-g3-t1-default/signal-audit.jsonl",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_new_tokens": 768,
+  "strata": {
+    "all_pool": {
+      "n": 1410,
+      "counts": {
+        "all_correct": 831,
+        "binary_mixed": 480,
+        "all_wrong": 99,
+        "both_nonzero": 480,
+        "multi_only_nonzero": 13,
+        "no_signal": 917
+      },
+      "rates": {
+        "all_correct": 0.5893617021276596,
+        "binary_mixed": 0.3404255319148936,
+        "all_wrong": 0.07021276595744681,
+        "multi_nonzero": 0.349645390070922,
+        "multi_only_nonzero": 0.009219858156028368,
+        "no_signal": 0.650354609929078
+      }
+    },
+    "v2_accepted_at_500": {
+      "n": 388,
+      "counts": {
+        "all_correct": 200,
+        "binary_mixed": 157,
+        "all_wrong": 31,
+        "both_nonzero": 157,
+        "multi_only_nonzero": 6,
+        "no_signal": 225
+      },
+      "rates": {
+        "all_correct": 0.5154639175257731,
+        "binary_mixed": 0.40463917525773196,
+        "all_wrong": 0.07989690721649484,
+        "multi_nonzero": 0.42010309278350516,
+        "multi_only_nonzero": 0.015463917525773196,
+        "no_signal": 0.5798969072164949
+      }
+    },
+    "v2_never_accepted_at_500": {
+      "n": 1022,
+      "counts": {
+        "all_correct": 631,
+        "binary_mixed": 323,
+        "all_wrong": 68,
+        "both_nonzero": 323,
+        "multi_only_nonzero": 7,
+        "no_signal": 692
+      },
+      "rates": {
+        "all_correct": 0.6174168297455969,
+        "binary_mixed": 0.31604696673189825,
+        "all_wrong": 0.06653620352250489,
+        "multi_nonzero": 0.32289628180039137,
+        "multi_only_nonzero": 0.00684931506849315,
+        "no_signal": 0.6771037181996086
+      }
+    }
+  }
+}

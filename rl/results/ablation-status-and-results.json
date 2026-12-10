@@ -81,7 +81,26 @@
           -0.33,
           4.33
         ],
-        "W_contribution_vs_v2_pp": 4.4
+        "W_contribution_vs_v2_pp": 4.4,
+        "len1536_diagnostic": {
+          "status": "complete",
+          "avg_at_3": 0.5753333333333334,
+          "pass_at_3": 0.72,
+          "delta_vs_768_avg_pp": 6.666666666666667,
+          "delta_vs_768_ci95_pp": [3.933333333333334, 9.333333333333332],
+          "delta_vs_768_pass_pp": 6.6,
+          "T_contribution_pp": 7.67,
+          "F_contribution_pp": 0.4,
+          "W_contribution_pp": -1.4,
+          "completion_token_increase": 0.1503017940824094,
+          "note": "Supplementary budget sensitivity only; no v2@1536 control and does not replace 768 main result",
+          "evidence": [
+            "rl/results/public-comparison-math500-C1-len1536-vs-768.json",
+            "rl/results/public-math500-C1-len1536-vs-768-transitions.json",
+            "rl/results/public-math500-C1-len1536-cost.json",
+            "rl/results/public-math500-C1-len1536-manifest.json"
+          ]
+        }
       },
       "public_gsm8k_flashinfer": {
         "avg_at_3": 0.7998483699772555,
@@ -92,7 +111,36 @@
           4.3
         ],
         "W_contribution_vs_v2_pp": 2.55,
-        "default_backend_replication": "running; rep0=0.8021228203184231"
+        "role": "independent backend replication only"
+      },
+      "public_gsm8k_default": {
+        "status": "complete",
+        "role": "formal paired comparison backend",
+        "avg_at_3": 0.8043972706595905,
+        "pass_at_3": 0.9128127369219106,
+        "per_rep_accuracy": [
+          0.8021228203184231,
+          0.8119787717968158,
+          0.799090219863533
+        ],
+        "delta_vs_v2_pp": 3.2853171594642405,
+        "ci95_pp": [
+          1.8701036138488756,
+          4.6499873641647715
+        ],
+        "mcnemar_rep0_p": 0.000819291595159916,
+        "pass_delta_vs_v2_pp": 2.5018953752843063,
+        "pass_mcnemar_p": 0.0024558111031850413,
+        "W_contribution_vs_v2_pp": 3.11,
+        "delta_vs_init_pp": 7.278241091736165,
+        "delta_vs_flashinfer_pp": 0.4548,
+        "delta_vs_flashinfer_ci95_pp": [
+          -0.83,
+          1.74
+        ],
+        "cross_backend_correctness_agreement": 0.837250442254233,
+        "cross_backend_verbatim_response_match": 0.0,
+        "evidence": "rl/results/public-comparison-gsm8k-C1-default-vs-v2.json"
       }
     },
     "C2": {
@@ -122,6 +170,138 @@
       "status": "not_run",
       "attribution": "unattributed"
     }
+  },
+  "training_exposure_recovery": {
+    "status": "exactly_recovered_from_node3_post_dynamic_sampling_completions",
+    "recovery_script": "rl/scripts/recover_accepted_training_sets.py",
+    "comparison": "rl/results/recovered-training-logs/comparison.json",
+    "unmatched_prompts": 0,
+    "v2": {
+      "accepted_groups": 500,
+      "unique_question_ids": 388,
+      "never_accepted_from_pool1410": 1022,
+      "replay_file": "rl/results/recovered-training-logs/v2/replay500.jsonl"
+    },
+    "C1": {
+      "accepted_groups": 500,
+      "unique_question_ids": 385,
+      "never_accepted_from_pool1410": 1025,
+      "evaluated_checkpoint": 400,
+      "unique_question_ids_at_evaluated_checkpoint": 308,
+      "replay_file": "rl/results/recovered-training-logs/C1/replay500.jsonl"
+    },
+    "C2": {
+      "accepted_groups": 500,
+      "unique_question_ids": 389,
+      "never_accepted_from_pool1410": 1021,
+      "evaluated_checkpoint": 400,
+      "unique_question_ids_at_evaluated_checkpoint": 314,
+      "replay_file": "rl/results/recovered-training-logs/C2/replay500.jsonl"
+    },
+    "v2_C1_shared_unique_questions": 273,
+    "same_question_at_same_step": 206,
+    "full_run_never_accepted_by_any_arm": 865,
+    "evaluated_checkpoints_never_accepted_by_any_arm": 916,
+    "exposure_analysis": {
+      "script": "rl/scripts/analyze_training_exposure.py",
+      "output": "rl/results/pool1410-training-exposure.json",
+      "C1_minus_v2_on_C1_at_400_never_accepted": {
+        "n": 1102,
+        "delta_pp": 3.2364798534798534,
+        "ci95_pp": [1.7241, 4.8397],
+        "mcnemar_rep0_p": 0.0390390559121714
+      },
+      "C1_minus_v2_on_none_of_three_evaluated_checkpoints": {
+        "n": 916,
+        "delta_pp": 2.72930982930983,
+        "ci95_pp": [0.9825, 4.476],
+        "mcnemar_rep0_p": 0.21829362198505015,
+        "pass_delta_pp": 2.1834061135371177,
+        "pass_mcnemar_p": 0.006600447966810918
+      }
+    },
+    "note": "Replay files preserve original step order and duplicate exposures. They contain only original pool questions. Never accepted does not mean never generated because rejected DS rollout candidates were not saved."
+  },
+  "rsi_signal_audit": {
+    "protocol": "current-policy pool1410 G=3 re-rollout, temperature=1.0, top_p=1.0, 768 tokens; not historical training-time signal",
+    "v2": {
+      "status": "complete",
+      "checkpoint": 500,
+      "n": 1410,
+      "binary_mixed": 480,
+      "multi_only_nonzero": 13,
+      "no_signal": 917,
+      "all_correct": 831,
+      "all_wrong": 99,
+      "accepted_388_binary_mixed": 157,
+      "never_accepted_1022_binary_mixed": 323,
+      "evidence": [
+        "rl/results/rsi-r0-v2-signal-audit.json",
+        "rl/results/rsi-r0-v2-signal-by-exposure.json"
+      ]
+    },
+    "C1": {
+      "status": "complete",
+      "checkpoint": 400,
+      "n": 1410,
+      "binary_mixed": 556,
+      "multi_only_nonzero": 33,
+      "no_signal": 821,
+      "all_correct": 779,
+      "all_wrong": 75,
+      "accepted_308_binary_mixed": 138,
+      "never_accepted_1102_binary_mixed": 418,
+      "evidence": [
+        "rl/results/rsi-r0-C1-signal-audit.json",
+        "rl/results/rsi-r0-C1-signal-by-exposure.json"
+      ]
+    },
+    "paired_C1_minus_v2": {
+      "avg_delta_pp": 0.14184397163120543,
+      "avg_ci95_pp": [-1.4657210401891256, 1.7494089834515365],
+      "avg_mcnemar_rep0_p": 0.6324670839682711,
+      "v2_pass_at_3": 0.9297872340425532,
+      "C1_pass_at_3": 0.9468085106382979,
+      "pass_mcnemar_p": 0.02785088812566217,
+      "binary_mixed_both": 270,
+      "binary_mixed_v2_only": 210,
+      "binary_mixed_C1_only": 286,
+      "evidence": [
+        "rl/results/rsi-r0-pool1410-C1-vs-v2.json",
+        "rl/results/rsi-r0-signal-comparison.json"
+      ]
+    }
+  },
+  "rsi_r1": {
+    "status": "exact_original_replay_running",
+    "active_run_id": "20261210-064402",
+    "active_run_output": "output/q38-mg-q25-grpo-rsi-r1-C1-replay400-20261210-064402/v0-20261210-144455",
+    "initial_checkpoint": "C1 checkpoint-400",
+    "initial_checkpoint_rel": "output/q38-mg-q25-grpo-rsi-v2-binary-20261209-075749/v0-20261209-155834/checkpoint-400",
+    "common_protocol": "400 updates, G=3, temperature=1.0, binary reward, LoRA, 768 completion tokens, seed=42, fresh optimizer",
+    "arms": {
+      "exact_original_replay": {
+        "config": "rl/experiments/q25-grpo-rsi-r1-C1-replay400.conf",
+        "dataset": "rl/results/recovered-training-logs/C1/replay400.jsonl",
+        "sha256": "89570745c435d2da84b9a51e6a789d72c2ca950d4efdc5995fd1865c8d8e8688",
+        "accepted_groups": 400,
+        "unique_questions": 308,
+        "dynamic_sample": false,
+        "dataset_shuffle": false,
+        "status": "running",
+        "run_id": "20261210-064402",
+        "startup_verified": "adapter=C1@400; dataset=replay400; dynamic_sample=false; dataset_shuffle=false; train_dataloader_shuffle=false; train_iters=400"
+      },
+      "pool1410_online_ds_control": {
+        "config": "rl/experiments/q25-grpo-rsi-r1-C1-pool1410-ds400.conf",
+        "dataset": "rsi-q38/train-pool-v2.jsonl",
+        "sha256": "547f1a144002cf423fb5f5f91b944ad80969e8e0724d98a6bf47b4400c938742",
+        "dynamic_sample": true,
+        "status": "configured_pending"
+      }
+    },
+    "evaluation_plan": "promo checkpoint selection, then held-out 450 and public validation; public sets never select checkpoints",
+    "limitation": "Equal updates, not equal generated tokens or compute; exact replay and online DS are different data-selection recipes."
   },
   "D_curve_same_v2_trajectory": [
     {
@@ -312,7 +492,7 @@
       }
     }
   },
-  "public_eval": "init/v2 complete (docs/12); C1 MATH complete and GSM FlashInfer complete, default replication running (docs/13)",
+  "public_eval": "init/v2/C1 MATH complete; GSM8K C1 formal default-backend three-rep comparison complete, FlashInfer independent replication complete (docs/12-13)",
   "limitations": [
     "one training seed per ablation",
     "dynamic-sampling arms have unequal rollout/wall-clock compute",

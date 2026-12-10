@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-10",
+  "node": "node1",
+  "host_driver_before_and_after": "580.173.02",
+  "host_driver_upgrade_required": false,
+  "symptom": "vLLM default FlashAttention failed with cudaErrorUnsupportedPtxVersion / No device code available for GPU ISA 121",
+  "root_cause": "The container had /usr/local/cuda/compat/lib.real but lacked the compat/lib symlink present on node2, so CUDA 615.71.09 compatibility libraries were not on the actual loader path.",
+  "fix": "ln -s lib.real /usr/local/cuda/compat/lib (inside q38-mg container)",
+  "verified_library": "/usr/local/cuda-13.4/compat/lib.real/libcuda.so.615.71.09",
+  "default_backend_smoke": {
+    "eval_dir": "node1-default-compat-smoke",
+    "adapter": "C1 checkpoint-400",
+    "n": 2,
+    "reps": 1,
+    "completed": true,
+    "vllm_engine_kwargs": null
+  },
+  "action_after_fix": "Stopped and preserved the interrupted FlashInfer RSI rollout; restarted the same v2 pool1410 G=3 temperature=1.0 audit with the default backend.",
+  "note": "FlashInfer public GSM8K results remain valid historical independent measurements, but formal paired comparisons use the common default backend."
+}

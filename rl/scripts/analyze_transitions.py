@@ -55,7 +55,8 @@ def main():
     ap.add_argument('--baseline', required=True, type=Path, help='基线 eval 目录')
     ap.add_argument('--trained', required=True, type=Path, help='训练后 eval 目录')
     ap.add_argument('--tokenizer', required=True, help='分词器路径（T 类别 retokenize 用）')
-    ap.add_argument('--cap', type=int, default=768, help='completion token 预算')
+    ap.add_argument('--cap', type=int, default=768, help='baseline completion token 预算')
+    ap.add_argument('--trained_cap', type=int, default=None, help='训练臂completion token预算（默认同baseline）')
     ap.add_argument('--out', type=Path, default=None, help='结果 JSON 输出路径')
     args = ap.parse_args()
 
@@ -63,7 +64,8 @@ def main():
     tok = AutoTokenizer.from_pretrained(args.tokenizer, trust_remote_code=True)
 
     a = load_arm(args.baseline, tok, args.cap)
-    b = load_arm(args.trained, tok, args.cap)
+    trained_cap = args.trained_cap or args.cap
+    b = load_arm(args.trained, tok, trained_cap)
     if len(a) != len(b):
         raise SystemExit('两臂样本数不一致，无法逐回答配对')
 
@@ -83,7 +85,8 @@ def main():
         contrib[cat] = round((tr.get(f'{cat}->C', 0) - tr.get(f'C->{cat}', 0)) / n * 100, 2)
 
     out = {
-        'protocol': f'{n} attempts ({n // 3} x 3), cap={args.cap}; T=parse_fail retokenized >= {args.cap-1} tok',
+        'protocol': (f'{n} attempts ({n // 3} x 3), baseline_cap={args.cap}, trained_cap={trained_cap}; '
+                     f'T=parse_fail retokenized >= cap-1 tok'),
         'baseline_dir': str(args.baseline), 'trained_dir': str(args.trained),
         'baseline_counts': {k: cnt[f'base_{k}'] for k in 'CTFW'},
         'trained_counts': {k: cnt[f'train_{k}'] for k in 'CTFW'},

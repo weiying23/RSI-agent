@@ -11,5 +11,5 @@
   "exact_response_match": 0.0,
   "flashinfer_mean_resp_chars": 717.9302501895376,
   "default_mean_resp_chars": 713.8483699772555,
-  "note": "默认后端三轮尚未完成；rep0仅用于后端一致性检查。"
+  "note": "历史rep0快照；默认后端三轮已于2026-12-10完成，正式统计见public-comparison-gsm8k-C1-default-vs-v2.json和public-gsm8k-C1-backend-full.json。"
 }

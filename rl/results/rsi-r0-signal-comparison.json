@@ -1,0 +1,278 @@
+{
+  "scope": "Current-policy G=3 pool1410 re-rollouts at temperature=1.0; v2@500 and C1@400; not historical training-time signals",
+  "strata": {
+    "all_pool": {
+      "v2": {
+        "n": 1410,
+        "counts": {
+          "all_correct": 831,
+          "binary_mixed": 480,
+          "all_wrong": 99,
+          "multi_only_nonzero": 13,
+          "no_signal": 917
+        },
+        "rates": {
+          "all_correct": 0.5893617021276596,
+          "binary_mixed": 0.3404255319148936,
+          "all_wrong": 0.07021276595744681,
+          "multi_nonzero": 0.349645390070922,
+          "multi_only_nonzero": 0.009219858156028368,
+          "no_signal": 0.650354609929078
+        }
+      },
+      "C1": {
+        "n": 1410,
+        "counts": {
+          "all_correct": 779,
+          "binary_mixed": 556,
+          "all_wrong": 75,
+          "multi_only_nonzero": 33,
+          "no_signal": 821
+        },
+        "rates": {
+          "all_correct": 0.5524822695035461,
+          "binary_mixed": 0.3943262411347518,
+          "all_wrong": 0.05319148936170213,
+          "multi_nonzero": 0.4177304964539007,
+          "multi_only_nonzero": 0.023404255319148935,
+          "no_signal": 0.5822695035460993
+        }
+      }
+    },
+    "v2_accepted_at_500": {
+      "v2": {
+        "n": 388,
+        "counts": {
+          "all_correct": 200,
+          "binary_mixed": 157,
+          "all_wrong": 31,
+          "multi_only_nonzero": 6,
+          "no_signal": 225
+        },
+        "rates": {
+          "all_correct": 0.5154639175257731,
+          "binary_mixed": 0.40463917525773196,
+          "all_wrong": 0.07989690721649484,
+          "multi_nonzero": 0.42010309278350516,
+          "multi_only_nonzero": 0.015463917525773196,
+          "no_signal": 0.5798969072164949
+        }
+      },
+      "C1": {
+        "n": 388,
+        "counts": {
+          "all_correct": 191,
+          "binary_mixed": 174,
+          "all_wrong": 23,
+          "multi_only_nonzero": 14,
+          "no_signal": 200
+        },
+        "rates": {
+          "all_correct": 0.49226804123711343,
+          "binary_mixed": 0.4484536082474227,
+          "all_wrong": 0.059278350515463915,
+          "multi_nonzero": 0.4845360824742268,
+          "multi_only_nonzero": 0.03608247422680412,
+          "no_signal": 0.5154639175257731
+        }
+      }
+    },
+    "v2_never_accepted_at_500": {
+      "v2": {
+        "n": 1022,
+        "counts": {
+          "all_correct": 631,
+          "binary_mixed": 323,
+          "all_wrong": 68,
+          "multi_only_nonzero": 7,
+          "no_signal": 692
+        },
+        "rates": {
+          "all_correct": 0.6174168297455969,
+          "binary_mixed": 0.31604696673189825,
+          "all_wrong": 0.06653620352250489,
+          "multi_nonzero": 0.32289628180039137,
+          "multi_only_nonzero": 0.00684931506849315,
+          "no_signal": 0.6771037181996086
+        }
+      },
+      "C1": {
+        "n": 1022,
+        "counts": {
+          "all_correct": 588,
+          "binary_mixed": 382,
+          "all_wrong": 52,
+          "multi_only_nonzero": 19,
+          "no_signal": 621
+        },
+        "rates": {
+          "all_correct": 0.5753424657534246,
+          "binary_mixed": 0.37377690802348335,
+          "all_wrong": 0.050880626223091974,
+          "multi_nonzero": 0.3923679060665362,
+          "multi_only_nonzero": 0.018590998043052837,
+          "no_signal": 0.6076320939334638
+        }
+      }
+    },
+    "C1_accepted_at_400": {
+      "v2": {
+        "n": 308,
+        "counts": {
+          "all_correct": 163,
+          "binary_mixed": 123,
+          "all_wrong": 22,
+          "multi_only_nonzero": 3,
+          "no_signal": 182
+        },
+        "rates": {
+          "all_correct": 0.5292207792207793,
+          "binary_mixed": 0.39935064935064934,
+          "all_wrong": 0.07142857142857142,
+          "multi_nonzero": 0.4090909090909091,
+          "multi_only_nonzero": 0.00974025974025974,
+          "no_signal": 0.5909090909090909
+        }
+      },
+      "C1": {
+        "n": 308,
+        "counts": {
+          "all_correct": 156,
+          "binary_mixed": 138,
+          "all_wrong": 14,
+          "multi_only_nonzero": 7,
+          "no_signal": 163
+        },
+        "rates": {
+          "all_correct": 0.5064935064935064,
+          "binary_mixed": 0.44805194805194803,
+          "all_wrong": 0.045454545454545456,
+          "multi_nonzero": 0.4707792207792208,
+          "multi_only_nonzero": 0.022727272727272728,
+          "no_signal": 0.5292207792207793
+        }
+      }
+    },
+    "C1_never_accepted_at_400": {
+      "v2": {
+        "n": 1102,
+        "counts": {
+          "all_correct": 668,
+          "binary_mixed": 357,
+          "all_wrong": 77,
+          "multi_only_nonzero": 10,
+          "no_signal": 735
+        },
+        "rates": {
+          "all_correct": 0.6061705989110708,
+          "binary_mixed": 0.323956442831216,
+          "all_wrong": 0.06987295825771325,
+          "multi_nonzero": 0.33303085299455537,
+          "multi_only_nonzero": 0.009074410163339383,
+          "no_signal": 0.6669691470054446
+        }
+      },
+      "C1": {
+        "n": 1102,
+        "counts": {
+          "all_correct": 623,
+          "binary_mixed": 418,
+          "all_wrong": 61,
+          "multi_only_nonzero": 26,
+          "no_signal": 658
+        },
+        "rates": {
+          "all_correct": 0.5653357531760436,
+          "binary_mixed": 0.3793103448275862,
+          "all_wrong": 0.05535390199637023,
+          "multi_nonzero": 0.4029038112522686,
+          "multi_only_nonzero": 0.023593466424682397,
+          "no_signal": 0.5970961887477314
+        }
+      }
+    },
+    "both_v2_and_C1_accepted": {
+      "v2": {
+        "n": 227,
+        "counts": {
+          "all_correct": 103,
+          "binary_mixed": 107,
+          "all_wrong": 17,
+          "multi_only_nonzero": 2,
+          "no_signal": 118
+        },
+        "rates": {
+          "all_correct": 0.45374449339207046,
+          "binary_mixed": 0.4713656387665198,
+          "all_wrong": 0.07488986784140969,
+          "multi_nonzero": 0.4801762114537445,
+          "multi_only_nonzero": 0.00881057268722467,
+          "no_signal": 0.5198237885462555
+        }
+      },
+      "C1": {
+        "n": 227,
+        "counts": {
+          "all_correct": 101,
+          "binary_mixed": 112,
+          "all_wrong": 14,
+          "multi_only_nonzero": 7,
+          "no_signal": 108
+        },
+        "rates": {
+          "all_correct": 0.44493392070484583,
+          "binary_mixed": 0.4933920704845815,
+          "all_wrong": 0.06167400881057269,
+          "multi_nonzero": 0.5242290748898678,
+          "multi_only_nonzero": 0.030837004405286344,
+          "no_signal": 0.47577092511013214
+        }
+      }
+    },
+    "neither_v2_nor_C1_accepted": {
+      "v2": {
+        "n": 941,
+        "counts": {
+          "all_correct": 571,
+          "binary_mixed": 307,
+          "all_wrong": 63,
+          "multi_only_nonzero": 6,
+          "no_signal": 628
+        },
+        "rates": {
+          "all_correct": 0.6068012752391073,
+          "binary_mixed": 0.32624867162592985,
+          "all_wrong": 0.0669500531349628,
+          "multi_nonzero": 0.332624867162593,
+          "multi_only_nonzero": 0.006376195536663124,
+          "no_signal": 0.667375132837407
+        }
+      },
+      "C1": {
+        "n": 941,
+        "counts": {
+          "all_correct": 533,
+          "binary_mixed": 356,
+          "all_wrong": 52,
+          "multi_only_nonzero": 19,
+          "no_signal": 566
+        },
+        "rates": {
+          "all_correct": 0.5664187035069076,
+          "binary_mixed": 0.3783209351753454,
+          "all_wrong": 0.05526036131774708,
+          "multi_nonzero": 0.3985122210414453,
+          "multi_only_nonzero": 0.020191285866099893,
+          "no_signal": 0.6014877789585548
+        }
+      }
+    }
+  },
+  "paired_binary_mixed": {
+    "both": 270,
+    "v2_only": 210,
+    "C1_only": 286,
+    "neither": 644
+  },
+  "interpretation": "C1 has nearly identical avg accuracy but higher pass@3 and more binary-mixed groups; multi-only remains a small minority."
+}
