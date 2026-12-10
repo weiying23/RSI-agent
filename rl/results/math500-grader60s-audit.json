@@ -1,0 +1,22 @@
+{
+  "timeout_seconds": 60,
+  "math500_gold_self_correct": 500,
+  "n": 500,
+  "bad_ids": [],
+  "controls": {
+    "numeric_true": true,
+    "numeric_false": false,
+    "symbolic_true": true,
+    "symbolic_false": false
+  },
+  "manual_review_case": {
+    "id": "test/precalculus/697.json",
+    "rep": 1,
+    "expression": "sin(80deg)*(4*cos(80deg)-1)/cos(80deg)",
+    "numeric_value": -1.732050807568875,
+    "minus_sqrt3": -1.7320508075688772,
+    "automatic_correct": false,
+    "manual_equivalent": true,
+    "score_changed": false
+  }
+}

@@ -95,11 +95,11 @@ C1并非靠更多非零梯度步获胜。一个与结果一致的机制假设是
 
 1. **多分量奖励不必要**：C1在相同DS/池/预算下显著优于v2。
 2. **当前最佳内部配方改为DS + 纯二元奖励 + 全池 + promo选点**，C1是内部最强臂。
-3. C2（1.0/0.05/0）已完成训练并保留全部checkpoint，但主C问题已经回答；当前不为
-   细拆0.2与0.05贡献而消耗held-out评测，故**C2仍不评测、不作性能结论**。
+3. C2（1.0/0.05/0）已完成训练并用promo选择checkpoint-400；主C问题已经回答，
+   当前不补450 held-out。1410全池复测用于进一步观察0.2/0.05的全池差异，结果另文归档。
 4. A组（池构成）仍未单独隔离，不能把全池贡献写成已归因事实。
-5. 公共MATH-500/GSM8K按既定独立任务只比较init与v2，因此它们是v2的外部验证，
-   **不是C1的外部验证**。
+5. 公共MATH-500/GSM8K只比较init与v2，见 `12-public-external-validation.md`；
+   它们不是C1的外部验证。
 
 数据：`results/final-comparison-q25-C1-binary-vs-v2.json`、
 `results/final-comparison-q25-C1-binary-vs-init.json`、

@@ -12,7 +12,7 @@ GRPO 训练，研究 RLVR 收益的**归属**。评测纪律完全继承主仓
 （纪律 §4/§8）：probe/promo 做选择，held-out 450 题 avg@3 出结论，
 单一判分实现，训练池与 held-out 零重叠。
 
-## 故事线（十一篇，按时间顺序）
+## 故事线（十二篇，按时间顺序）
 
 | 篇 | 内容 | 一句话结论 |
 |---|---|---|
@@ -24,9 +24,10 @@ GRPO 训练，研究 RLVR 收益的**归属**。评测纪律完全继承主仓
 | [06](docs/06-per-problem-audit.md) | 逐题审计 | 6 道严格数学改进全部手工验算通过——修复模式聚类为程序升级 |
 | [07](docs/07-pool-generalization.md) | 全池泛化检验 | 1410题复测：delta +13.03pp，记忆红利仅约1.3pp；26道严格数学题100%验算通过，可解集合扩大在两集合一致（+3.8pp） |
 | [08](docs/08-ablation-B-and-D.md) | B/D组消融 | 动态采样是必要条件：净效应+3.63pp且98%来自数学；步数收益在400步后进入平台期 |
-| [09](docs/09-c2-training-complete.md) | C2训练阶段记录 | 无0.2部分分的C2已完成500步并保存全部checkpoint；尚未评测，不作性能结论 |
+| [09](docs/09-c2-training-complete.md) | C2训练阶段记录 | 无0.2部分分的C2已完成500步；promo选择checkpoint-400，1410复测运行中，无held-out结论 |
 | [10](docs/10-c1-binary-reward.md) | C组奖励消融 | **纯二元C1达85.33%，显著高于v2的81.33%；+4.00pp全部来自数学错误减少，多分量奖励不必要** |
 | [11](docs/11-ablation-archive.md) | 消融总档案 | B/D/C完成状态、配对JSON、配置、负面结果、残余失败与未归因项集中归档 |
+| [12](docs/12-public-external-validation.md) | 公共集外部验证 | GSM8K +3.99pp、MATH-500 +2.73pp，但两者增益均由格式主导；GSM8K pass@3略降 |
 
 ## 总结果表（450 题 held-out avg@3，协议全程一致）
 
@@ -42,6 +43,16 @@ GRPO 训练，研究 RLVR 收益的**归属**。评测纪律完全继承主仓
 关键显著性：v2−init +11.70pp [8.89, 14.59] p=4.9e-10；
 v2−v1 配方效应 +3.33pp [0.89, 5.78] p=0.017（其中一半来自数学）；
 **C1−v2 +4.00pp [1.48, 6.52] p=0.0021，净数学贡献+4.22pp**。
+
+## 公共外部验证（init vs v2，非官方榜单协议）
+
+| 数据集 | init avg@3 | v2 avg@3 | delta [95% CI] | pass@3变化 | W净贡献 |
+|---|---:|---:|---:|---:|---:|
+| GSM8K | 73.16% | **77.15%** | **+3.99pp [+2.48,+5.48]** | −0.76pp（不显著） | **−0.43pp** |
+| MATH-500 | 46.20% | **48.93%** | **+2.73pp [+0.27,+5.20]** | +1.40pp（不显著） | +0.27pp |
+
+公共集的平均提升均由格式恢复主导，不能宣称内部净数学收益已在公共集同强度复现。
+详见[12](docs/12-public-external-validation.md)。
 
 ## 核心结论
 
@@ -66,6 +77,9 @@ scripts/      全部可运行脚本：
   q38-rsi-reward-c2.py      C2奖励插件（1.0/0.05/0）
   compare_evals.py          固定SFT/GRPO目录的配对统计
   compare_paired_evals.py   任意同协议双臂的配对统计 + pass@k双向变化
+  prepare_public_eval.py    公共题集转换与SHA256 manifest
+  run_public_eval.sh        GSM8K/MATH-500 init/v2可恢复评测
+  run_pool1410_arm.sh       锁定输入哈希和生成参数的1410复测
   analyze_transitions.py    C/T/F/W 错误转移分解
   analyze_passk.py          pass@k 采样天花板
   audit_math_improvement.py 逐题审计（LaTeX-aware gold 检测）

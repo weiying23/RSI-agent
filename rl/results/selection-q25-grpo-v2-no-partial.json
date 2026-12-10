@@ -1,0 +1,37 @@
+{
+  "experiment": "C2 reward 1.0/0.05/0; all other v2 settings fixed",
+  "selection_data": "promo 40, avg@1, 768 tokens only",
+  "rule": "highest accuracy; ties: lower parse_fail, then later checkpoint",
+  "candidates": [
+    {
+      "step": 100,
+      "accuracy": 0.8,
+      "parse_fail": 0.0
+    },
+    {
+      "step": 200,
+      "accuracy": 0.675,
+      "parse_fail": 0.0
+    },
+    {
+      "step": 300,
+      "accuracy": 0.525,
+      "parse_fail": 0.025
+    },
+    {
+      "step": 400,
+      "accuracy": 0.825,
+      "parse_fail": 0.025
+    },
+    {
+      "step": 500,
+      "accuracy": 0.775,
+      "parse_fail": 0.0
+    }
+  ],
+  "selected": {
+    "step": 400,
+    "accuracy": 0.825,
+    "parse_fail": 0.025
+  }
+}

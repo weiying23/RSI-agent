@@ -83,7 +83,7 @@ def main():
         contrib[cat] = round((tr.get(f'{cat}->C', 0) - tr.get(f'C->{cat}', 0)) / n * 100, 2)
 
     out = {
-        'protocol': f'{n} attempts (450 x 3), cap={args.cap}; T=parse_fail retokenized >= {args.cap-1} tok',
+        'protocol': f'{n} attempts ({n // 3} x 3), cap={args.cap}; T=parse_fail retokenized >= {args.cap-1} tok',
         'baseline_dir': str(args.baseline), 'trained_dir': str(args.trained),
         'baseline_counts': {k: cnt[f'base_{k}'] for k in 'CTFW'},
         'trained_counts': {k: cnt[f'train_{k}'] for k in 'CTFW'},

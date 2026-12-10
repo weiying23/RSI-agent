@@ -1,0 +1,39 @@
+{
+  "protocol": "3957 attempts (1319 x 3), cap=768; T=parse_fail retokenized >= 767 tok",
+  "baseline_dir": "/workspace/learning/rsi-q38/eval/gsm8k-q25-init-h0core-k3",
+  "trained_dir": "/workspace/learning/rsi-q38/eval/gsm8k-q25-v2-h0core-k3",
+  "baseline_counts": {
+    "C": 2895,
+    "T": 4,
+    "F": 289,
+    "W": 769
+  },
+  "trained_counts": {
+    "C": 3053,
+    "T": 3,
+    "F": 61,
+    "W": 840
+  },
+  "delta_pp": 3.99,
+  "net_pp_contribution": {
+    "T": 0.03,
+    "F": 4.4,
+    "W": -0.43
+  },
+  "transition_counts": {
+    "C->C": 2548,
+    "C->F": 26,
+    "C->T": 1,
+    "C->W": 320,
+    "F->C": 200,
+    "F->F": 21,
+    "F->T": 1,
+    "F->W": 67,
+    "T->C": 2,
+    "T->W": 2,
+    "W->C": 303,
+    "W->F": 14,
+    "W->T": 1,
+    "W->W": 451
+  }
+}

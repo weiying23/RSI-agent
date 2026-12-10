@@ -1,0 +1,17 @@
+{
+  "regrade_changes": [],
+  "warnings": [
+    {
+      "rep": 1,
+      "row": 164,
+      "id": "test/precalculus/697.json",
+      "warnings": [
+        "Timeout during comparison"
+      ],
+      "old_correct": false,
+      "new_correct": false,
+      "gold": "-\\sqrt{3}",
+      "extracted": "sin(80*(-1 + 4*cos(80)))/cos(80); \\boxed{\\frac{\\sin 80^\\circ (4 \\cos 80^\\circ - 1)}{\\cos 80^\\circ}}"
+    }
+  ]
+}

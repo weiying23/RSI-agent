@@ -17,6 +17,7 @@ LEARNING = REPO.parent
 sys.path.insert(0, str(REPO))
 from rsi import grade  # noqa: E402
 from rsi.genome import H0  # noqa: E402
+from rsi.public_math_grade import grade_one as math_grade_one  # noqa: E402
 
 
 def read_jsonl(path):
@@ -32,6 +33,8 @@ def main():
     ap.add_argument('--split', choices=['train', 'probe', 'promo', 'heldout'], default=None)
     ap.add_argument('--input', type=Path, default=None,
                     help='自定义题集 jsonl（行含 messages/solution/id/template），优先于 --split；判分与生成协议不变')
+    ap.add_argument('--grader', choices=['numeric', 'math_verify'], default='numeric',
+                    help='numeric为内部题库冻结判分器；MATH-500等公共符号数学题显式选math_verify')
     ap.add_argument('--adapter', default='')
     ap.add_argument('--model', default='/opt/models/Qwen3.8-27B-FP8')
     ap.add_argument('--model_type', default='qwen3_5')
@@ -110,7 +113,8 @@ def main():
         rep_grades = []
         for i, (gold, out) in enumerate(zip(rows, raw)):
             assert out['messages'][:-1] == gold['messages'], f'row mismatch {i}'
-            result = grade.grade_one(str(gold['solution']), out['response'])
+            result = (grade.grade_one if args.grader == 'numeric' else math_grade_one)(
+                str(gold['solution']), out['response'])
             rep_grades.append({'id': gold.get('id', str(i)), 'rep': rep,
                                'correct': result['correct'], 'extracted': result['extracted'],
                                'flags': result['flags']})
@@ -128,7 +132,7 @@ def main():
     summary = {'split': args.split or f'custom:{args.input.name}', 'n': len(rows), 'reps': args.reps,
                'accuracy_avg_at_reps': sum(x['mean_accuracy'] for x in per_problem) / len(rows),
                'attempt_metrics': grade.summarize(flat),
-               'adapter': args.adapter or None, 'model': args.model,
+               'adapter': args.adapter or None, 'model': args.model, 'grader': args.grader,
                'model_type': args.model_type, 'template': args.template, 'harness': harness,
                'raw_files': [f'raw-r{r}.jsonl' for r in range(args.reps)]}
     (args.output_dir / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n')

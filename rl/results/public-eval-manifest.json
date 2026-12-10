@@ -1,0 +1,26 @@
+{
+  "sources": {
+    "gsm8k": {
+      "url": "https://raw.githubusercontent.com/openai/grade-school-math/master/grade_school_math/data/test.jsonl",
+      "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+      "n": 1319,
+      "grader": "numeric"
+    },
+    "math500": {
+      "url": "https://hf-mirror.com/datasets/HuggingFaceH4/MATH-500/resolve/main/test.jsonl",
+      "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+      "n": 500,
+      "grader": "math_verify"
+    }
+  },
+  "outputs": {
+    "gsm8k": {
+      "path": "gsm8k-test.q38.jsonl",
+      "sha256": "00c5a99f5e2ee13e99215cfbd98d934917708f66ea9ed3c49a79459b90ceacfe"
+    },
+    "math500": {
+      "path": "math500-test.q38.jsonl",
+      "sha256": "5e5655323f3285894a809c3e0f94d74598fa6c52a0b6773fc68d5f820806eddb"
+    }
+  }
+}

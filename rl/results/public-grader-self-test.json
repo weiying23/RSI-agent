@@ -1,0 +1,20 @@
+{
+  "gsm8k": {
+    "n": 1319,
+    "self_correct": 1319,
+    "bad_ids": []
+  },
+  "math500": {
+    "n": 500,
+    "self_correct": 500,
+    "gold_parse_fail_ids": [],
+    "bad": []
+  },
+  "controls": {
+    "numeric_true": true,
+    "numeric_false": false,
+    "symbolic_true": true,
+    "symbolic_false": false
+  },
+  "elapsed_seconds": 0.97
+}
