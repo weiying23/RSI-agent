@@ -1,0 +1,15 @@
+{
+  "dataset": "GSM8K",
+  "rep": 0,
+  "n": 1319,
+  "flashinfer_accuracy": 0.7975739196360879,
+  "default_accuracy": 0.8021228203184231,
+  "flashinfer_only_correct": 108,
+  "default_only_correct": 114,
+  "mcnemar_p_two_sided": 0.7372740213789892,
+  "correctness_agreement": 0.8316906747536013,
+  "exact_response_match": 0.0,
+  "flashinfer_mean_resp_chars": 717.9302501895376,
+  "default_mean_resp_chars": 713.8483699772555,
+  "note": "默认后端三轮尚未完成；rep0仅用于后端一致性检查。"
+}

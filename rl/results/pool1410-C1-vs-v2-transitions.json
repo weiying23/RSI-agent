@@ -1,0 +1,39 @@
+{
+  "protocol": "4230 attempts (1410 x 3), cap=768; T=parse_fail retokenized >= 767 tok",
+  "baseline_dir": "/workspace/learning/rsi-q38/eval/pool1410-q25-grpo-v2-h0core-k3",
+  "trained_dir": "/workspace/learning/rsi-q38/eval/pool1410-q25-C1-binary-h0core-k3",
+  "baseline_counts": {
+    "C": 3513,
+    "T": 11,
+    "F": 9,
+    "W": 697
+  },
+  "trained_counts": {
+    "C": 3656,
+    "T": 49,
+    "F": 11,
+    "W": 514
+  },
+  "delta_pp": 3.38,
+  "net_pp_contribution": {
+    "T": -0.4,
+    "F": -0.09,
+    "W": 3.88
+  },
+  "transition_counts": {
+    "C->C": 3191,
+    "C->F": 8,
+    "C->T": 19,
+    "C->W": 295,
+    "F->C": 4,
+    "F->T": 1,
+    "F->W": 4,
+    "T->C": 2,
+    "T->T": 2,
+    "T->W": 7,
+    "W->C": 459,
+    "W->F": 3,
+    "W->T": 27,
+    "W->W": 208
+  }
+}

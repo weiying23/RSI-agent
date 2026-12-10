@@ -46,6 +46,8 @@ def main():
     ap.add_argument('--max_new_tokens', type=int, default=384)
     ap.add_argument('--max_length', type=int, default=768)
     ap.add_argument('--vllm_max_model_len', type=int, default=1024)
+    ap.add_argument('--vllm_engine_kwargs', default=None,
+                    help='可选vLLM EngineArgs JSON，仅用于节点特定的兼容后端；默认不改变冻结协议')
     ap.add_argument('--enable_thinking', choices=['true', 'false'], default=None)
     args = ap.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -101,6 +103,8 @@ def main():
             ]
             if args.adapter:
                 cmd += ['--adapters', args.adapter]
+            if args.vllm_engine_kwargs:
+                cmd += ['--vllm_engine_kwargs', args.vllm_engine_kwargs]
             if args.enable_thinking is not None:
                 cmd += ['--enable_thinking', args.enable_thinking]
             env = dict(os.environ, TOKENIZERS_PARALLELISM='false', HF_HUB_OFFLINE='1')
@@ -134,6 +138,7 @@ def main():
                'attempt_metrics': grade.summarize(flat),
                'adapter': args.adapter or None, 'model': args.model, 'grader': args.grader,
                'model_type': args.model_type, 'template': args.template, 'harness': harness,
+               'vllm_engine_kwargs': args.vllm_engine_kwargs,
                'raw_files': [f'raw-r{r}.jsonl' for r in range(args.reps)]}
     (args.output_dir / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps(summary, ensure_ascii=False, indent=2))

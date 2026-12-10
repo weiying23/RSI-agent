@@ -95,11 +95,10 @@ C1并非靠更多非零梯度步获胜。一个与结果一致的机制假设是
 
 1. **多分量奖励不必要**：C1在相同DS/池/预算下显著优于v2。
 2. **当前最佳内部配方改为DS + 纯二元奖励 + 全池 + promo选点**，C1是内部最强臂。
-3. C2（1.0/0.05/0）已完成训练并用promo选择checkpoint-400；主C问题已经回答，
-   当前不补450 held-out。1410全池复测用于进一步观察0.2/0.05的全池差异，结果另文归档。
+3. C2（1.0/0.05/0）已完成训练并用promo选择checkpoint-400；当前不补450 held-out。
+   1410复测完成：C2 80.24%，C1 86.43%，详见 `13-c1-multidimensional-report.md`。
 4. A组（池构成）仍未单独隔离，不能把全池贡献写成已归因事实。
-5. 公共MATH-500/GSM8K只比较init与v2，见 `12-public-external-validation.md`；
-   它们不是C1的外部验证。
+5. C1公共MATH-500和GSM8K FlashInfer结果见docs/13；GSM默认后端三轮仍在复核。
 
 数据：`results/final-comparison-q25-C1-binary-vs-v2.json`、
 `results/final-comparison-q25-C1-binary-vs-init.json`、

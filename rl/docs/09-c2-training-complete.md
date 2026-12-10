@@ -34,6 +34,6 @@ C1（纯二元 1/0）用于先回答“整套多分量奖励是否必要”；C2
 
 1. C1（纯二元奖励）已完成训练和评测，结果见 `10-c1-binary-reward.md`。
 2. C1在held-out上显著优于v2，已回答多分量奖励是否必要的主问题。
-3. C2的0.2/0.05细粒度归因不再需要消耗450 held-out；已用promo选择checkpoint-400，
-   1410全池复测正在运行，结果另文归档。
-4. 公共GSM8K/MATH-500外部验证已完成，见 `12-public-external-validation.md`。
+3. C2的0.2/0.05细粒度归因不再需要消耗450 held-out；promo选择checkpoint-400，
+   1410全池复测已完成：avg@3 80.24%、pass@3 92.70%，低于v2，详见docs/13。
+4. 公共GSM8K/MATH-500的init/v2验证见docs/12；C1多维公共结果见docs/13。

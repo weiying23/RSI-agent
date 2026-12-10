@@ -1,0 +1,40 @@
+{
+  "protocol": "1500 attempts (500 x 3), cap=768; T=parse_fail retokenized >= 767 tok",
+  "baseline_dir": "/workspace/learning/rsi-q38/eval/math500-q25-v2-h0core-k3",
+  "trained_dir": "/workspace/learning/rsi-q38/eval/math500-q25-C1-h0core-k3",
+  "baseline_counts": {
+    "C": 734,
+    "T": 224,
+    "F": 28,
+    "W": 514
+  },
+  "trained_counts": {
+    "C": 763,
+    "T": 380,
+    "F": 42,
+    "W": 315
+  },
+  "delta_pp": 1.93,
+  "net_pp_contribution": {
+    "T": -2.33,
+    "F": -0.13,
+    "W": 4.4
+  },
+  "transition_counts": {
+    "C->C": 593,
+    "C->F": 4,
+    "C->T": 62,
+    "C->W": 75,
+    "F->C": 2,
+    "F->F": 22,
+    "F->W": 4,
+    "T->C": 27,
+    "T->F": 1,
+    "T->T": 174,
+    "T->W": 22,
+    "W->C": 141,
+    "W->F": 15,
+    "W->T": 144,
+    "W->W": 214
+  }
+}

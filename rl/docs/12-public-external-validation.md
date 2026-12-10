@@ -78,3 +78,7 @@ MATH-500则双向变化都很大，pass差值同样不显著。
 数据：`results/public-comparison-{gsm8k,math500}-v2-vs-init.json`、
 `results/public-{gsm8k,math500}-v2-vs-init-transitions.json`、
 `results/public-eval-manifest.json`、`results/math500-grader60s-audit.json`。
+
+> 后续更新：C1的MATH-500、GSM8K及1410多维结果见
+> `13-c1-multidimensional-report.md`。C1改变了本文init/v2“公共增益由格式主导”的适用范围：
+> C1−v2在MATH/GSM均出现正W数学贡献，但长度、截断和后端复核限制必须一起阅读。
