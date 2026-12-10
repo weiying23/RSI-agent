@@ -1,0 +1,43 @@
+{
+  "name": "rsi-q38-armW-rft-vs-grpo-v1",
+  "seed": 20261205,
+  "hard_template_selection": {
+    "source": "probe-sft-h0core only",
+    "rule": "n>=5 and accuracy<=0.8",
+    "templates": [
+      "frac_addsub",
+      "lcm",
+      "mult_chain",
+      "percent"
+    ]
+  },
+  "train": {
+    "rows": 80,
+    "grpo_steps": 80,
+    "rft_sampling_k": 3
+  },
+  "promo": {
+    "rows": 40,
+    "source_gens": [
+      1,
+      2
+    ]
+  },
+  "primary_endpoint": "frozen heldout hard-template subset, avg@3, paired by id+rep",
+  "secondary_endpoints": [
+    "all 450 heldout",
+    "parse_fail_rate",
+    "multi_boxed_rate",
+    "easy-template regression"
+  ],
+  "files": {
+    "train-hard.jsonl": {
+      "rows": 80,
+      "sha256": "4665af3e7b4d37a7e473c9f6841760be6f655cb6253c2c961da8a27bb98bb62f"
+    },
+    "promo.jsonl": {
+      "rows": 40,
+      "sha256": "a14235b39e5f80ac19ad87d628bea9e231b30ac488e13b6eeacde7181f2186a1"
+    }
+  }
+}

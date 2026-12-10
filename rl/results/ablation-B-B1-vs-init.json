@@ -1,0 +1,96 @@
+{
+  "title": "B组：关闭动态采样 vs init",
+  "protocol": {
+    "n": 450,
+    "reps": 3,
+    "harness": {
+      "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+      "k_shots": 0,
+      "format_retry": 0,
+      "self_consistency_k": 1,
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "max_new_tokens": 768,
+      "enable_thinking": null
+    },
+    "grader": "numeric",
+    "model": "/workspace/learning/models/Qwen2.5-3B-Instruct"
+  },
+  "baseline": {
+    "label": "init",
+    "dir": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-init-len768-h0core-k3",
+    "n": 450,
+    "reps": 3,
+    "accuracy_avg_at_k": 0.6962962962962963,
+    "pass_at_k": 0.8955555555555555,
+    "never_correct_at_k": 47,
+    "always_correct_at_k": 211,
+    "per_rep_accuracy": [
+      0.6688888888888889,
+      0.7155555555555555,
+      0.7044444444444444
+    ],
+    "attempt_metrics": {
+      "n": 1350,
+      "accuracy": 0.6963,
+      "mean_resp_chars": 315.1,
+      "multi_boxed_rate": 0.0022,
+      "parse_fail_rate": 0.1289,
+      "no_reasoning_rate": 0.0
+    }
+  },
+  "candidate": {
+    "label": "B1-noDS",
+    "dir": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-grpo-v2-nods-ckpt300-h0core-k3",
+    "n": 450,
+    "reps": 3,
+    "accuracy_avg_at_k": 0.7770370370370371,
+    "pass_at_k": 0.8955555555555555,
+    "never_correct_at_k": 47,
+    "always_correct_at_k": 282,
+    "per_rep_accuracy": [
+      0.7711111111111111,
+      0.78,
+      0.78
+    ],
+    "attempt_metrics": {
+      "n": 1350,
+      "accuracy": 0.777,
+      "mean_resp_chars": 276.7,
+      "multi_boxed_rate": 0.0059,
+      "parse_fail_rate": 0.0074,
+      "no_reasoning_rate": 0.0
+    }
+  },
+  "candidate_minus_baseline": {
+    "delta_pp": 8.074074074074074,
+    "ci95_pp": [
+      5.185185185185186,
+      10.962962962962964
+    ],
+    "bootstrap_draws": 5000,
+    "bootstrap_seed": 20261205,
+    "mcnemar_rep0": {
+      "candidate_correct_baseline_wrong": 87,
+      "candidate_wrong_baseline_correct": 41,
+      "p_two_sided": 5.877404617853758e-05
+    },
+    "rep0_transitions": {
+      "0->0": 62,
+      "0->1": 87,
+      "1->0": 41,
+      "1->1": 260
+    },
+    "pass_at_k_overlap": {
+      "0->0": 26,
+      "0->1": 21,
+      "1->0": 21,
+      "1->1": 382
+    },
+    "pass_at_k_mcnemar": {
+      "candidate_only": 21,
+      "baseline_only": 21,
+      "p_two_sided": 1.0
+    }
+  }
+}

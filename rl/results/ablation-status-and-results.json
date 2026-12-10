@@ -1,0 +1,284 @@
+{
+  "as_of": "2026-12-10",
+  "protocol": "heldout 450 avg@3, 768 tokens, H0-core, no tools, no thinking",
+  "arms": {
+    "init": {
+      "status": "evaluated",
+      "design": "shared one-step SFT init",
+      "eval_dir": "heldout-q25-init-len768-h0core-k3",
+      "n": 450,
+      "reps": 3,
+      "avg_at_3": 0.6962962962962963,
+      "pass_at_3": 0.8955555555555555,
+      "parse_fail_rate": 0.1289,
+      "adapter": "/workspace/learning/output/q38-mg-q25-sft-init-20261205-072637/v0-20261205-152647/checkpoint-1"
+    },
+    "v1": {
+      "status": "evaluated",
+      "design": "binary; no DS; 80 hard; 80 steps",
+      "eval_dir": "heldout-q25-grpo-len768train-h0core-k3",
+      "n": 450,
+      "reps": 3,
+      "avg_at_3": 0.78,
+      "pass_at_3": 0.92,
+      "parse_fail_rate": 0.0252,
+      "adapter": "/workspace/learning/output/q38-mg-q25-grpo-rsi-len768-v1-20261207-012632/v0-20261207-092717/checkpoint-80"
+    },
+    "B1": {
+      "status": "evaluated",
+      "design": "multi reward; no DS; 1410; 500 steps; evaluated ckpt300",
+      "eval_dir": "heldout-q25-grpo-v2-nods-ckpt300-h0core-k3",
+      "n": 450,
+      "reps": 3,
+      "avg_at_3": 0.7770370370370371,
+      "pass_at_3": 0.8955555555555555,
+      "parse_fail_rate": 0.0074,
+      "adapter": "/workspace/learning/output/q38-mg-q25-grpo-rsi-v2-nods-20261208-195840/v0-20261209-035928/checkpoint-300"
+    },
+    "v2": {
+      "status": "evaluated",
+      "design": "multi reward; DS; 1410; 500 steps; selected ckpt500",
+      "eval_dir": "heldout-q25-grpo-v2-h0core-k3",
+      "n": 450,
+      "reps": 3,
+      "avg_at_3": 0.8133333333333334,
+      "pass_at_3": 0.9311111111111111,
+      "parse_fail_rate": 0.0044,
+      "adapter": "/workspace/learning/output/q38-mg-q25-grpo-rsi-v2-500-20261207-041356/v0-20261207-121452/checkpoint-500",
+      "pool1410": {
+        "eval_dir": "pool1410-q25-grpo-v2-h0core-k3",
+        "n": 1410,
+        "reps": 3,
+        "avg_at_3": 0.8304964539007093,
+        "pass_at_3": 0.9432624113475178,
+        "parse_fail_rate": 0.0047,
+        "adapter": "/workspace/learning/output/q38-mg-q25-grpo-rsi-v2-500-20261207-041356/v0-20261207-121452/checkpoint-500"
+      }
+    },
+    "C1": {
+      "status": "evaluated",
+      "design": "binary; DS; 1410; 500 steps; selected ckpt400",
+      "eval_dir": "heldout-q25-grpo-v2-binary-h0core-k3",
+      "n": 450,
+      "reps": 3,
+      "avg_at_3": 0.8533333333333334,
+      "pass_at_3": 0.9644444444444444,
+      "parse_fail_rate": 0.0096,
+      "adapter": "/workspace/learning/output/q38-mg-q25-grpo-rsi-v2-binary-20261209-075749/v0-20261209-155834/checkpoint-400"
+    },
+    "C2": {
+      "status": "training_complete_not_evaluated",
+      "design": "1.0/0.05/0; DS; 1410; 500 steps",
+      "run_id": "20261209-013920",
+      "checkpoints": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "performance_conclusion": null
+    },
+    "A-pool-composition": {
+      "status": "not_run",
+      "attribution": "unattributed"
+    }
+  },
+  "D_curve_same_v2_trajectory": [
+    {
+      "step": 100,
+      "avg_at_3": 0.7637037037037038,
+      "pass_at_3": 0.9044444444444445,
+      "eval_dir": "heldout-q25-grpo-v2-ckpt100-h0core-k3"
+    },
+    {
+      "step": 200,
+      "avg_at_3": 0.7785185185185185,
+      "pass_at_3": 0.9177777777777778,
+      "eval_dir": "heldout-q25-grpo-v2-ckpt200-h0core-k3"
+    },
+    {
+      "step": 300,
+      "avg_at_3": 0.8066666666666666,
+      "pass_at_3": 0.9288888888888889,
+      "eval_dir": "heldout-q25-grpo-v2-ckpt300-h0core-k3"
+    },
+    {
+      "step": 400,
+      "avg_at_3": 0.82,
+      "pass_at_3": 0.94,
+      "eval_dir": "heldout-q25-grpo-v2-ckpt400-h0core-k3"
+    },
+    {
+      "step": 500,
+      "avg_at_3": 0.8133333333333334,
+      "pass_at_3": 0.9311111111111111,
+      "eval_dir": "heldout-q25-grpo-v2-h0core-k3"
+    }
+  ],
+  "paired_comparisons": {
+    "ablation-B-v2-vs-B1.json": {
+      "delta_pp": 3.6296296296296293,
+      "ci95_pp": [
+        1.259259259259259,
+        6.148148148148149
+      ],
+      "bootstrap_draws": 5000,
+      "bootstrap_seed": 20261205,
+      "mcnemar_rep0": {
+        "candidate_correct_baseline_wrong": 50,
+        "candidate_wrong_baseline_correct": 25,
+        "p_two_sided": 0.0052282430040142824
+      },
+      "rep0_transitions": {
+        "0->0": 53,
+        "0->1": 50,
+        "1->0": 25,
+        "1->1": 322
+      },
+      "pass_at_k_overlap": {
+        "0->0": 21,
+        "0->1": 26,
+        "1->0": 10,
+        "1->1": 393
+      },
+      "pass_at_k_mcnemar": {
+        "candidate_only": 26,
+        "baseline_only": 10,
+        "p_two_sided": 0.011330984183587134
+      }
+    },
+    "ablation-B-B1-vs-init.json": {
+      "delta_pp": 8.074074074074074,
+      "ci95_pp": [
+        5.185185185185186,
+        10.962962962962964
+      ],
+      "bootstrap_draws": 5000,
+      "bootstrap_seed": 20261205,
+      "mcnemar_rep0": {
+        "candidate_correct_baseline_wrong": 87,
+        "candidate_wrong_baseline_correct": 41,
+        "p_two_sided": 5.877404617853758e-05
+      },
+      "rep0_transitions": {
+        "0->0": 62,
+        "0->1": 87,
+        "1->0": 41,
+        "1->1": 260
+      },
+      "pass_at_k_overlap": {
+        "0->0": 26,
+        "0->1": 21,
+        "1->0": 21,
+        "1->1": 382
+      },
+      "pass_at_k_mcnemar": {
+        "candidate_only": 21,
+        "baseline_only": 21,
+        "p_two_sided": 1.0
+      }
+    },
+    "ablation-B-B1-vs-v1.json": {
+      "delta_pp": -0.29629629629629617,
+      "ci95_pp": [
+        -2.740740740740741,
+        2.1481481481481484
+      ],
+      "bootstrap_draws": 5000,
+      "bootstrap_seed": 20261205,
+      "mcnemar_rep0": {
+        "candidate_correct_baseline_wrong": 46,
+        "candidate_wrong_baseline_correct": 48,
+        "p_two_sided": 0.9179230673157426
+      },
+      "rep0_transitions": {
+        "0->0": 55,
+        "0->1": 46,
+        "1->0": 48,
+        "1->1": 301
+      },
+      "pass_at_k_overlap": {
+        "0->0": 26,
+        "0->1": 10,
+        "1->0": 21,
+        "1->1": 393
+      },
+      "pass_at_k_mcnemar": {
+        "candidate_only": 10,
+        "baseline_only": 21,
+        "p_two_sided": 0.07075554598122835
+      }
+    },
+    "ablation-D-500-vs-400.json": {
+      "delta_pp": -0.6666666666666667,
+      "ci95_pp": [
+        -2.888888888888889,
+        1.6296296296296298
+      ],
+      "bootstrap_draws": 5000,
+      "bootstrap_seed": 20261205,
+      "mcnemar_rep0": {
+        "candidate_correct_baseline_wrong": 37,
+        "candidate_wrong_baseline_correct": 36,
+        "p_two_sided": 1.0
+      },
+      "rep0_transitions": {
+        "0->0": 42,
+        "0->1": 37,
+        "1->0": 36,
+        "1->1": 335
+      },
+      "pass_at_k_overlap": {
+        "0->0": 16,
+        "0->1": 11,
+        "1->0": 15,
+        "1->1": 408
+      },
+      "pass_at_k_mcnemar": {
+        "candidate_only": 11,
+        "baseline_only": 15,
+        "p_two_sided": 0.557197093963623
+      }
+    },
+    "final-comparison-q25-C1-binary-vs-v2.json": {
+      "delta_pp": 4.0,
+      "ci95_pp": [
+        1.4814814814814814,
+        6.518518518518519
+      ],
+      "bootstrap_draws": 5000,
+      "bootstrap_seed": 20261205,
+      "mcnemar_rep0": {
+        "candidate_correct_baseline_wrong": 50,
+        "candidate_wrong_baseline_correct": 23,
+        "p_two_sided": 0.002118172746400632
+      },
+      "rep0_transitions": {
+        "0->0": 28,
+        "0->1": 50,
+        "1->0": 23,
+        "1->1": 349
+      },
+      "pass_at_k_overlap": {
+        "0->0": 12,
+        "0->1": 19,
+        "1->0": 4,
+        "1->1": 415
+      },
+      "pass_at_k_mcnemar": {
+        "candidate_only": 19,
+        "baseline_only": 4,
+        "p_two_sided": 0.002599477767944336
+      }
+    }
+  },
+  "public_eval": "init/v2 MATH-500 and GSM8K running; not included in this archive",
+  "limitations": [
+    "one training seed per ablation",
+    "dynamic-sampling arms have unequal rollout/wall-clock compute",
+    "A pool composition not run",
+    "C2 has no performance evaluation",
+    "27B reference is not a homogeneous capacity-only control"
+  ]
+}

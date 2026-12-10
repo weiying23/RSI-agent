@@ -1,0 +1,35 @@
+{
+  "protocol": "1350 attempts (450 x 3), cap=768; T=parse_fail retokenized >= 767 tok",
+  "baseline_dir": "/workspace/learning/rsi-q38/eval/heldout-q25-grpo-v2-ckpt400-h0core-k3",
+  "trained_dir": "/workspace/learning/rsi-q38/eval/heldout-q25-grpo-v2-h0core-k3",
+  "baseline_counts": {
+    "C": 1107,
+    "T": 3,
+    "F": 4,
+    "W": 236
+  },
+  "trained_counts": {
+    "C": 1098,
+    "T": 1,
+    "F": 5,
+    "W": 246
+  },
+  "delta_pp": -0.67,
+  "net_pp_contribution": {
+    "T": 0.07,
+    "F": 0.0,
+    "W": -0.74
+  },
+  "transition_counts": {
+    "C->C": 988,
+    "C->F": 4,
+    "C->T": 1,
+    "C->W": 114,
+    "F->C": 4,
+    "T->C": 2,
+    "T->W": 1,
+    "W->C": 104,
+    "W->F": 1,
+    "W->W": 131
+  }
+}

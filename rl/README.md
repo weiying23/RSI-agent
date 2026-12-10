@@ -12,7 +12,7 @@ GRPO 训练，研究 RLVR 收益的**归属**。评测纪律完全继承主仓
 （纪律 §4/§8）：probe/promo 做选择，held-out 450 题 avg@3 出结论，
 单一判分实现，训练池与 held-out 零重叠。
 
-## 故事线（十篇，按时间顺序）
+## 故事线（十一篇，按时间顺序）
 
 | 篇 | 内容 | 一句话结论 |
 |---|---|---|
@@ -26,6 +26,7 @@ GRPO 训练，研究 RLVR 收益的**归属**。评测纪律完全继承主仓
 | [08](docs/08-ablation-B-and-D.md) | B/D组消融 | 动态采样是必要条件：净效应+3.63pp且98%来自数学；步数收益在400步后进入平台期 |
 | [09](docs/09-c2-training-complete.md) | C2训练阶段记录 | 无0.2部分分的C2已完成500步并保存全部checkpoint；尚未评测，不作性能结论 |
 | [10](docs/10-c1-binary-reward.md) | C组奖励消融 | **纯二元C1达85.33%，显著高于v2的81.33%；+4.00pp全部来自数学错误减少，多分量奖励不必要** |
+| [11](docs/11-ablation-archive.md) | 消融总档案 | B/D/C完成状态、配对JSON、配置、负面结果、残余失败与未归因项集中归档 |
 
 ## 总结果表（450 题 held-out avg@3，协议全程一致）
 
@@ -33,6 +34,7 @@ GRPO 训练，研究 RLVR 收益的**归属**。评测纪律完全继承主仓
 |---|---:|---:|---:|---:|
 | init（共享一步 SFT） | 69.63% | 89.56% | 12.89% | — |
 | v1（旧配方 GRPO） | 78.00% | 92.00% | 2.44% | **−0.74pp** |
+| B1（关闭动态采样） | 77.70% | 89.56% | 0.74% | **−1.93pp** |
 | **v2（文献配方 GRPO）** | **81.33%** | **93.11%** | 0.44% | **+0.81pp** |
 | **C1（DS + 纯二元奖励，最佳内部臂）** | **85.33%** | **96.44%** | 0.96% | **+4.67pp** |
 | 27B 参照 | 98.59% | 99.33% | 1.33% | — |
@@ -61,12 +63,13 @@ scripts/      全部可运行脚本：
   q38_eval.py               评测 harness（与 lockbox/ 同源；held-out 唯一读方）
   q38-rsi-reward-v1.py      二元奖励插件（v1）
   q38-rsi-reward-v2.py      多分量奖励插件（v2：1.0/0.2/0.05/0）
+  q38-rsi-reward-c2.py      C2奖励插件（1.0/0.05/0）
   compare_evals.py          固定SFT/GRPO目录的配对统计
   compare_paired_evals.py   任意同协议双臂的配对统计 + pass@k双向变化
   analyze_transitions.py    C/T/F/W 错误转移分解
   analyze_passk.py          pass@k 采样天花板
   audit_math_improvement.py 逐题审计（LaTeX-aware gold 检测）
-experiments/  四个实验配置（共享 init / v1 / v2 / 27B 参照），
+experiments/  共享init、v1/v2、27B参照及B/C组消融配置，
               ms-swift launcher 格式（另见 multi-dgx-setup 仓库）
 results/      判定用的全部 JSON/MD 原始分析产物
 ```
