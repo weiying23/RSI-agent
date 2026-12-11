@@ -1,0 +1,264 @@
+{
+  "title": "MATH-500 C1-1536 vs Init-1536：按官方科目与难度拆分",
+  "protocol": {
+    "baseline": "shared one-step SFT init",
+    "candidate": "C1@400",
+    "n": 500,
+    "reps": 3,
+    "max_new_tokens": 1536,
+    "max_length": 2048,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "grader": "math_verify",
+    "no_tools": true
+  },
+  "grouping": {
+    "subject": "official subject recovered from id=test/<subject>/<problem>.json",
+    "level": "official level recovered from template=math500/<Subject>/level_<1-5>"
+  },
+  "statistics": {
+    "avg": "mean of three per-problem correctness values; candidate minus baseline in percentage points",
+    "avg_ci95": "paired bootstrap within each subgroup, 5000 draws, seed=20261205; exploratory subgroup CIs without multiplicity correction",
+    "pass": "fraction with at least one correct answer among three reps",
+    "pass_new_lost": "candidate-only vs baseline-only pass@3 problems",
+    "pass_p": "two-sided exact McNemar on candidate-only and baseline-only pass@3 problems"
+  },
+  "main_result": {
+    "avg_delta_pp": 7.3999999999999995,
+    "avg_ci95_pp": [
+      4.866666666666667,
+      9.933333333333334
+    ],
+    "pass_delta_pp": 2.6,
+    "pass_mcnemar_p": 0.17106097355391156,
+    "W_delta_pp": 4.533333333333333,
+    "W_ci95_pp": [2.2, 6.866666666666665]
+  },
+  "conclusion": [
+    "Average accuracy improves across every official subject, but pass@3 gains are uneven.",
+    "Intermediate Algebra and Geometry have zero net pass@3 gain; Number Theory is negative despite positive avg and more always-correct problems.",
+    "The dominant pattern is improved stability on already reachable problems rather than uniform expansion of problem coverage.",
+    "Level 3 has negative pass@3 and Level 4 has zero net pass@3 despite positive avg; Level 5 is positive but not significant alone."
+  ],
+  "limitation": "Subgroup analyses are exploratory, with small samples and no multiplicity correction. GSM8K has no official subject labels; do not infer equivalent per-subject GSM8K results from this file.",
+  "by_subject": {
+    "algebra": {
+      "n": 124,
+      "init_avg": 67.74193548387098,
+      "C1_avg": 75.53763440860214,
+      "delta_avg_pp": 7.795698924731184,
+      "avg_ci95_pp": [
+        3.494623655913979,
+        12.096774193548388
+      ],
+      "init_pass": 86.29032258064517,
+      "C1_pass": 91.12903225806451,
+      "delta_pass_pp": 4.838709677419355,
+      "pass_new": 9,
+      "pass_lost": 3,
+      "pass_p": 0.14599609375,
+      "always_correct_init": 54,
+      "always_correct_C1": 71
+    },
+    "counting_and_probability": {
+      "n": 38,
+      "init_avg": 35.08771929824561,
+      "C1_avg": 51.754385964912274,
+      "delta_avg_pp": 16.666666666666664,
+      "avg_ci95_pp": [
+        6.140350877192985,
+        27.192982456140353
+      ],
+      "init_pass": 60.526315789473685,
+      "C1_pass": 65.78947368421053,
+      "delta_pass_pp": 5.263157894736842,
+      "pass_new": 5,
+      "pass_lost": 3,
+      "pass_p": 0.7265625,
+      "always_correct_init": 4,
+      "always_correct_C1": 16
+    },
+    "geometry": {
+      "n": 41,
+      "init_avg": 46.34146341463415,
+      "C1_avg": 47.967479674796756,
+      "delta_avg_pp": 1.626016260162602,
+      "avg_ci95_pp": [
+        -6.5040650406504055,
+        9.756097560975611
+      ],
+      "init_pass": 60.97560975609756,
+      "C1_pass": 60.97560975609756,
+      "delta_pass_pp": 0.0,
+      "pass_new": 2,
+      "pass_lost": 2,
+      "pass_p": 1.0,
+      "always_correct_init": 11,
+      "always_correct_C1": 14
+    },
+    "intermediate_algebra": {
+      "n": 97,
+      "init_avg": 31.615120274914087,
+      "C1_avg": 36.76975945017182,
+      "delta_avg_pp": 5.154639175257731,
+      "avg_ci95_pp": [
+        0.3436426116838487,
+        10.309278350515463
+      ],
+      "init_pass": 49.48453608247423,
+      "C1_pass": 49.48453608247423,
+      "delta_pass_pp": 0.0,
+      "pass_new": 8,
+      "pass_lost": 8,
+      "pass_p": 1.0,
+      "always_correct_init": 17,
+      "always_correct_C1": 22
+    },
+    "number_theory": {
+      "n": 62,
+      "init_avg": 55.91397849462365,
+      "C1_avg": 62.365591397849464,
+      "delta_avg_pp": 6.451612903225806,
+      "avg_ci95_pp": [
+        -2.6881720430107525,
+        15.053763440860218
+      ],
+      "init_pass": 79.03225806451613,
+      "C1_pass": 77.41935483870968,
+      "delta_pass_pp": -1.6129032258064515,
+      "pass_new": 6,
+      "pass_lost": 7,
+      "pass_p": 1.0,
+      "always_correct_init": 17,
+      "always_correct_C1": 27
+    },
+    "prealgebra": {
+      "n": 82,
+      "init_avg": 61.382113821138205,
+      "C1_avg": 68.29268292682926,
+      "delta_avg_pp": 6.910569105691057,
+      "avg_ci95_pp": [
+        7.429693716622624e-16,
+        14.227642276422763
+      ],
+      "init_pass": 79.26829268292683,
+      "C1_pass": 81.70731707317073,
+      "delta_pass_pp": 2.4390243902439024,
+      "pass_new": 7,
+      "pass_lost": 5,
+      "pass_p": 0.7744140625,
+      "always_correct_init": 35,
+      "always_correct_C1": 43
+    },
+    "precalculus": {
+      "n": 56,
+      "init_avg": 33.33333333333333,
+      "C1_avg": 43.452380952380956,
+      "delta_avg_pp": 10.119047619047619,
+      "avg_ci95_pp": [
+        1.785714285714288,
+        17.857142857142858
+      ],
+      "init_pass": 53.57142857142857,
+      "C1_pass": 60.71428571428571,
+      "delta_pass_pp": 7.142857142857142,
+      "pass_new": 8,
+      "pass_lost": 4,
+      "pass_p": 0.3876953125,
+      "always_correct_init": 8,
+      "always_correct_C1": 16
+    }
+  },
+  "by_level": {
+    "1": {
+      "n": 43,
+      "init_avg": 83.72093023255815,
+      "C1_avg": 83.72093023255812,
+      "delta_avg_pp": 0.0,
+      "avg_ci95_pp": [
+        -6.2015503875969,
+        6.976744186046512
+      ],
+      "init_pass": 93.02325581395348,
+      "C1_pass": 95.34883720930233,
+      "delta_pass_pp": 2.3255813953488373,
+      "pass_new": 1,
+      "pass_lost": 0,
+      "pass_p": 1.0,
+      "always_correct_init": 30,
+      "always_correct_C1": 29
+    },
+    "2": {
+      "n": 90,
+      "init_avg": 70.0,
+      "C1_avg": 79.62962962962962,
+      "delta_avg_pp": 9.629629629629632,
+      "avg_ci95_pp": [
+        4.444444444444445,
+        14.814814814814817
+      ],
+      "init_pass": 85.55555555555556,
+      "C1_pass": 90.0,
+      "delta_pass_pp": 4.444444444444445,
+      "pass_new": 5,
+      "pass_lost": 1,
+      "pass_p": 0.21875,
+      "always_correct_init": 45,
+      "always_correct_C1": 58
+    },
+    "3": {
+      "n": 105,
+      "init_avg": 61.58730158730158,
+      "C1_avg": 70.47619047619048,
+      "delta_avg_pp": 8.888888888888891,
+      "avg_ci95_pp": [
+        2.2222222222222237,
+        15.238095238095239
+      ],
+      "init_pass": 88.57142857142857,
+      "C1_pass": 86.66666666666667,
+      "delta_pass_pp": -1.9047619047619049,
+      "pass_new": 6,
+      "pass_lost": 8,
+      "pass_p": 0.79052734375,
+      "always_correct_init": 33,
+      "always_correct_C1": 55
+    },
+    "4": {
+      "n": 128,
+      "init_avg": 41.40625,
+      "C1_avg": 49.479166666666664,
+      "delta_avg_pp": 8.072916666666668,
+      "avg_ci95_pp": [
+        2.604166666666668,
+        13.802083333333334
+      ],
+      "init_pass": 60.9375,
+      "C1_pass": 60.9375,
+      "delta_pass_pp": 0.0,
+      "pass_new": 13,
+      "pass_lost": 13,
+      "pass_p": 1.0,
+      "always_correct_init": 27,
+      "always_correct_C1": 47
+    },
+    "5": {
+      "n": 134,
+      "init_avg": 25.37313432835821,
+      "C1_avg": 31.84079601990049,
+      "delta_avg_pp": 6.467661691542288,
+      "avg_ci95_pp": [
+        1.9900497512437818,
+        11.194029850746269
+      ],
+      "init_pass": 44.02985074626866,
+      "C1_pass": 51.49253731343284,
+      "delta_pass_pp": 7.462686567164178,
+      "pass_new": 20,
+      "pass_lost": 10,
+      "pass_p": 0.09873714670538902,
+      "always_correct_init": 11,
+      "always_correct_C1": 20
+    }
+  }
+}

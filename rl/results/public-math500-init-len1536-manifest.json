@@ -98,6 +98,7 @@
   "analyses": [
     "public-comparison-math500-init-C1-len1536.json",
     "public-comparison-math500-init-C1-len1536.md",
-    "public-math500-init-C1-len1536-cost.json"
+    "public-math500-init-C1-len1536-cost.json",
+    "public-math500-C1-vs-init-len1536-by-type.json"
   ]
 }

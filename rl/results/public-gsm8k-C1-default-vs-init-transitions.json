@@ -34,5 +34,25 @@
     "W->F": 6,
     "W->T": 7,
     "W->W": 397
+  },
+  "paired_bootstrap_ci95_pp": {
+    "T": [
+      -0.20217336365933786,
+      -0.025271670457417232
+    ],
+    "F": [
+      4.169825625473845,
+      5.812484205205964
+    ],
+    "W": [
+      1.0607783674500886,
+      3.6643922163254996
+    ]
+  },
+  "bootstrap": {
+    "draws": 5000,
+    "seed": 20261205,
+    "unit": "problem; mean over three paired reps",
+    "note": "Exploratory component CIs; total accuracy canonical comparison remains public-comparison-gsm8k-C1-default-vs-init.json"
   }
 }
