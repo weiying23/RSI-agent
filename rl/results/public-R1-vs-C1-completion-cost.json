@@ -1,0 +1,61 @@
+{
+  "scope": "R1@400 vs C1@400 public evaluation completion-token cost under identical generation caps and contexts; default backend only for GSM8K",
+  "datasets": {
+    "MATH_1536": {
+      "cap": 1536,
+      "arms": {
+        "C1": {
+          "dir": "/workspace/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536",
+          "n": 1500,
+          "completion_tokens_total": 910197,
+          "completion_tokens_mean": 606.798,
+          "median": 522.0,
+          "p90": 1086,
+          "p95": 1264,
+          "max": 1536,
+          "at_or_above_cap_minus_1": 35
+        },
+        "R1": {
+          "dir": "/workspace/learning/rsi-q38/eval/math500-q25-R1-h0core-k3-len1536",
+          "n": 1500,
+          "completion_tokens_total": 993525,
+          "completion_tokens_mean": 662.35,
+          "median": 576.0,
+          "p90": 1208,
+          "p95": 1408,
+          "max": 1537,
+          "at_or_above_cap_minus_1": 46
+        }
+      },
+      "token_change_R1_vs_C1": 0.0915494118306257
+    },
+    "GSM8K_768": {
+      "cap": 768,
+      "arms": {
+        "C1": {
+          "dir": "/workspace/learning/rsi-q38/eval-import/gsm8k-q25-C1-default-h0core-k3",
+          "n": 3957,
+          "completion_tokens_total": 1207767,
+          "completion_tokens_mean": 305.2228961334344,
+          "median": 290,
+          "p90": 444,
+          "p95": 504,
+          "max": 768,
+          "at_or_above_cap_minus_1": 14
+        },
+        "R1": {
+          "dir": "/workspace/learning/rsi-q38/eval/gsm8k-q25-R1-h0core-k3",
+          "n": 3957,
+          "completion_tokens_total": 1300304,
+          "completion_tokens_mean": 328.60854182461463,
+          "median": 312,
+          "p90": 480,
+          "p95": 550,
+          "max": 768,
+          "at_or_above_cap_minus_1": 27
+        }
+      },
+      "token_change_R1_vs_C1": 0.0766182550111072
+    }
+  }
+}

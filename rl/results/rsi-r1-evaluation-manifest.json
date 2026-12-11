@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-11",
+  "scope": "Promo-selected R1@400 final evaluation; selection frozen before held-out/public results",
+  "selected_adapter": "output/q38-mg-q25-grpo-rsi-r1-C1-pool1410-ds500-20261210-083728/v0-20261210-163824/checkpoint-400",
+  "selected_adapter_sha256": "f012f00119bf71391800d111951e25f3f1eb0e16b516cef5cfbaa40f940013a2",
+  "selection_evidence": "rl/results/selection-q25-rsi-r1-pool1410.json",
+  "raw_data_policy": "Raw generations stay only in rsi-q38/eval outside git. This manifest archives paths, metrics, sizes and SHA256 hashes, not answer text.",
+  "evaluations": {
+    "heldout_450_768": {
+      "summary": {
+        "split": "heldout",
+        "n": 450,
+        "reps": 3,
+        "accuracy_avg_at_reps": 0.8674074074074074,
+        "attempt_metrics": {
+          "n": 1350,
+          "accuracy": 0.8674,
+          "mean_resp_chars": 569.0,
+          "multi_boxed_rate": 0.0037,
+          "parse_fail_rate": 0.0237,
+          "no_reasoning_rate": 0.0
+        },
+        "adapter": "/workspace/learning/output/q38-mg-q25-grpo-rsi-r1-C1-pool1410-ds500-20261210-083728/v0-20261210-163824/checkpoint-400",
+        "model": "/workspace/learning/models/Qwen2.5-3B-Instruct",
+        "grader": "numeric",
+        "model_type": "qwen2",
+        "template": "qwen2_5",
+        "harness": {
+          "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+          "k_shots": 0,
+          "format_retry": 0,
+          "self_consistency_k": 1,
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_new_tokens": 768,
+          "enable_thinking": null
+        },
+        "vllm_engine_kwargs": null,
+        "raw_files": [
+          "raw-r0.jsonl",
+          "raw-r1.jsonl",
+          "raw-r2.jsonl"
+        ]
+      },
+      "files": {
+        "input.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-rsi-r1-ckpt400-h0core-k3/input.jsonl",
+          "bytes": 183268,
+          "sha256": "ae3f6ffc902812382879a6ef372f4819af38645038ef701d3cd897a9b68fea1c"
+        },
+        "harness.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-rsi-r1-ckpt400-h0core-k3/harness.json",
+          "bytes": 371,
+          "sha256": "5b058281080f7e23f766b8207553c0c283bd8ad46af071c04f55db8130718ed7"
+        },
+        "per_problem.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-rsi-r1-ckpt400-h0core-k3/per_problem.jsonl",
+          "bytes": 36465,
+          "sha256": "24c3b9a02b41797092a1ac7e1feec726ac4f845271f9e2dbc9324a192826c209"
+        },
+        "summary.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-rsi-r1-ckpt400-h0core-k3/summary.json",
+          "bytes": 1067,
+          "sha256": "8276f208cec9d79dea9b1d0cb6d936a4709c44cb3768d48d8164a11236f90322"
+        },
+        "grades-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-rsi-r1-ckpt400-h0core-k3/grades-r0.jsonl",
+          "bytes": 106165,
+          "sha256": "30d0a018e8436e8facb56ef9dc8d224e6ca74bfa7fe88649233b85f8bbb8a819"
+        },
+        "grades-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-rsi-r1-ckpt400-h0core-k3/grades-r1.jsonl",
+          "bytes": 106241,
+          "sha256": "d13085a2d61c15a4cac3a20292ad74e8e03c25327f689ac054c3743855ec59ca"
+        },
+        "grades-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-rsi-r1-ckpt400-h0core-k3/grades-r2.jsonl",
+          "bytes": 106179,
+          "sha256": "a7296a9dd3c981faa08763a324f3cc0c4e41b32a70723e6a3199a79b2dc847db"
+        },
+        "raw-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-rsi-r1-ckpt400-h0core-k3/raw-r0.jsonl",
+          "bytes": 1134156,
+          "sha256": "633466cd24dbc6b858908ca928b81448d66f6c2ea7962149b1c156dd1f3eecb3"
+        },
+        "raw-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-rsi-r1-ckpt400-h0core-k3/raw-r1.jsonl",
+          "bytes": 1120954,
+          "sha256": "ab77240ea1a9e6c190bf14fd4a8384c549b6396757357d6ffa263499d981f740"
+        },
+        "raw-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-rsi-r1-ckpt400-h0core-k3/raw-r2.jsonl",
+          "bytes": 1120252,
+          "sha256": "8f7616de7d0b3b9d749e425896bbf2621fd0628d9a622f9d3a25d79240642f86"
+        }
+      }
+    },
+    "GSM8K_1319_768": {
+      "summary": {
+        "split": "custom:gsm8k-test.q38.jsonl",
+        "n": 1319,
+        "reps": 3,
+        "accuracy_avg_at_reps": 0.796310336113217,
+        "attempt_metrics": {
+          "n": 3957,
+          "accuracy": 0.7963,
+          "mean_resp_chars": 694.5,
+          "multi_boxed_rate": 0.0061,
+          "parse_fail_rate": 0.0187,
+          "no_reasoning_rate": 0.0
+        },
+        "adapter": "/workspace/learning/output/q38-mg-q25-grpo-rsi-r1-C1-pool1410-ds500-20261210-083728/v0-20261210-163824/checkpoint-400",
+        "model": "/workspace/learning/models/Qwen2.5-3B-Instruct",
+        "grader": "numeric",
+        "model_type": "qwen2",
+        "template": "qwen2_5",
+        "harness": {
+          "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+          "k_shots": 0,
+          "format_retry": 0,
+          "self_consistency_k": 1,
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_new_tokens": 768,
+          "enable_thinking": null
+        },
+        "vllm_engine_kwargs": null,
+        "raw_files": [
+          "raw-r0.jsonl",
+          "raw-r1.jsonl",
+          "raw-r2.jsonl"
+        ]
+      },
+      "files": {
+        "input.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/gsm8k-q25-R1-h0core-k3/input.jsonl",
+          "bytes": 765407,
+          "sha256": "00c5a99f5e2ee13e99215cfbd98d934917708f66ea9ed3c49a79459b90ceacfe"
+        },
+        "harness.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/gsm8k-q25-R1-h0core-k3/harness.json",
+          "bytes": 371,
+          "sha256": "5b058281080f7e23f766b8207553c0c283bd8ad46af071c04f55db8130718ed7"
+        },
+        "per_problem.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/gsm8k-q25-R1-h0core-k3/per_problem.jsonl",
+          "bytes": 106273,
+          "sha256": "e464f4ffdabd3182d3fbb1f767d389e7df70c0d2cb4ef73ed36b014ac7115809"
+        },
+        "summary.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/gsm8k-q25-R1-h0core-k3/summary.json",
+          "bytes": 1087,
+          "sha256": "b0d44aa7e965cd2d4ceaddb3245991c7f3d83670a5c86397444a47c0990e99df"
+        },
+        "grades-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/gsm8k-q25-R1-h0core-k3/grades-r0.jsonl",
+          "bytes": 307355,
+          "sha256": "3cd49c42d83e792096dff0635d0f5c1ba1780d31ff3180abce7ef0cbbb69c52c"
+        },
+        "grades-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/gsm8k-q25-R1-h0core-k3/grades-r1.jsonl",
+          "bytes": 307414,
+          "sha256": "062fb8aa157623909127980b8760adf0dc1ea8d4916adbbf132ef42e03e90718"
+        },
+        "grades-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/gsm8k-q25-R1-h0core-k3/grades-r2.jsonl",
+          "bytes": 307310,
+          "sha256": "3e9c52e67eaae3c000b24ef53a88f4c1269ea4f4a8fc3c844d918c5b5be31faa"
+        },
+        "raw-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/gsm8k-q25-R1-h0core-k3/raw-r0.jsonl",
+          "bytes": 3717249,
+          "sha256": "81485e0cea2e7fdcc746549e4c3182046e2e0fae8cb0e53594268c0d4b0d4897"
+        },
+        "raw-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/gsm8k-q25-R1-h0core-k3/raw-r1.jsonl",
+          "bytes": 3720725,
+          "sha256": "b8de0fadf39af850d720a7b3690d1721f4171ad94d498418e9ba14a675873a1b"
+        },
+        "raw-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/gsm8k-q25-R1-h0core-k3/raw-r2.jsonl",
+          "bytes": 3693147,
+          "sha256": "131e91d920e5ce13c3bf15093d665a54657c3b17f70e41921f3e1cae90f77a58"
+        }
+      }
+    },
+    "MATH_500_1536": {
+      "summary": {
+        "split": "custom:math500-test.q38.jsonl",
+        "n": 500,
+        "reps": 3,
+        "accuracy_avg_at_reps": 0.5986666666666667,
+        "attempt_metrics": {
+          "n": 1500,
+          "accuracy": 0.5987,
+          "mean_resp_chars": 1427.3,
+          "multi_boxed_rate": 0.0047,
+          "parse_fail_rate": 0.0307,
+          "no_reasoning_rate": 0.0
+        },
+        "adapter": "/workspace/learning/output/q38-mg-q25-grpo-rsi-r1-C1-pool1410-ds500-20261210-083728/v0-20261210-163824/checkpoint-400",
+        "model": "/workspace/learning/models/Qwen2.5-3B-Instruct",
+        "grader": "math_verify",
+        "model_type": "qwen2",
+        "template": "qwen2_5",
+        "harness": {
+          "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+          "k_shots": 0,
+          "format_retry": 0,
+          "self_consistency_k": 1,
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_new_tokens": 1536,
+          "enable_thinking": null
+        },
+        "vllm_engine_kwargs": null,
+        "raw_files": [
+          "raw-r0.jsonl",
+          "raw-r1.jsonl",
+          "raw-r2.jsonl"
+        ]
+      },
+      "files": {
+        "input.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-R1-h0core-k3-len1536/input.jsonl",
+          "bytes": 290785,
+          "sha256": "5e5655323f3285894a809c3e0f94d74598fa6c52a0b6773fc68d5f820806eddb"
+        },
+        "harness.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-R1-h0core-k3-len1536/harness.json",
+          "bytes": 372,
+          "sha256": "d3ffcef0e10af2a24f84703bca9c044d520459c45ef46eceb03833ff3ff61b5d"
+        },
+        "per_problem.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-R1-h0core-k3-len1536/per_problem.jsonl",
+          "bytes": 46739,
+          "sha256": "d986c40593c47af452731a0b46478591ae671cf715906b07ab7001c54a83d327"
+        },
+        "summary.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-R1-h0core-k3-len1536/summary.json",
+          "bytes": 1095,
+          "sha256": "a9102204b371bf6f1804bb52e49c34a70a1829b7748f06b1d9492cf5372b10c9"
+        },
+        "grades-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-R1-h0core-k3-len1536/grades-r0.jsonl",
+          "bytes": 160309,
+          "sha256": "4c445fd50b003556bad7b606fd9ea7c5667a14c3d7dece7820ac12ca21a3297a"
+        },
+        "grades-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-R1-h0core-k3-len1536/grades-r1.jsonl",
+          "bytes": 160483,
+          "sha256": "144411de46ed1cf8cbb25c06874657dcfe92d152f832ea0795293c691a51aa74"
+        },
+        "grades-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-R1-h0core-k3-len1536/grades-r2.jsonl",
+          "bytes": 160450,
+          "sha256": "7e4e9af83192d32ab94dd29611efcb7acda6755f287964a705a39e54bed31dcb"
+        },
+        "raw-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-R1-h0core-k3-len1536/raw-r0.jsonl",
+          "bytes": 2152119,
+          "sha256": "5c5367ba2e1908ab6be1c67eb5cc2f3a44b5a2bd3789a9c0d6973e405453be19"
+        },
+        "raw-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-R1-h0core-k3-len1536/raw-r1.jsonl",
+          "bytes": 2168561,
+          "sha256": "c76c49ed5cfc49b3d704b1717954e8b4ddb055e3d504f47c1e6a270184a306e3"
+        },
+        "raw-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-R1-h0core-k3-len1536/raw-r2.jsonl",
+          "bytes": 2161757,
+          "sha256": "c398268d81aa0ca533a1ef266a10fe7b08bf9890942dbc673c2162c14caa5cc0"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "experiment": "R1 continued online GRPO from C1@400",
+  "run_id": "20261210-083728",
+  "status": "completed_500_of_500_EXIT_0",
+  "config": "rl/experiments/q25-grpo-rsi-r1-C1-pool1410-ds500.conf",
+  "config_sha256": "c1284761dbaa6e32c0d6c4f183402a22217e8ca5e9327cec8b9885cb2f9ae04d",
+  "rank0_log": "logs/q38-mg-q25-grpo-rsi-r1-C1-pool1410-ds500-20261210-083728-r0.log",
+  "rank0_log_sha256": "3ca63cc62bc8ff11ec0840c31645f288ae218b42b79380282b17e5f520719eb9",
+  "run_output": "output/q38-mg-q25-grpo-rsi-r1-C1-pool1410-ds500-20261210-083728/v0-20261210-163824",
+  "infrastructure": "three-node Megatron PP3 with separate vLLM rollout server; one local GB10 observed, no assumption of equal utilization across nodes",
+  "training_wall_time": {
+    "start_from_output_args": "2026-12-10T08:38:26-08:00",
+    "selected_checkpoint_400_saved": "2026-12-10T17:27:27-08:00",
+    "full_run_end_from_log": "2026-12-10T19:53:31-08:00",
+    "to_selected_checkpoint_400": "8h 49m 01s",
+    "to_selected_checkpoint_400_seconds": 31741,
+    "to_selected_checkpoint_400_seconds_per_step": 79.3525,
+    "full_500_step_selection_run": "11h 15m 05s",
+    "full_500_step_selection_run_seconds": 40505,
+    "full_500_step_seconds_per_step": 81.01,
+    "original_C1_full_500_step_reference": "7h 25m 17s",
+    "note": "R1@400 is the selected model, but the full 500-step run was consumed to evaluate all five promo candidates. Init-1536 public evaluation ran concurrently during part of R1, so wall time is not an isolated compute-matched comparison."
+  },
+  "training_accounting": {
+    "scheduled_training_steps": 500,
+    "selected_checkpoint_step": 400,
+    "selected_incremental_steps_from_C1_at_400": 400,
+    "selected_cumulative_steps_from_shared_SFT_init": 800,
+    "actual_nonzero_gradient_updates": null,
+    "generated_or_completion_tokens": null,
+    "missing_reason": "The preserved local rank0 log contains reward/DS diagnostics but not the last-pipeline-stage per-step logging.jsonl. No optimizer/RNG state was saved. Do not infer actual nonzero updates or generated tokens from the 500-step schedule.",
+    "rank0_ds_retry_exhausted_warnings": 156,
+    "rank0_grade_parse_fail": "33/1229",
+    "tracebacks": 0,
+    "out_of_memory_events": 0
+  },
+  "checkpoint_adapter_sha256": {
+    "100": "cac5d68af330ac8dcd91fed108ee52b7415a2961c01cf36c1f975f333f1b3670",
+    "200": "5b5757a26a8e25bc590183ef5f8f2d98db4064e8892209ff036d9715aecbc8c2",
+    "300": "d65c49212d8804af1fc10199ea620735161b00755ce1a837a8e285b68a615d6c",
+    "400": "f012f00119bf71391800d111951e25f3f1eb0e16b516cef5cfbaa40f940013a2",
+    "500": "797c9a93788ab61d47a67c67b6e9d7388693c15940e34c3f2d70da81245cb9f8"
+  },
+  "claim_boundary": "This is continued online GRPO from C1@400, not a compute-matched demonstration of a distinct RSI mechanism. Missing generation-token and nonzero-update accounting must remain explicit."
+}

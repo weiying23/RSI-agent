@@ -1,0 +1,49 @@
+{
+  "experiment": "RSI R1 continued online GRPO from C1@400; original 1410 pool, DS, shuffle, binary reward, G=3",
+  "run_id": "20261210-083728",
+  "run_output": "output/q38-mg-q25-grpo-rsi-r1-C1-pool1410-ds500-20261210-083728/v0-20261210-163824",
+  "training_status": "completed_500_of_500_EXIT_0",
+  "selection_data": "promo 40, avg@1, H0-core, no thinking, 768 tokens",
+  "rule": "highest accuracy; ties: lower parse_fail, then later checkpoint; fixed before held-out/public evaluation",
+  "candidates": [
+    {
+      "step": 100,
+      "accuracy": 0.8,
+      "parse_fail": 0.0,
+      "eval_dir": "rsi-q38/eval/promo-q25-rsi-r1-ckpt100-len768"
+    },
+    {
+      "step": 200,
+      "accuracy": 0.85,
+      "parse_fail": 0.0,
+      "eval_dir": "rsi-q38/eval/promo-q25-rsi-r1-ckpt200-len768"
+    },
+    {
+      "step": 300,
+      "accuracy": 0.8,
+      "parse_fail": 0.1,
+      "eval_dir": "rsi-q38/eval/promo-q25-rsi-r1-ckpt300-len768"
+    },
+    {
+      "step": 400,
+      "accuracy": 0.9,
+      "parse_fail": 0.075,
+      "eval_dir": "rsi-q38/eval/promo-q25-rsi-r1-ckpt400-len768"
+    },
+    {
+      "step": 500,
+      "accuracy": 0.85,
+      "parse_fail": 0.025,
+      "eval_dir": "rsi-q38/eval/promo-q25-rsi-r1-ckpt500-len768"
+    }
+  ],
+  "selected": {
+    "step": 400,
+    "accuracy": 0.9,
+    "parse_fail": 0.075,
+    "adapter": "output/q38-mg-q25-grpo-rsi-r1-C1-pool1410-ds500-20261210-083728/v0-20261210-163824/checkpoint-400",
+    "incremental_training_steps_from_C1_at_400": 400,
+    "cumulative_training_steps_from_shared_SFT_init": 800
+  },
+  "selection_boundary": "Promo 40 is used only for checkpoint selection and is not a performance conclusion. Held-out 450 and public sets were not used for selection and cannot be used to change the selected checkpoint."
+}
