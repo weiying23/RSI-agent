@@ -30,6 +30,26 @@ GRPO 训练，研究 RLVR 收益的**归属**。评测纪律完全继承主仓
 | [12](docs/12-public-external-validation.md) | 公共集外部验证 | GSM8K +3.99pp、MATH-500 +2.73pp，但两者增益均由格式主导；GSM8K pass@3略降 |
 | [13](docs/13-c1-multidimensional-report.md) | C1多维综合评估 | 同400步仍显著优于v2；公共W数学转正并扩大覆盖，但回答变长、MATH截断吞噬部分收益 |
 
+## 文档归类与阅读入口
+
+编号表示实验发生的时间顺序；按研究用途，当前文档分为五类：
+
+| 类别 | 文档 | 主要回答的问题 |
+|---|---|---|
+| **问题与方法** | [01](docs/01-truncation-accident-and-question.md)、[02](docs/02-attribution-method.md) | 为什么总分提升可能是假象；如何用C/T/F/W、反事实和pass@k拆解收益 |
+| **基线与参照** | [03](docs/03-grpo-v1-format-only.md)、[04](docs/04-27b-saturation.md) | 旧3B配方是否只修格式；27B参照为何接近饱和 |
+| **主配方、审计与泛化** | [05](docs/05-literature-recipe-v2.md)、[06](docs/06-per-problem-audit.md)、[07](docs/07-pool-generalization.md) | v2为何出现数学收益；逐题改进是否真实；能否泛化到1410题 |
+| **消融、奖励与负面结果** | [08](docs/08-ablation-B-and-D.md)、[09](docs/09-c2-training-complete.md)、[10](docs/10-c1-binary-reward.md)、[11](docs/11-ablation-archive.md) | DS、步数和奖励分别有什么作用；C2回退及尚未完成的控制是什么 |
+| **公共验证与综合判断** | [12](docs/12-public-external-validation.md)、[13](docs/13-c1-multidimensional-report.md) | 提升是否迁移到GSM8K/MATH-500；数学、格式、覆盖和成本如何权衡 |
+
+推荐阅读路径：
+
+- **只看结论**：本README → [13综合报告](docs/13-c1-multidimensional-report.md) → [11消融档案](docs/11-ablation-archive.md)。
+- **理解归因方法**：01 → 02 → 06 → 07。
+- **复现实验**：11中的配置/证据索引 → `experiments/` → `scripts/` → `results/`。
+- **跟踪当前RSI-R1**：13的§8 → `results/ablation-status-and-results.json`的`rsi_r1` →
+  `experiments/q25-grpo-rsi-r1-C1-pool1410-ds500.conf`。R1仍在训练，尚无新一轮能力结论。
+
 ## 总结果表（450 题 held-out avg@3，协议全程一致）
 
 | 臂 | avg@3 | pass@3 | parse_fail | 数学净贡献(vs init) |
@@ -51,6 +71,18 @@ v2−v1 配方效应 +3.33pp [0.89, 5.78] p=0.017（其中一半来自数学）�
 |---|---:|---:|---:|---:|---:|
 | MATH-500 | 46.20 / 61.60% | 48.93 / 63.00% | **50.87 / 65.40%** | +1.93pp（不显著） | **+4.40pp** |
 | GSM8K（默认后端） | 73.16 / 89.54% | 77.15 / 88.78% | **80.44 / 91.28%** | **+3.29pp [+1.87,+4.65]** | **+3.11pp** |
+
+MATH-500生成预算补充对照（同样三轮、无工具，非官方榜单）：
+
+| 模型 | 768 avg/pass@3 | 1536 avg/pass@3 | 1536−768 avg |
+|---|---:|---:|---:|
+| Init | 46.20 / 61.60% | **50.13 / 69.40%** | **+3.93pp [+1.60,+6.20]** |
+| C1 | 50.87 / 65.40% | **57.53 / 72.00%** | **+6.67pp [+3.93,+9.33]** |
+
+相同1536预算下，C1−Init avg为**+7.40pp [+4.87,+9.93]**，rep0 McNemar p=0.000125；
+pass仅+2.60pp且不显著（p=0.1711）。C1的completion token总量比Init多28.12%，
+所以同预算数学avg提升成立，但仍伴随回答变长的成本。原始回答不进入git，配对统计见
+`results/public-comparison-math500-init-C1-len1536.{json,md}`。
 
 v2单独的公共增益由格式主导；C1则在两个公共集都出现正W数学贡献。
 MATH-500中T截断−2.33pp抵消了大部分数学收益；C1的1536-token补充诊断为57.53/72.00%，
@@ -95,7 +127,9 @@ scripts/      全部可运行脚本：
   audit_math_improvement.py 逐题审计（LaTeX-aware gold 检测）
 experiments/  共享init、v1/v2、27B参照及B/C组消融配置，
               ms-swift launcher 格式（另见 multi-dgx-setup 仓库）
-results/      判定用的全部 JSON/MD 原始分析产物
+results/      机器可读指标、配对比较、成本、哈希和运行状态（JSON/MD）；
+              原始模型回答保留在git之外的eval/eval-import目录
+  recovered-training-logs/  v1/v2/C1/C2原始训练日志副本、逐步题目ID和replay审计数据
 ```
 
 ## 复现要点

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-10",
+  "run_id": "20261210-064402",
+  "run_name": "q25-grpo-rsi-r1-C1-replay400",
+  "status": "intentionally_stopped",
+  "last_logged_step": 170,
+  "exit_code": 137,
+  "reason": "Stopped by operator after identifying that DS=false and dataset_shuffle=false made this a fixed-sequence control rather than the intended adaptive RSI mainline.",
+  "preserved": [
+    "all rank logs",
+    "checkpoint-100",
+    "partial completions and training logs on node3"
+  ],
+  "replacement": "q25-grpo-rsi-r1-C1-original-pool-ds500",
+  "replacement_run_id": "20261210-082537",
+  "replacement_design": "C1@400; C1 historical accepted-prompt pool; fresh on-policy G=3 rollouts; binary reward; DS=true; dataset_shuffle=true; 500 updates"
+}

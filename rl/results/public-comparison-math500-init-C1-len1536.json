@@ -1,0 +1,213 @@
+{
+  "title": "MATH-500 Init/C1：768与1536生成预算配对比较",
+  "protocol": {
+    "n": 500,
+    "reps": 3,
+    "grader": "math_verify",
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "no_tools": true,
+    "selection_use": "none; supplementary diagnostics only"
+  },
+  "arms": {
+    "init_768": {
+      "label": "init_768",
+      "dir": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-init-h0core-k3",
+      "n": 500,
+      "reps": 3,
+      "accuracy_avg_at_k": 0.462,
+      "pass_at_k": 0.616,
+      "never_correct_at_k": 192,
+      "always_correct_at_k": 151,
+      "per_rep_accuracy": [
+        0.466,
+        0.464,
+        0.456
+      ],
+      "attempt_metrics": {
+        "n": 1500,
+        "accuracy": 0.462,
+        "mean_resp_chars": 840.5,
+        "multi_boxed_rate": 0.0127,
+        "parse_fail_rate": 0.2107,
+        "no_reasoning_rate": 0.0
+      },
+      "harness": {
+        "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+        "k_shots": 0,
+        "format_retry": 0,
+        "self_consistency_k": 1,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_new_tokens": 768,
+        "enable_thinking": null
+      }
+    },
+    "init_1536": {
+      "label": "init_1536",
+      "dir": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-init-h0core-k3-len1536",
+      "n": 500,
+      "reps": 3,
+      "accuracy_avg_at_k": 0.5013333333333333,
+      "pass_at_k": 0.694,
+      "never_correct_at_k": 153,
+      "always_correct_at_k": 146,
+      "per_rep_accuracy": [
+        0.492,
+        0.514,
+        0.498
+      ],
+      "attempt_metrics": {
+        "n": 1500,
+        "accuracy": 0.5013,
+        "mean_resp_chars": 931.5,
+        "multi_boxed_rate": 0.0107,
+        "parse_fail_rate": 0.052,
+        "no_reasoning_rate": 0.0
+      },
+      "harness": {
+        "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+        "k_shots": 0,
+        "format_retry": 0,
+        "self_consistency_k": 1,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_new_tokens": 1536,
+        "enable_thinking": null
+      }
+    },
+    "C1_768": {
+      "label": "C1_768",
+      "dir": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-C1-h0core-k3",
+      "n": 500,
+      "reps": 3,
+      "accuracy_avg_at_k": 0.5086666666666667,
+      "pass_at_k": 0.654,
+      "never_correct_at_k": 173,
+      "always_correct_at_k": 185,
+      "per_rep_accuracy": [
+        0.5,
+        0.508,
+        0.518
+      ],
+      "attempt_metrics": {
+        "n": 1500,
+        "accuracy": 0.5087,
+        "mean_resp_chars": 1173.9,
+        "multi_boxed_rate": 0.016,
+        "parse_fail_rate": 0.2813,
+        "no_reasoning_rate": 0.0
+      },
+      "harness": {
+        "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+        "k_shots": 0,
+        "format_retry": 0,
+        "self_consistency_k": 1,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_new_tokens": 768,
+        "enable_thinking": null
+      }
+    },
+    "C1_1536": {
+      "label": "C1_1536",
+      "dir": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536",
+      "n": 500,
+      "reps": 3,
+      "accuracy_avg_at_k": 0.5753333333333334,
+      "pass_at_k": 0.72,
+      "never_correct_at_k": 140,
+      "always_correct_at_k": 209,
+      "per_rep_accuracy": [
+        0.58,
+        0.574,
+        0.572
+      ],
+      "attempt_metrics": {
+        "n": 1500,
+        "accuracy": 0.5753,
+        "mean_resp_chars": 1347.8,
+        "multi_boxed_rate": 0.0153,
+        "parse_fail_rate": 0.0233,
+        "no_reasoning_rate": 0.0
+      },
+      "harness": {
+        "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+        "k_shots": 0,
+        "format_retry": 0,
+        "self_consistency_k": 1,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "max_new_tokens": 1536,
+        "enable_thinking": null
+      }
+    }
+  },
+  "comparisons": {
+    "init_1536_minus_init_768": {
+      "delta_pp": 3.933333333333333,
+      "ci95_pp": [
+        1.6,
+        6.2
+      ],
+      "pass_delta_pp": 7.8,
+      "bootstrap_draws": 5000,
+      "bootstrap_seed": 20261205,
+      "mcnemar_rep0": {
+        "candidate_correct_baseline_wrong": 63,
+        "candidate_wrong_baseline_correct": 50,
+        "p_two_sided": 0.2588620001653153
+      },
+      "rep0_transitions": {
+        "0->0": 204,
+        "0->1": 63,
+        "1->0": 50,
+        "1->1": 183
+      },
+      "pass_at_k_overlap": {
+        "0->0": 132,
+        "0->1": 60,
+        "1->0": 21,
+        "1->1": 287
+      },
+      "pass_at_k_mcnemar": {
+        "candidate_only": 60,
+        "baseline_only": 21,
+        "p_two_sided": 1.6935831215860105e-05
+      }
+    },
+    "C1_1536_minus_init_1536": {
+      "delta_pp": 7.3999999999999995,
+      "ci95_pp": [
+        4.866666666666667,
+        9.933333333333334
+      ],
+      "pass_delta_pp": 2.6,
+      "bootstrap_draws": 5000,
+      "bootstrap_seed": 20261205,
+      "mcnemar_rep0": {
+        "candidate_correct_baseline_wrong": 86,
+        "candidate_wrong_baseline_correct": 42,
+        "p_two_sided": 0.00012535822987511428
+      },
+      "rep0_transitions": {
+        "0->0": 168,
+        "0->1": 86,
+        "1->0": 42,
+        "1->1": 204
+      },
+      "pass_at_k_overlap": {
+        "0->0": 108,
+        "0->1": 45,
+        "1->0": 32,
+        "1->1": 315
+      },
+      "pass_at_k_mcnemar": {
+        "candidate_only": 45,
+        "baseline_only": 32,
+        "p_two_sided": 0.17106097355391156
+      }
+    }
+  },
+  "claim_boundary": "Init-1536 vs Init-768 measures budget sensitivity with stochastic paired seeds, not deterministic continuation. C1-1536 vs Init-1536 is the equal-budget training comparison. Neither replaces the 768-token main result."
+}

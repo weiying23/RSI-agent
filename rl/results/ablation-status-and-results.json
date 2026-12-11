@@ -11,7 +11,43 @@
       "avg_at_3": 0.6962962962962963,
       "pass_at_3": 0.8955555555555555,
       "parse_fail_rate": 0.1289,
-      "adapter": "/workspace/learning/output/q38-mg-q25-sft-init-20261205-072637/v0-20261205-152647/checkpoint-1"
+      "adapter": "/workspace/learning/output/q38-mg-q25-sft-init-20261205-072637/v0-20261205-152647/checkpoint-1",
+      "public_math500": {
+        "len768": {
+          "status": "complete",
+          "n": 500,
+          "reps": 3,
+          "avg_at_3": 0.462,
+          "pass_at_3": 0.616,
+          "parse_fail_rate": 0.2107
+        },
+        "len1536_diagnostic": {
+          "status": "complete",
+          "n": 500,
+          "reps": 3,
+          "avg_at_3": 0.5013333333333333,
+          "pass_at_3": 0.694,
+          "parse_fail_rate": 0.052,
+          "delta_vs_768_avg_pp": 3.933333333333333,
+          "delta_vs_768_ci95_pp": [1.6, 6.2],
+          "delta_vs_768_pass_pp": 7.8,
+          "rep0_mcnemar_p": 0.2588620001653153,
+          "C1_1536_minus_init_1536_avg_pp": 7.3999999999999995,
+          "C1_1536_minus_init_1536_ci95_pp": [4.866666666666667, 9.933333333333334],
+          "C1_1536_minus_init_1536_pass_pp": 2.6,
+          "C1_1536_minus_init_1536_pass_mcnemar_p": 0.17106097355391156,
+          "completion_tokens_total": 710450,
+          "completion_tokens_mean": 473.6333333333333,
+          "C1_1536_token_increase_vs_init": 0.2811556056020832,
+          "note": "Supplementary budget control only; same-budget C1 comparison isolates weights under the frozen generation protocol, but stochastic generations are not deterministic continuations.",
+          "evidence": [
+            "rl/results/public-comparison-math500-init-C1-len1536.json",
+            "rl/results/public-comparison-math500-init-C1-len1536.md",
+            "rl/results/public-math500-init-C1-len1536-cost.json",
+            "rl/results/public-math500-init-len1536-manifest.json"
+          ]
+        }
+      }
     },
     "v1": {
       "status": "evaluated",
@@ -273,35 +309,68 @@
     }
   },
   "rsi_r1": {
-    "status": "exact_original_replay_running",
-    "active_run_id": "20261210-064402",
-    "active_run_output": "output/q38-mg-q25-grpo-rsi-r1-C1-replay400-20261210-064402/v0-20261210-144455",
+    "status": "pool1410_ds500_running",
+    "active_run_id": "20261210-083728",
+    "active_run_output": "output/q38-mg-q25-grpo-rsi-r1-C1-pool1410-ds500-20261210-083728/v0-20261210-163824",
+    "last_observed_progress": {
+      "step": 373,
+      "total_steps": 500,
+      "percent": 74.6,
+      "elapsed": "8h 8m 9s",
+      "estimated_remaining": "2h 46m 12s",
+      "checkpoints_ready_on_node1": [100, 200, 300]
+    },
     "initial_checkpoint": "C1 checkpoint-400",
     "initial_checkpoint_rel": "output/q38-mg-q25-grpo-rsi-v2-binary-20261209-075749/v0-20261209-155834/checkpoint-400",
-    "common_protocol": "400 updates, G=3, temperature=1.0, binary reward, LoRA, 768 completion tokens, seed=42, fresh optimizer",
-    "arms": {
-      "exact_original_replay": {
-        "config": "rl/experiments/q25-grpo-rsi-r1-C1-replay400.conf",
-        "dataset": "rl/results/recovered-training-logs/C1/replay400.jsonl",
-        "sha256": "89570745c435d2da84b9a51e6a789d72c2ca950d4efdc5995fd1865c8d8e8688",
-        "accepted_groups": 400,
-        "unique_questions": 308,
-        "dynamic_sample": false,
-        "dataset_shuffle": false,
-        "status": "running",
-        "run_id": "20261210-064402",
-        "startup_verified": "adapter=C1@400; dataset=replay400; dynamic_sample=false; dataset_shuffle=false; train_dataloader_shuffle=false; train_iters=400"
-      },
-      "pool1410_online_ds_control": {
-        "config": "rl/experiments/q25-grpo-rsi-r1-C1-pool1410-ds400.conf",
-        "dataset": "rsi-q38/train-pool-v2.jsonl",
-        "sha256": "547f1a144002cf423fb5f5f91b944ad80969e8e0724d98a6bf47b4400c938742",
-        "dynamic_sample": true,
-        "status": "configured_pending"
-      }
+    "mainline": {
+      "config": "rl/experiments/q25-grpo-rsi-r1-C1-pool1410-ds500.conf",
+      "dataset": "rsi-q38/train-pool-v2.jsonl",
+      "sha256": "547f1a144002cf423fb5f5f91b944ad80969e8e0724d98a6bf47b4400c938742",
+      "updates": 500,
+      "dynamic_sample": true,
+      "dataset_shuffle": true,
+      "reward": "binary 1/0",
+      "group_size": 3,
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "max_completion_tokens": 768,
+      "seed": 42,
+      "note": "Only the initial checkpoint changes from the original C1 recipe; fresh on-policy completions are generated each round."
+    },
+    "abandoned_fixed_replay_arm": {
+      "run_id": "20261210-064402",
+      "status": "intentionally_stopped_at_step_170",
+      "checkpoint_100_preserved": true,
+      "evidence": "rl/results/rsi-r1-fixed-replay-interrupted.json"
+    },
+    "rejected_narrow_historical_pool_arm": {
+      "status": "stopped_before_training",
+      "reason": "Narrowing 1410 to 400 historical records was an unnecessary recipe change"
     },
     "evaluation_plan": "promo checkpoint selection, then held-out 450 and public validation; public sets never select checkpoints",
-    "limitation": "Equal updates, not equal generated tokens or compute; exact replay and online DS are different data-selection recipes."
+    "required_reporting_controls": {
+      "baseline": "original C1@400 under the identical evaluation protocol",
+      "candidate": "R1 checkpoint selected only on promo 40",
+      "incremental_training_steps": "selected R1 step k, because R1 starts from C1@400; k=500 means 500 additional steps, not 100",
+      "cumulative_training_steps": "400 + selected R1 step k from the shared SFT init along this continued trajectory",
+      "incremental_compute": "report R1 generated/completion tokens, accepted updates, training wall time, GPU/node usage and other available cost metrics separately",
+      "claim_boundary": "The result is whether continued training improves over C1@400; do not attribute all gains to an isolated RSI mechanism without a compute-matched non-RSI control.",
+      "parallel_timing_exclusion": "Init-1536 ran concurrently on node3; its contended wall time is not an isolated inference-cost measurement."
+    },
+    "parallel_init_1536": {
+      "status": "completed",
+      "dataset": "MATH-500",
+      "reps": 3,
+      "completed_attempts": 1500,
+      "accuracy_avg_at_3": 0.5013333333333333,
+      "max_new_tokens": 1536,
+      "max_length": 2048,
+      "vllm_max_model_len": 2048,
+      "output": "rsi-q38/eval/math500-q25-init-h0core-k3-len1536",
+      "purpose": "paired budget control for Init-1536 vs C1-1536 and Init-1536 vs Init-768",
+      "analysis_status": "complete; archived locally with paired comparisons, equal-budget token costs and hashes",
+      "evidence": "rl/results/public-comparison-math500-init-C1-len1536.json"
+    }
   },
   "D_curve_same_v2_trajectory": [
     {
@@ -492,7 +561,7 @@
       }
     }
   },
-  "public_eval": "init/v2/C1 MATH complete; GSM8K C1 formal default-backend three-rep comparison complete, FlashInfer independent replication complete (docs/12-13)",
+  "public_eval": "init/v2/C1 MATH-768 complete; Init/C1 MATH-1536 equal-budget controls complete; GSM8K C1 formal default-backend three-rep comparison complete, FlashInfer independent replication complete (docs/12-13)",
   "limitations": [
     "one training seed per ablation",
     "dynamic-sampling arms have unequal rollout/wall-clock compute",

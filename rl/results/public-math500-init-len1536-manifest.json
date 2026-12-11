@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-10",
+  "scope": "Shared SFT init MATH-500 1536-token supplementary control, three completed reps",
+  "source": "node3:/home/j00937444/yw/learning/rsi-q38/eval/math500-q25-init-h0core-k3-len1536",
+  "local_copy": "/workspace/learning/rsi-q38/eval/math500-q25-init-h0core-k3-len1536",
+  "raw_data_policy": "Raw generations remain outside git on worker/control copies. Git archives metrics, paired comparisons, token aggregates and hashes only; no Init-768 screen-only recomputation is added.",
+  "files": {
+    "grades-r0.jsonl": {
+      "bytes": 160070,
+      "sha256": "2579ec8152011fd90d721c3c50e889c70ae4208be0204edf0b8ebb1e7cf4cf76"
+    },
+    "grades-r1.jsonl": {
+      "bytes": 160230,
+      "sha256": "820788c43b0414c22766f77b5ef23b925be33a0d034d9f876e03c09e646a1b01"
+    },
+    "grades-r2.jsonl": {
+      "bytes": 160372,
+      "sha256": "cb900eb97273bda4fcd912d8b48ce9b3453331575df7be5ee2657e1984297f0f"
+    },
+    "harness.json": {
+      "bytes": 372,
+      "sha256": "d3ffcef0e10af2a24f84703bca9c044d520459c45ef46eceb03833ff3ff61b5d"
+    },
+    "infer-r0.log": {
+      "bytes": 39951,
+      "sha256": "1a373a24c5ebd9a82fbbcff84bdce3f23cd7c3dafee421bdba0a1e44f5bed8e5"
+    },
+    "infer-r1.log": {
+      "bytes": 39856,
+      "sha256": "05e67fed6b5e8cbb1630a7b2b4c5ef0bc80ec2b5705591fb913d0244f0e89b1e"
+    },
+    "infer-r2.log": {
+      "bytes": 39947,
+      "sha256": "0f9d115a8c389f61f0db1773fda34685f871cdd71080361d54ca4db210b2ecbe"
+    },
+    "input.jsonl": {
+      "bytes": 290785,
+      "sha256": "5e5655323f3285894a809c3e0f94d74598fa6c52a0b6773fc68d5f820806eddb"
+    },
+    "per_problem.jsonl": {
+      "bytes": 47519,
+      "sha256": "a68bc1805bb2e14f29725437e9cdee153de0cf24e7174620185c5c36d252d001"
+    },
+    "raw-r0.jsonl": {
+      "bytes": 1684269,
+      "sha256": "07aff61414a7ad88d18a6e010b22c1ba3954914055a26f6059785d07e39e663d"
+    },
+    "raw-r1.jsonl": {
+      "bytes": 1692615,
+      "sha256": "c8fad4865579072d717d853637c087a738156395e3df22c2627d32fdd199b428"
+    },
+    "raw-r2.jsonl": {
+      "bytes": 1682619,
+      "sha256": "d4aed8775765a020a6918309441d9a8859adce9cadcdc717e98d4d24dc8d0d58"
+    },
+    "summary.json": {
+      "bytes": 1070,
+      "sha256": "3590853d4f16de8e5c78e1fe26f8a41606dcf4ccf33538975ca69a5e8cdad846"
+    }
+  },
+  "input_sha256": "5e5655323f3285894a809c3e0f94d74598fa6c52a0b6773fc68d5f820806eddb",
+  "C1_1536_input_sha256": "5e5655323f3285894a809c3e0f94d74598fa6c52a0b6773fc68d5f820806eddb",
+  "summary": {
+    "split": "custom:math500-test.q38.jsonl",
+    "n": 500,
+    "reps": 3,
+    "accuracy_avg_at_reps": 0.5013333333333333,
+    "attempt_metrics": {
+      "n": 1500,
+      "accuracy": 0.5013,
+      "mean_resp_chars": 931.5,
+      "multi_boxed_rate": 0.0107,
+      "parse_fail_rate": 0.052,
+      "no_reasoning_rate": 0.0
+    },
+    "adapter": "/workspace/learning/output/q38-mg-q25-sft-init-20261205-072637/v0-20261205-152647/checkpoint-1",
+    "model": "/workspace/learning/models/Qwen2.5-3B-Instruct",
+    "grader": "math_verify",
+    "model_type": "qwen2",
+    "template": "qwen2_5",
+    "harness": {
+      "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+      "k_shots": 0,
+      "format_retry": 0,
+      "self_consistency_k": 1,
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "max_new_tokens": 1536,
+      "enable_thinking": null
+    },
+    "vllm_engine_kwargs": null,
+    "raw_files": [
+      "raw-r0.jsonl",
+      "raw-r1.jsonl",
+      "raw-r2.jsonl"
+    ]
+  },
+  "analyses": [
+    "public-comparison-math500-init-C1-len1536.json",
+    "public-comparison-math500-init-C1-len1536.md",
+    "public-math500-init-C1-len1536-cost.json"
+  ]
+}

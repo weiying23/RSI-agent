@@ -1,0 +1,27 @@
+{
+  "scope": "Init@checkpoint-1 and C1@400 MATH-500 three reps at the equal 1536-token budget; tokenizer completion-token cost",
+  "arms": {
+    "init_1536": {
+      "n": 1500,
+      "completion_tokens_total": 710450,
+      "completion_tokens_mean": 473.6333333333333,
+      "median": 393.0,
+      "p90": 893,
+      "p95": 1092,
+      "max": 1536,
+      "at_or_above_cap_minus_1": 12
+    },
+    "C1_1536": {
+      "n": 1500,
+      "completion_tokens_total": 910197,
+      "completion_tokens_mean": 606.798,
+      "median": 522.0,
+      "p90": 1087,
+      "p95": 1268,
+      "max": 1536,
+      "at_or_above_cap_minus_1": 35
+    }
+  },
+  "token_increase_C1_vs_init": 0.2811556056020832,
+  "timing_note": "Init-1536 ran concurrently with R1 training, so wall-clock timing is not an isolated inference-cost comparison."
+}
