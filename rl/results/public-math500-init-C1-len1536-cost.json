@@ -1,5 +1,5 @@
 {
-  "scope": "Init@checkpoint-1 and C1@400 MATH-500 three reps at the equal 1536-token budget; tokenizer completion-token cost",
+  "scope": "Init@checkpoint-1 and C1@400 MATH-500 three reps under the same 1536 maximum generation length and 2048 context; tokenizer completion-token cost",
   "arms": {
     "init_1536": {
       "n": 1500,

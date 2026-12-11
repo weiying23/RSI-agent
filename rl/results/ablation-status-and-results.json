@@ -13,7 +13,7 @@
       "parse_fail_rate": 0.1289,
       "adapter": "/workspace/learning/output/q38-mg-q25-sft-init-20261205-072637/v0-20261205-152647/checkpoint-1",
       "public_math500": {
-        "evidence_status": "len768 is historical truncation diagnosis only; current mathematical evidence is len1536 equal-budget C1 vs Init",
+        "evidence_status": "public MATH-768 is archived outside formal reports; current math evidence compares C1-1536 vs Init-1536 under the same 1536 generation cap and 2048 context, with 28.12% more actual completion tokens for C1",
         "len768": {
           "status": "complete",
           "n": 500,
@@ -44,7 +44,7 @@
           "completion_tokens_total": 710450,
           "completion_tokens_mean": 473.6333333333333,
           "C1_1536_token_increase_vs_init": 0.2811556056020832,
-          "note": "Current public MATH mathematical evidence is the same-budget C1-1536 vs Init-1536 comparison. Public MATH-768 is historical truncation diagnosis only; no v2-1536 control exists and pass@3 is not significant.",
+          "note": "Current public MATH evidence compares C1-1536 vs Init-1536 under the same 1536 generation cap and 2048 context. Actual completion tokens are 28.12% higher for C1. No v2-1536 control exists and pass@3 is not significant.",
           "evidence": [
             "rl/results/public-comparison-math500-init-C1-len1536.json",
             "rl/results/public-comparison-math500-init-C1-len1536.md",
@@ -116,7 +116,7 @@
         "parse_fail_rate": 0.0142
       },
       "public_math500": {
-        "evidence_status": "len768 is historical truncation diagnosis only; current mathematical evidence is len1536 equal-budget C1 vs Init",
+        "evidence_status": "public MATH-768 is archived outside formal reports; current math evidence compares C1-1536 vs Init-1536 under the same 1536 generation cap and 2048 context, with 28.12% more actual completion tokens for C1",
         "avg_at_3": 0.5086666666666667,
         "pass_at_3": 0.654,
         "delta_vs_v2_pp": 1.93,
@@ -136,7 +136,7 @@
           "F_contribution_pp": 0.4,
           "W_contribution_pp": -1.4,
           "completion_token_increase": 0.1503017940824094,
-          "note": "C1-1536 vs C1-768 measures historical budget relief only. Current public MATH mathematical evidence is C1-1536 vs Init-1536; no v2@1536 control exists and public MATH-768 no longer supplies the current math conclusion.",
+          "note": "C1-1536 vs C1-768 is archived budget-relief evidence outside formal reports. Current public MATH evidence compares C1-1536 vs Init-1536 under the same 1536 generation cap and 2048 context; no v2-1536 control exists.",
           "evidence": [
             "rl/results/public-comparison-math500-C1-len1536-vs-768.json",
             "rl/results/public-math500-C1-len1536-vs-768-transitions.json",
@@ -375,7 +375,7 @@
       "vllm_max_model_len": 2048,
       "output": "rsi-q38/eval/math500-q25-init-h0core-k3-len1536",
       "purpose": "paired budget control for Init-1536 vs C1-1536 and Init-1536 vs Init-768",
-      "analysis_status": "complete; archived locally with paired comparisons, equal-budget token costs and hashes",
+      "analysis_status": "complete; archived locally with paired comparisons, actual token costs under the same generation cap and hashes",
       "evidence": "rl/results/public-comparison-math500-init-C1-len1536.json"
     }
   },
@@ -568,7 +568,7 @@
       }
     }
   },
-  "public_eval": "init/v2/C1 MATH-768 complete; Init/C1 MATH-1536 equal-budget controls complete; GSM8K C1 formal default-backend three-rep comparison complete, FlashInfer independent replication complete (docs/12-13)",
+  "public_eval": "init/v2/C1 MATH-768 archived outside formal reports; Init/C1 MATH-1536 controls with the same generation cap and context complete; GSM8K C1 formal default-backend three-rep comparison complete, FlashInfer independent replication complete (docs/12-13)",
   "limitations": [
     "one training seed per ablation",
     "dynamic-sampling arms have unequal rollout/wall-clock compute",
