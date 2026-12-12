@@ -30,7 +30,7 @@ def write_jsonl(path, rows):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--split', choices=['train', 'probe', 'promo', 'heldout'], default=None)
+    ap.add_argument('--split', choices=['train', 'probe', 'promo', 'promo90', 'heldout'], default=None)
     ap.add_argument('--input', type=Path, default=None,
                     help='自定义题集 jsonl（行含 messages/solution/id/template），优先于 --split；判分与生成协议不变')
     ap.add_argument('--grader', choices=['numeric', 'math_verify'], default='numeric',

@@ -1,0 +1,50 @@
+{
+  "protocol": "R1 exploratory mechanism checks, frozen before Filter launch",
+  "status": {
+    "filter631": "training_run_20261211-232348",
+    "len512": "prepared_not_queued"
+  },
+  "common": {
+    "initial_checkpoint": "C1@400",
+    "scheduled_steps": 300,
+    "save_steps": 100,
+    "selection_set": "promo90 = historical promo40 + probe50",
+    "selection_protocol": "H0-core, no thinking, no tools, avg@3, 768 completion tokens",
+    "heldout": "450 questions; never trained; final paired comparison only",
+    "public_sets": "never trained and never used for checkpoint selection",
+    "primary_fixed_comparison": "each new arm@300 versus the existing original full-pool R1@300 and C1@400",
+    "selection_rule_if_additional_checkpoints_are_opened": "highest promo90 avg@3; ties broken by pass, then lower mean completion tokens",
+    "inference_control": "unchanged canonical lockbox/q38_eval.py and shared LoRA/SFT init",
+    "source_change_control": "no ms-swift source modifications"
+  },
+  "filter631": {
+    "only_intended_training_change": "1410-question pool replaced by the frozen C1 policy-dependent 631-question subset",
+    "config": "rl/experiments/q25-grpo-rsi-r1-filter631-ds300.conf",
+    "pool_manifest": "rl/results/rsi-r1-filter631-pool.json",
+    "mechanism_hypothesis": "Removing C1 all-correct questions may increase useful binary-reward groups per scheduled step.",
+    "falsification_or_boundary": "All-wrong and stochastic mixed groups can remain zero variance; DS warnings need not reach zero.",
+    "required_measurements": [
+      "promo90 paired metrics for new@300 and original R1@300",
+      "heldout C/T/F/W, avg@3, pass, truncation and completion-token cost",
+      "actual nonzero updates, zero-gradient steps, rank-synchronized DS warnings and wall time",
+      "accepted-completion length with the rank-2/not-global accounting boundary"
+    ]
+  },
+  "len512": {
+    "only_intended_training_change": "correct responses decay linearly from reward 1 at 512 tokens to 0.5 at 768; wrong responses remain zero",
+    "config": "rl/experiments/q25-grpo-rsi-r1-len512-ds300.conf",
+    "mechanism_hypothesis": "A mild correct-response length decay may reduce overgeneration without sacrificing correct answers.",
+    "known_confound": "Length variation creates reward variance in all-correct groups, so fewer DS warnings cannot demonstrate curriculum desaturation.",
+    "required_measurements": [
+      "promo90 paired metrics for new@300 and original R1@300",
+      "heldout C/T/F/W, avg@3, pass, truncation and completion-token cost",
+      "actual nonzero updates, wall time and accepted-completion length"
+    ]
+  },
+  "claim_limits": [
+    "Three hundred scheduled steps are not equal generated tokens or equal compute.",
+    "These are single-seed exploratory continued-training arms, not proof of an independent RSI advantage over ordinary GRPO.",
+    "No expansion, base-model change, or larger LoRA decision is justified by training reward alone.",
+    "Original R1 historical checkpoint selection remains promo40 and is not rewritten."
+  ]
+}

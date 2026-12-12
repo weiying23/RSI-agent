@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-11",
+  "scope": "C1@400 versus v2@500 MATH-500 paired comparison, three reps, 1536 completion cap and 2048 context",
+  "raw_data_policy": "Raw generations remain outside git; this manifest archives paths, sizes, hashes and aggregate summaries only.",
+  "arms": {
+    "v2_1536": {
+      "dir": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-v2-h0core-k3-len1536",
+      "files": {
+        "grades-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-v2-h0core-k3-len1536/grades-r0.jsonl",
+          "bytes": 160908,
+          "sha256": "1de0076c76b76c145a96dad6170e6a9b924b0918492ba7fa347c62c7c7142d4e"
+        },
+        "grades-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-v2-h0core-k3-len1536/grades-r1.jsonl",
+          "bytes": 160490,
+          "sha256": "b7a761cda92f7592e21837a16df2bd41a0f53b18c34cceaf65a9f1b4fcdf2c69"
+        },
+        "grades-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-v2-h0core-k3-len1536/grades-r2.jsonl",
+          "bytes": 160326,
+          "sha256": "5ac07752086074d963827404d38be268f393a5fb689e860f41d9f6d3c4514d97"
+        },
+        "input.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-v2-h0core-k3-len1536/input.jsonl",
+          "bytes": 290785,
+          "sha256": "5e5655323f3285894a809c3e0f94d74598fa6c52a0b6773fc68d5f820806eddb"
+        },
+        "per_problem.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-v2-h0core-k3-len1536/per_problem.jsonl",
+          "bytes": 47069,
+          "sha256": "35c76f1cfae3d9d3b81820c471ec804b142d947292051f405ff69ccde46f1977"
+        },
+        "raw-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-v2-h0core-k3-len1536/raw-r0.jsonl",
+          "bytes": 1695571,
+          "sha256": "77a094a4abad4a3b4764a4fe499d617ebd6a3b5e75f0588520580aa84a2744ab"
+        },
+        "raw-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-v2-h0core-k3-len1536/raw-r1.jsonl",
+          "bytes": 1684739,
+          "sha256": "0ce77df362f0363f0576e002a6ce52d4f8cf806ca7ad7f480d5dacb06e6fbe72"
+        },
+        "raw-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-v2-h0core-k3-len1536/raw-r2.jsonl",
+          "bytes": 1679389,
+          "sha256": "5824567f89af5e8f8141956793adc67cf5fd9d09cca86a005aa4c12fd7cd2623"
+        },
+        "summary.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/math500-q25-v2-h0core-k3-len1536/summary.json",
+          "bytes": 1079,
+          "sha256": "5a2f3097e373d33c49474adaddcae3a4e820a62f78b21e52e67e3aa62bd10b9c"
+        }
+      },
+      "summary": {
+        "split": "custom:math500-test.q38.jsonl",
+        "n": 500,
+        "reps": 3,
+        "accuracy_avg_at_reps": 0.5293333333333333,
+        "attempt_metrics": {
+          "n": 1500,
+          "accuracy": 0.5293,
+          "mean_resp_chars": 809.7,
+          "multi_boxed_rate": 0.0173,
+          "parse_fail_rate": 0.006,
+          "no_reasoning_rate": 0.0
+        },
+        "adapter": "/workspace/learning/output/q38-mg-q25-grpo-rsi-v2-500-20261207-041356/v0-20261207-121452/checkpoint-500",
+        "model": "/workspace/learning/models/Qwen2.5-3B-Instruct",
+        "grader": "math_verify",
+        "model_type": "qwen2",
+        "template": "qwen2_5",
+        "harness": {
+          "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+          "k_shots": 0,
+          "format_retry": 0,
+          "self_consistency_k": 1,
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_new_tokens": 1536,
+          "enable_thinking": null
+        },
+        "vllm_engine_kwargs": null,
+        "raw_files": [
+          "raw-r0.jsonl",
+          "raw-r1.jsonl",
+          "raw-r2.jsonl"
+        ]
+      }
+    },
+    "C1_1536": {
+      "dir": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536",
+      "files": {
+        "grades-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/grades-r0.jsonl",
+          "bytes": 160379,
+          "sha256": "5f0a58564e87f63c2203d4d0681a999468696afc34307f39e9d53201103a1885"
+        },
+        "grades-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/grades-r1.jsonl",
+          "bytes": 160210,
+          "sha256": "199dc69aa0006d85954f39995556f4205635bdb2b7403741e3ff138f52feca73"
+        },
+        "grades-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/grades-r2.jsonl",
+          "bytes": 160516,
+          "sha256": "fcafa36ebff8a37d010d7ebbf3efe31901a4c404ad8f3eeee5302816329b56f8"
+        },
+        "input.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/input.jsonl",
+          "bytes": 290785,
+          "sha256": "5e5655323f3285894a809c3e0f94d74598fa6c52a0b6773fc68d5f820806eddb"
+        },
+        "per_problem.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/per_problem.jsonl",
+          "bytes": 46769,
+          "sha256": "d25093ac50d3a57e2d3da83e01bde591e8631bf52fd8fe8a71e0757458a03ce3"
+        },
+        "raw-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/raw-r0.jsonl",
+          "bytes": 2048875,
+          "sha256": "b07d73881cd7ab7eaaf1ae4fe906a5f64c75c853b886c2155fbc52c36bf97806"
+        },
+        "raw-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/raw-r1.jsonl",
+          "bytes": 2032239,
+          "sha256": "0024b94203b7a91f15409fb539f1f29fb4030b5939597ed947ea66d891da93ca"
+        },
+        "raw-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/raw-r2.jsonl",
+          "bytes": 2021737,
+          "sha256": "690ec3bb5992811a9979af54c90f240d83ea3bd4cb21b9e59bbbd4d628f96bce"
+        },
+        "summary.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536/summary.json",
+          "bytes": 1084,
+          "sha256": "dd987b8710a983b1f2d46019d3b44f74c47b83186817c534680c5007eaf44b58"
+        }
+      },
+      "summary": {
+        "split": "custom:math500-test.q38.jsonl",
+        "n": 500,
+        "reps": 3,
+        "accuracy_avg_at_reps": 0.5753333333333334,
+        "attempt_metrics": {
+          "n": 1500,
+          "accuracy": 0.5753,
+          "mean_resp_chars": 1347.8,
+          "multi_boxed_rate": 0.0153,
+          "parse_fail_rate": 0.0233,
+          "no_reasoning_rate": 0.0
+        },
+        "adapter": "/workspace/learning/output/q38-mg-q25-grpo-rsi-v2-binary-20261209-075749/v0-20261209-155834/checkpoint-400",
+        "model": "/workspace/learning/models/Qwen2.5-3B-Instruct",
+        "grader": "math_verify",
+        "model_type": "qwen2",
+        "template": "qwen2_5",
+        "harness": {
+          "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+          "k_shots": 0,
+          "format_retry": 0,
+          "self_consistency_k": 1,
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_new_tokens": 1536,
+          "enable_thinking": null
+        },
+        "vllm_engine_kwargs": null,
+        "raw_files": [
+          "raw-r0.jsonl",
+          "raw-r1.jsonl",
+          "raw-r2.jsonl"
+        ]
+      }
+    }
+  },
+  "analyses": [
+    "public-comparison-math500-C1-vs-v2-len1536.json",
+    "public-math500-C1-vs-v2-len1536-transitions.json",
+    "public-math500-C1-vs-v2-len1536-cost.json"
+  ]
+}

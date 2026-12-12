@@ -1,0 +1,47 @@
+{
+  "run_name": "q25-grpo-rsi-r1-C1-pool1410-ds500",
+  "run_id": "20261210-083728",
+  "archive_dir": "/home/shanhaizhibian/yw/learning/rsi-q38/training-log-archive/q25-grpo-rsi-r1-C1-pool1410-ds500-20261210-083728",
+  "logging_jsonl": {
+    "path": "/home/shanhaizhibian/yw/learning/rsi-q38/training-log-archive/q25-grpo-rsi-r1-C1-pool1410-ds500-20261210-083728/logging.jsonl",
+    "sha256": "7b558607a7e3d9368d4f1cd6550e03fea4da29071c53f60dbf8ec770ad1bd48e"
+  },
+  "scheduled_steps_in_log": 500,
+  "logged_steps": 500,
+  "actual_nonzero_gradient_updates": 344,
+  "zero_gradient_steps": 156,
+  "mean_accepted_completion_length_across_logged_steps": 409.40799957302,
+  "accepted_completion_length_step_mean_sum": 204703.99978651,
+  "completion_accounting_boundary": "Rank-2 accepted-batch metrics only. Rejected DS rollouts and all-rank exact generated-token totals are not present; the step-mean sum is not an exact global generated-token count.",
+  "ds_retry_exhausted_warnings_synchronized": 156,
+  "ds_retry_exhausted_warning_lines_rank_summed_not_unique": 468,
+  "ds_rejected_rollout_count": null,
+  "ds_accounting_boundary": "Warnings count only groups still at zero reward variance after three retries. Identical rank-synchronized lines are deduplicated only when all three counts agree; rank-summed lines are not unique groups. Warnings are not the total number of rejected DS groups or rollouts.",
+  "rank_logs": {
+    "0": {
+      "path": "/home/shanhaizhibian/yw/learning/rsi-q38/training-log-archive/q25-grpo-rsi-r1-C1-pool1410-ds500-20261210-083728/rank0.log",
+      "sha256": "3ca63cc62bc8ff11ec0840c31645f288ae218b42b79380282b17e5f520719eb9",
+      "ds_retry_exhausted_warnings": 156,
+      "exit_markers": [
+        "EXIT:0"
+      ]
+    },
+    "1": {
+      "path": "/home/shanhaizhibian/yw/learning/rsi-q38/training-log-archive/q25-grpo-rsi-r1-C1-pool1410-ds500-20261210-083728/rank1.log",
+      "sha256": "59a411878d36bc2e6b6b7f4fbde7b296efd0f74686226884b5334eb9b2ee42c1",
+      "ds_retry_exhausted_warnings": 156,
+      "exit_markers": [
+        "EXIT:0"
+      ]
+    },
+    "2": {
+      "path": "/home/shanhaizhibian/yw/learning/rsi-q38/training-log-archive/q25-grpo-rsi-r1-C1-pool1410-ds500-20261210-083728/rank2.log",
+      "sha256": "9e7662a14c6916b71cb0f8c134c36b9b1ae896fc3fa6ea416811d30f8962226a",
+      "ds_retry_exhausted_warnings": 156,
+      "exit_markers": [
+        "EXIT:0"
+      ]
+    }
+  },
+  "raw_data_policy": "Rank logs and logging.jsonl remain outside git; this JSON archives metrics and hashes only."
+}

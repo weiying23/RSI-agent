@@ -1,0 +1,27 @@
+{
+  "scope": "v2@500 and C1@400 MATH-500 three reps under the same 1536 maximum generation length and 2048 context; tokenizer completion-token cost",
+  "arms": {
+    "v2_1536": {
+      "n": 1500,
+      "completion_tokens_total": 709931,
+      "completion_tokens_mean": 473.2873333333333,
+      "median": 396.5,
+      "p90": 905,
+      "p95": 1054,
+      "max": 1536,
+      "at_or_above_cap_minus_1": 7
+    },
+    "C1_1536": {
+      "n": 1500,
+      "completion_tokens_total": 910197,
+      "completion_tokens_mean": 606.798,
+      "median": 522.0,
+      "p90": 1087,
+      "p95": 1268,
+      "max": 1536,
+      "at_or_above_cap_minus_1": 35
+    }
+  },
+  "token_increase_C1_vs_v2": 0.28209220332680207,
+  "timing_note": "Generation wall time is not used as an isolated cost comparison."
+}

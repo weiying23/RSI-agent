@@ -209,7 +209,7 @@
       }
     }
   },
-  "claim_boundary": "Init-1536 vs Init-768 measures archived budget sensitivity with stochastic paired seeds, not deterministic continuation. The current public MATH comparison is C1-1536 vs Init-1536 under the same maximum generation length of 1536 and context length of 2048; actual completion tokens are 28.12% higher for C1. Public MATH-768 is archived outside formal reports. No v2-1536 control exists, and pass@3 is not significant.",
+  "claim_boundary": "Init-1536 vs Init-768 measures archived budget sensitivity with stochastic paired seeds, not deterministic continuation. This file reports only C1-1536 vs Init-1536 under the same maximum generation length of 1536 and context length of 2048; actual completion tokens are 28.12% higher for C1. Public MATH-768 is archived outside formal reports. C1-v2-1536 is archived separately in public-comparison-math500-C1-vs-v2-len1536.json; pass@3 is not significant in either comparison.",
   "error_decomposition": {
     "method": "C/T/F/W net transitions: X->C minus C->X; T=parse_fail retokenized >=1535 tokens",
     "baseline_init_counts": {

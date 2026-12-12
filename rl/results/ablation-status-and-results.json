@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "protocol": "heldout 450 avg@3, 768 tokens, H0-core, no tools, no thinking",
   "arms": {
     "init": {
@@ -13,7 +13,7 @@
       "parse_fail_rate": 0.1289,
       "adapter": "/workspace/learning/output/q38-mg-q25-sft-init-20261205-072637/v0-20261205-152647/checkpoint-1",
       "public_math500": {
-        "evidence_status": "public MATH-768 is archived outside formal reports; current math evidence compares C1-1536 vs Init-1536 under the same 1536 generation cap and 2048 context, with 28.12% more actual completion tokens for C1",
+        "evidence_status": "Current public MATH evidence uses the same 1536 generation cap and 2048 context for Init, v2 and C1. C1-Init avg +7.40pp and C1-v2 avg +4.60pp are significant; pass is not significant and C1 uses about 28% more completion tokens.",
         "len768": {
           "status": "complete",
           "n": 500,
@@ -44,7 +44,7 @@
           "completion_tokens_total": 710450,
           "completion_tokens_mean": 473.6333333333333,
           "C1_1536_token_increase_vs_init": 0.2811556056020832,
-          "note": "Current public MATH evidence compares C1-1536 vs Init-1536 under the same 1536 generation cap and 2048 context. Actual completion tokens are 28.12% higher for C1. No v2-1536 control exists and pass@3 is not significant.",
+          "note": "C1-1536 versus Init-1536 remains a distinct baseline comparison. C1-v2-1536 is now complete in rl/results/public-comparison-math500-C1-vs-v2-len1536.json. Actual completion tokens are 28.12% higher for C1 than Init; pass@3 is not significant.",
           "evidence": [
             "rl/results/public-comparison-math500-init-C1-len1536.json",
             "rl/results/public-comparison-math500-init-C1-len1536.md",
@@ -95,6 +95,26 @@
         "pass_at_3": 0.9432624113475178,
         "parse_fail_rate": 0.0047,
         "adapter": "/workspace/learning/output/q38-mg-q25-grpo-rsi-v2-500-20261207-041356/v0-20261207-121452/checkpoint-500"
+      },
+      "public_math500_len1536": {
+        "status": "complete",
+        "n": 500,
+        "reps": 3,
+        "max_new_tokens": 1536,
+        "context": 2048,
+        "avg_at_3": 0.5293333333333333,
+        "pass_at_3": 0.694,
+        "parse_fail_rate": 0.006,
+        "completion_tokens_total": 709931,
+        "completion_tokens_mean": 473.2873333333333,
+        "C1_minus_v2_avg_pp": 4.6,
+        "C1_minus_v2_ci95_pp": [1.866666666666667, 7.333333333333333],
+        "C1_minus_v2_rep0_p": 0.030414804699519814,
+        "C1_minus_v2_pass_pp": 2.6000000000000014,
+        "C1_minus_v2_pass_p": 0.17661055306016413,
+        "C1_minus_v2_W_pp": 4.73,
+        "C1_token_increase_vs_v2": 0.28209220332680207,
+        "evidence": "rl/results/public-comparison-math500-C1-vs-v2-len1536.json"
       }
     },
     "C1": {
@@ -116,7 +136,7 @@
         "parse_fail_rate": 0.0142
       },
       "public_math500": {
-        "evidence_status": "public MATH-768 is archived outside formal reports; current math evidence compares C1-1536 vs Init-1536 under the same 1536 generation cap and 2048 context, with 28.12% more actual completion tokens for C1",
+        "evidence_status": "Current public MATH evidence uses the same 1536 generation cap and 2048 context for Init, v2 and C1. C1-Init avg +7.40pp and C1-v2 avg +4.60pp are significant; pass is not significant and C1 uses about 28% more completion tokens.",
         "avg_at_3": 0.5086666666666667,
         "pass_at_3": 0.654,
         "delta_vs_v2_pp": 1.93,
@@ -136,13 +156,31 @@
           "F_contribution_pp": 0.4,
           "W_contribution_pp": -1.4,
           "completion_token_increase": 0.1503017940824094,
-          "note": "C1-1536 vs C1-768 is archived budget-relief evidence outside formal reports. Current public MATH evidence compares C1-1536 vs Init-1536 under the same 1536 generation cap and 2048 context; no v2-1536 control exists.",
+          "note": "C1-1536 vs C1-768 is archived budget-relief evidence outside formal reports. Formal same-budget comparisons are C1 versus Init and v2; see paired_C1_minus_v2_len1536 below.",
           "evidence": [
             "rl/results/public-comparison-math500-C1-len1536-vs-768.json",
             "rl/results/public-math500-C1-len1536-vs-768-transitions.json",
             "rl/results/public-math500-C1-len1536-cost.json",
             "rl/results/public-math500-C1-len1536-manifest.json"
           ]
+        },
+        "paired_C1_minus_v2_len1536": {
+          "status": "complete",
+          "v2_avg_at_3": 0.5293333333333333,
+          "C1_avg_at_3": 0.5753333333333334,
+          "avg_delta_pp": 4.6,
+          "avg_ci95_pp": [1.866666666666667, 7.333333333333333],
+          "rep0_p": 0.030414804699519814,
+          "v2_pass_at_3": 0.694,
+          "C1_pass_at_3": 0.72,
+          "pass_delta_pp": 2.6000000000000014,
+          "pass_p": 0.17661055306016413,
+          "W_net_pp": 4.73,
+          "T_net_pp": -0.2,
+          "F_net_pp": 0.07,
+          "completion_token_increase": 0.28209220332680207,
+          "evidence": "rl/results/public-comparison-math500-C1-vs-v2-len1536.json",
+          "manifest": "rl/results/public-math500-C1-vs-v2-len1536-manifest.json"
         }
       },
       "public_gsm8k_flashinfer": {
@@ -393,7 +431,7 @@
       "decision": "stop_R2_not_confirmed_effective",
       "interpretation": "MATH is a positive but inconclusive signal. Held-out avg is non-significant and pass regresses; GSM avg/pass regress. This is not proof of no effect, but it does not justify R2.",
       "claim_boundary": "Continued-training result only; no compute-matched direct-GRPO/non-RSI control and one training seed. MATH lower bootstrap bound touches zero. Do not claim a distinct RSI advantage.",
-      "training_accounting_limit": "Full training generation tokens and actual nonzero-gradient updates were not preserved in the local rank0 log and remain null in the cost record.",
+      "training_accounting_limit": "Node3 last-pipeline logging recovered: 344/500 nonzero updates for the full run and 278/400 through the selected checkpoint. Exact global generation tokens and rejected-DS rollout totals remain unavailable.",
       "manifest": "rl/results/rsi-r1-evaluation-manifest.json",
       "training_cost": "rl/results/rsi-r1-pool1410-training-cost.json",
       "public_completion_cost": "rl/results/public-R1-vs-C1-completion-cost.json"
@@ -405,7 +443,7 @@
       "dataset": "rsi-q38/train-pool-v2.jsonl",
       "sha256": "547f1a144002cf423fb5f5f91b944ad80969e8e0724d98a6bf47b4400c938742",
       "scheduled_steps": 500,
-      "actual_nonzero_gradient_updates": null,
+      "actual_nonzero_gradient_updates": 344,
       "dynamic_sample": true,
       "dataset_shuffle": true,
       "reward": "binary 1/0",

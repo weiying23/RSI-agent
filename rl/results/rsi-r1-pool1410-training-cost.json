@@ -26,9 +26,15 @@
     "selected_checkpoint_step": 400,
     "selected_incremental_steps_from_C1_at_400": 400,
     "selected_cumulative_steps_from_shared_SFT_init": 800,
-    "actual_nonzero_gradient_updates": null,
+    "actual_nonzero_gradient_updates": 344,
+    "zero_gradient_steps": 156,
+    "selected_checkpoint_400_nonzero_gradient_updates": 278,
+    "selected_checkpoint_400_zero_gradient_steps": 122,
     "generated_or_completion_tokens": null,
-    "missing_reason": "The preserved local rank0 log contains reward/DS diagnostics but not the last-pipeline-stage per-step logging.jsonl. No optimizer/RNG state was saved. Do not infer actual nonzero updates or generated tokens from the 500-step schedule.",
+    "rank2_mean_accepted_completion_length_full_500": 409.40799957302,
+    "rank2_mean_accepted_completion_length_first_400": 408.950832748675,
+    "recovered_training_log_summary": "rl/results/training-log-archive-q25-grpo-rsi-r1-C1-pool1410-ds500-20261210-083728.json",
+    "missing_reason": "Last-pipeline logging.jsonl has now been recovered from node3 and supplies actual nonzero updates. Exact all-rank generated-token totals remain unavailable because rejected DS rollouts were not fully logged. Rank-2 accepted-completion metrics are not global generated-token totals.",
     "rank0_ds_retry_exhausted_warnings": 156,
     "rank0_grade_parse_fail": "33/1229",
     "tracebacks": 0,
@@ -41,5 +47,5 @@
     "400": "f012f00119bf71391800d111951e25f3f1eb0e16b516cef5cfbaa40f940013a2",
     "500": "797c9a93788ab61d47a67c67b6e9d7388693c15940e34c3f2d70da81245cb9f8"
   },
-  "claim_boundary": "This is continued online GRPO from C1@400, not a compute-matched demonstration of a distinct RSI mechanism. Missing generation-token and nonzero-update accounting must remain explicit."
+  "claim_boundary": "This is continued online GRPO from C1@400, not a compute-matched demonstration of a distinct RSI mechanism. Actual nonzero updates are recovered; exact global generation-token accounting and rejected-DS rollout counts remain unavailable."
 }

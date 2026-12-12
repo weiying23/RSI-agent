@@ -54,7 +54,9 @@ def gold_found(sol, resp) -> bool:
     pats = gold_patterns(sol)
     if not pats:
         return False
-    return re.search(r'(?<!\d)(?:' + '|'.join(pats) + r')(?!\d)', resp) is not None
+    # A digit-only boundary still lets gold "1" match inside "1.5" or "1/2".
+    # Treat decimal points and fraction slashes as numeric interiors as well.
+    return re.search(r'(?<![\d./])(?:' + '|'.join(pats) + r')(?![\d./])', resp) is not None
 
 
 def load_counts_and_fails(eval_dir: Path):

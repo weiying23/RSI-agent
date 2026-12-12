@@ -1,0 +1,46 @@
+{
+  "name": "R1-Filter631",
+  "status": "prepared_exploratory_pool_not_a_result",
+  "construction": "C1@400 G=3 current-policy audit; keep binary_mixed or all_wrong; preserve original pool order",
+  "source_pool": {
+    "path": "/home/shanhaizhibian/yw/learning/rsi-q38/train-pool-v2.jsonl",
+    "n": 1410,
+    "sha256": "547f1a144002cf423fb5f5f91b944ad80969e8e0724d98a6bf47b4400c938742"
+  },
+  "signal_audit": {
+    "path": "/home/shanhaizhibian/yw/learning/RSI-agent/rl/results/rsi-r0-C1-signal-audit.jsonl",
+    "n": 1410,
+    "sha256": "0ac20db2f324f0205f37b770865190ac864b4e5ebfd6915e8f3b349d68c387bd"
+  },
+  "kept": {
+    "binary_mixed": 556,
+    "all_wrong": 75,
+    "total": 631
+  },
+  "removed": {
+    "all_correct": 779
+  },
+  "template_counts": {
+    "average": 42,
+    "chicken_rabbit": 12,
+    "discount": 64,
+    "frac_addsub": 108,
+    "gcd": 66,
+    "lcm": 80,
+    "mult_chain": 93,
+    "percent": 104,
+    "rect_area": 51,
+    "travel": 11
+  },
+  "output": {
+    "path": "/home/shanhaizhibian/yw/learning/rsi-q38/train-pool-C1-binary-mixed-all-wrong-631.jsonl",
+    "n": 631,
+    "sha256": "dd82a405497d30e09050d86a118328994590584feeaf0518d906ab713c07c94d"
+  },
+  "heldout_id_overlap": 0,
+  "limitations": [
+    "The subset is policy-dependent and selected using current C1 rollouts; it is not a random 631-question control.",
+    "All-wrong groups and stochastic mixed groups can still be zero-variance, so DS warnings cannot be guaranteed to reach zero.",
+    "No claim of equal generated tokens, equal compute, or superiority over the full 1410 pool is made before paired evaluation."
+  ]
+}

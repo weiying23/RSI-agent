@@ -1,0 +1,42 @@
+{
+  "name": "promo90",
+  "purpose": "future checkpoint selection only; not a performance test set",
+  "construction": "historical promo40 followed by probe50, preserving row order and content",
+  "n": 90,
+  "sources": {
+    "promo40": {
+      "path": "/home/shanhaizhibian/yw/learning/rsi-q38/promo.jsonl",
+      "n": 40,
+      "sha256": "a14235b39e5f80ac19ad87d628bea9e231b30ac488e13b6eeacde7181f2186a1"
+    },
+    "probe50": {
+      "path": "/home/shanhaizhibian/yw/learning/rsi-q38/probe.jsonl",
+      "n": 50,
+      "sha256": "1274bee8e294af07a6f885098f65420ad40e0a35b0c69855a2c94f14eaf8ffb6"
+    }
+  },
+  "output": {
+    "path": "/home/shanhaizhibian/yw/learning/rsi-q38/promo90.jsonl",
+    "n": 90,
+    "sha256": "439c026ec46b331e748eef9270fff194fe11eb4cf01e9e6621ffe3dbbc0fc398"
+  },
+  "train_pool_unchanged": {
+    "path": "/home/shanhaizhibian/yw/learning/rsi-q38/train-pool-v2.jsonl",
+    "n": 1410,
+    "sha256": "547f1a144002cf423fb5f5f91b944ad80969e8e0724d98a6bf47b4400c938742"
+  },
+  "heldout": {
+    "path": "/home/shanhaizhibian/yw/learning/RSI-agent/lockbox/heldout_v1.jsonl",
+    "n": 450,
+    "sha256": "483c0e78f0a8b7f200666e8a7b345d35c63588a279e3231a36e8e79ae1cded84"
+  },
+  "overlap_checks": {
+    "heldout_id_overlap": 0,
+    "heldout_prompt_overlap": 0,
+    "train_pool_id_overlap": 0,
+    "train_pool_prompt_overlap": 0,
+    "within_promo90_duplicate_ids": 0,
+    "within_promo90_duplicate_prompts": 0
+  },
+  "boundary": "R1 selection remains historical promo40. Promo90 applies only to future experiments. Probe50 participated in earlier diagnostics, so promo90 reduces sampling variance but is not a pristine generalization test."
+}

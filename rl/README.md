@@ -8,11 +8,11 @@
 | 研究问题 | 当前回答 | 证据强度与边界 | 证据入口 |
 |---|---|---|---|
 | 内部未见题上，纯二元C1是否优于多分量v2 | **是**。450 held-out avg +4.00pp [+1.48,+6.52]；同400步仍+3.33pp | 同协议配对显著；但只有单训练种子，动态采样导致生成量/算力不完全相同 | [13综合报告](docs/13-c1-multidimensional-report.md)、[结果索引](results/README.md) |
-| MATH-500上是否有数学能力改善 | **在1536最大生成长度协议下，C1相对Init的avg和W数学项显著提高；pass@3提升尚不显著。没有v2-1536对照，不能据此判断C1相对v2的MATH-500表现。** | avg +7.40pp [+4.87,+9.93]；W +4.53pp [+2.20,+6.87]；pass +2.60pp，p=0.1711；C1实际token多28.12% | [MATH-1536题型分析](docs/13-c1-multidimensional-report.md#52-按题型与难度解释avg与pass的差异)、[配对结果](results/public-comparison-math500-init-C1-len1536.json) |
+| MATH-500上是否有数学能力改善 | **相同1536 tokens、2048上下文下，C1相对v2和Init的avg均显著提高；两项pass@3均不显著。C1实际completion token多约28%，不是等实际成本提升。** | C1−v2 avg +4.60pp [+1.87,+7.33]、rep0 p=0.0304、W +4.73pp、token +28.21%；C1−Init avg +7.40pp [+4.87,+9.93] | [C1−v2](results/public-comparison-math500-C1-vs-v2-len1536.json)、[C1−Init](results/public-comparison-math500-init-C1-len1536.json)、[综合报告](docs/13-c1-multidimensional-report.md#5-math-500当前数学证据) |
 | MATH的avg与pass为何不同 | avg提升覆盖所有科目，主要表现为已可解题更稳定；中间代数/几何pass零净增，数论pass回退 | 官方subject/level子组分析；探索性、小样本、未做多重比较校正 | [科目/难度数据](results/public-math500-C1-vs-init-len1536-by-type.json) |
 | GSM8K上是否有数学与覆盖改善 | **有**。C1−Init avg +7.28pp、W +2.38pp、pass +1.74pp；C1−v2 avg +3.29pp、pass +2.50pp | 默认后端三轮配对均显著；C1−Init仍有较大格式成分；FlashInfer只作独立重复 | [13综合报告](docs/13-c1-multidimensional-report.md)、[GSM证据](results/public-comparison-gsm8k-C1-default-vs-init.json) |
 | 格式与数学能否混为一谈 | **不能**。GSM的C1−Init总增益中格式项更大；MATH-1536的净增益以W数学项为主 | W是保守的直接数学证据，不覆盖T/F回答内部可能存在的正确推理 | [归因方法](docs/02-attribution-method.md)、[MATH分解](results/public-comparison-math500-init-C1-len1536.json) |
-| R1继续训练是否有效 | **未确认有效，停止R2。**R1@400在held-out avg +1.41pp但不显著、pass −0.89pp；GSM avg −0.81pp；MATH avg +2.33pp但区间触及0且rep0/pass不显著 | 新增400步、累计800步；选中点训练8h49m，完整500步选点运行11h15m；训练token和实际非零更新数缺失；无等算力非RSI对照 | [R1最终报告](docs/13-c1-multidimensional-report.md)、[结果索引](results/README.md) |
+| R1继续训练是否有效 | **未确认有效，停止R2。**R1@400在held-out avg +1.41pp但不显著、pass −0.89pp；GSM avg −0.81pp；MATH avg +2.33pp但区间触及0且rep0/pass不显著 | 新增400步、累计800步；选中点训练8h49m，完整500步选点运行11h15m；已恢复实际非零更新278/400与344/500，精确全局训练token仍缺失；无等算力非RSI对照 | [R1最终报告](docs/13-c1-multidimensional-report.md)、[结果索引](results/README.md) |
 
 ## 2. 当前有效实验结果
 
@@ -32,16 +32,20 @@
 C1−v2 +4.00pp [+1.48,+6.52]，rep0 McNemar p=0.0021；C1@400−v2@400为
 +3.33pp [+0.81,+5.85]。这些结论只覆盖当前内部题库和单训练种子。
 
-### 2.2 MATH-500：相同最大生成长度上限和上下文配置下的C1-1536 vs Init-1536
+### 2.2 MATH-500：相同最大生成长度上限和上下文配置下的三臂对照
 
 | 模型 | avg@3 | pass@3 | parse fail | completion tokens均值 |
 |---|---:|---:|---:|---:|
 | Init-1536 | 50.13% | 69.40% | 5.20% | 473.6 |
+| v2-1536 | 52.93% | 69.40% | 0.60% | 473.3 |
 | **C1-1536** | **57.53%** | **72.00%** | **2.33%** | 606.8 |
+
+C1−v2：avg **+4.60pp [+1.87,+7.33]**，rep0 p=0.0304；W **+4.73pp**。
+pass只+2.60pp（46道仅C1可解、33道仅v2可解），p=0.1766，不显著；C1实际token多28.21%。
 
 C1−Init：avg **+7.40pp [+4.87,+9.93]**，rep0 p=0.000125；W **+4.53pp [+2.20,+6.87]**。
 pass只+2.60pp（45道仅C1可解、32道仅Init可解），p=0.1711，不显著。
-相同最大生成长度上限和上下文配置不代表相同实际成本：C1 completion token总量多28.12%。
+相同最大生成长度上限和上下文配置不代表相同实际成本：C1 completion token总量较Init多28.12%。
 
 题型上，Counting & Probability avg +16.67pp、Precalculus +10.12pp、Algebra +7.80pp；
 但Intermediate Algebra和Geometry的pass净变化均为0，Number Theory为−1.61pp。
@@ -78,7 +82,7 @@ R1从C1@400继续，五个checkpoint仅由promo 40选点；R1@400以90.0%入选�
 - GSM的W为−0.76pp；MATH的W为+2.27pp，但MATH avg区间下限触及0，rep0 p=0.4215，不能称为稳健显著提升。
 - R1公共评测实际completion token相对C1增加：GSM **+7.66%**、MATH **+9.15%**。
 - R1@400训练墙钟8h49m；为比较五个候选实际跑满500步，总墙钟11h15m。
-  本地保留日志缺少完整生成token和实际非零梯度更新数，不能用计划的400/500步替代这些缺失值。
+  本地已恢复末级日志：完整500步实际非零更新344步，选中点前400步为278步；全局精确训练生成token仍缺失。
 
 **结论：MATH有正向信号，但held-out与GSM未确认提升，held-out/GSM的pass还出现数值回退。
 本轮只能判定“未确认继续训练有效”，按预定规则停止R2；不能宣称RSI机制优于直接连续GRPO。**
