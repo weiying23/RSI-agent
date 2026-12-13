@@ -12,6 +12,7 @@
 | GSM8K上C1是否优于Init/v2 | 是；C1−Init avg +7.28pp，W +2.38pp；C1−v2 avg +3.29pp、pass +2.50pp | [C1−Init](public-comparison-gsm8k-C1-default-vs-init.json)、[C1−v2](public-comparison-gsm8k-C1-default-vs-v2.json) | [C1−Init分解](public-gsm8k-C1-default-vs-init-transitions.json)、[C1−v2分解](public-gsm8k-C1-default-vs-v2-transitions.json) | [公共验证方法](../docs/12-public-external-validation.md)、[当前综合报告](../docs/13-c1-multidimensional-report.md) |
 | 训练题曝光能否解释全部表现 | 不能简单等同；1410含已训练题，未接受题分层仍有增益，但不是纯未见集 | [1410 C1−v2](pool1410-comparison-C1-vs-v2.json)、[曝光分层](pool1410-training-exposure.json) | [1410转移](pool1410-C1-vs-v2-transitions.json)、[信号审计](rsi-r0-signal-comparison.json) | `recovered-training-logs/`保存原始日志副本、逐步ID和replay审计 |
 | R1是否继续提高能力 | **未确认有效，停止R2**。R1@400 held-out avg +1.41pp [−0.81,+3.70]、pass −0.89pp；GSM avg −0.81pp；MATH avg +2.33pp [0.00,+4.67]，rep0/pass不显著 | [held-out](rsi-r1-heldout-R1-at400-vs-C1-at400.json)、[GSM](public-comparison-gsm8k-R1-vs-C1.json)、[MATH](public-comparison-math500-R1-vs-C1-len1536.json) | [held-out分解](rsi-r1-heldout-R1-at400-vs-C1-at400-transitions.json)、[GSM分解](public-gsm8k-R1-vs-C1-transitions.json)、[MATH分解](public-math500-R1-vs-C1-len1536-transitions.json)、[训练成本](rsi-r1-pool1410-training-cost.json)、[恢复训练日志](training-log-archive-q25-grpo-rsi-r1-C1-pool1410-ds500-20261210-083728.json)、[公共token](public-R1-vs-C1-completion-cost.json) | [promo选点](selection-q25-rsi-r1-pool1410.json)、[输入/输出哈希manifest](rsi-r1-evaluation-manifest.json)、[R1配置](../experiments/q25-grpo-rsi-r1-C1-pool1410-ds500.conf) |
+| Filter631是否替代默认模型 | **是，限当前已评测协议**。同300步held-out Filter−原R1 avg +2.37pp [+0.37,+4.44]、rep0 p=0.01866、token −19.19%；公共GSM avg +2.60pp [+1.36,+3.84]、MATH@1536 avg +3.27pp [+0.80,+5.80]，两项rep0显著、pass不显著 | [同300步held-out](rsi-r1-filter631-heldout-vs-R1-at300.json)、[相对C1](rsi-r1-filter631-heldout-vs-C1.json)、[GSM](public-comparison-gsm8k-Filter631-vs-C1.json)、[MATH](public-comparison-math500-Filter631-vs-C1-len1536.json) | [同300步分解](rsi-r1-filter631-heldout-vs-R1-at300-transitions.json)、[公共GSM分解](public-gsm8k-Filter631-vs-C1-transitions.json)、[公共MATH分解](public-math500-Filter631-vs-C1-len1536-transitions.json)、[训练诊断](rsi-r1-filter631-training-cost.json) | [最终报告](../docs/14-filter631-final.md)、[内部manifest](rsi-r1-filter631-evaluation-manifest.json)、[公共manifest](public-filter631-evaluation-manifest.json)、[默认模型指针](current-default-model.json) |
 
 ## 2. 历史结果与弃用边界
 
@@ -42,5 +43,6 @@
 
 - [promo90冻结manifest](promo90-selection-set.json)：promo40＋probe50，仅用于未来选点；与held-out及1410训练池的ID、题干重叠均为0，不回溯改写R1的promo40选点。
 - [Filter631池manifest](rsi-r1-filter631-pool.json)：556 binary_mixed＋75 all_wrong；全错和随机混合组仍可能零方差，不能预设DS警告归零。
-- [机制实验预注册](rsi-r1-mechanism-experiment-plan.json)：Filter631与Len512均为C1@400起点的300步探索臂，与原R1@300对照；等步数不等于等生成量或等算力。
+- [机制实验预注册与最终状态](rsi-r1-mechanism-experiment-plan.json)：Filter631已完成内部与公共验证并成为当前默认；Len512计划已由用户取消，从未训练或评测，不再排队。等步数不等于等生成量或等算力。
+- [Filter631最终报告](../docs/14-filter631-final.md)及[默认模型指针](current-default-model.json)：默认结论覆盖内部协议和本次已评测公共协议，C1保留为公共对照基线。
 - `training-log-archive-*.json`：保存末级训练指标和各rank日志哈希；DS警告按同步rank去重，rank-2接受批次长度不等于全局生成token。

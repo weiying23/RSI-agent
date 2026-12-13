@@ -13,6 +13,7 @@
 | GSM8K上是否有数学与覆盖改善 | **有**。C1−Init avg +7.28pp、W +2.38pp、pass +1.74pp；C1−v2 avg +3.29pp、pass +2.50pp | 默认后端三轮配对均显著；C1−Init仍有较大格式成分；FlashInfer只作独立重复 | [13综合报告](docs/13-c1-multidimensional-report.md)、[GSM证据](results/public-comparison-gsm8k-C1-default-vs-init.json) |
 | 格式与数学能否混为一谈 | **不能**。GSM的C1−Init总增益中格式项更大；MATH-1536的净增益以W数学项为主 | W是保守的直接数学证据，不覆盖T/F回答内部可能存在的正确推理 | [归因方法](docs/02-attribution-method.md)、[MATH分解](results/public-comparison-math500-init-C1-len1536.json) |
 | R1继续训练是否有效 | **未确认有效，停止R2。**R1@400在held-out avg +1.41pp但不显著、pass −0.89pp；GSM avg −0.81pp；MATH avg +2.33pp但区间触及0且rep0/pass不显著 | 新增400步、累计800步；选中点训练8h49m，完整500步选点运行11h15m；已恢复实际非零更新278/400与344/500，精确全局训练token仍缺失；无等算力非RSI对照 | [R1最终报告](docs/13-c1-multidimensional-report.md)、[结果索引](results/README.md) |
+| Filter631是否成为默认模型 | **成为当前内部及已评测公共协议默认模型。**同300步held-out avg +2.37pp [+0.37,+4.44]；公共GSM avg +2.60pp [+1.36,+3.84]、MATH@1536 avg +3.27pp [+0.80,+5.80] | 单种子；等步数不等算力；pass不显著；公共集未参与训练或选点，C1保留为公共对照基线 | [Filter最终报告](docs/14-filter631-final.md)、[默认模型指针](results/current-default-model.json) |
 
 ## 2. 当前有效实验结果
 
@@ -27,6 +28,7 @@
 | B1（关闭动态采样） | 77.70% | 89.56% | 0.74% | −1.93pp |
 | v2（多分量+DS） | 81.33% | 93.11% | 0.44% | +0.81pp |
 | **C1（纯二元+DS）** | **85.33%** | **96.44%** | 0.96% | **+4.67pp** |
+| **Filter631@300（当前默认）** | **88.89%** | **96.89%** | **0.74%** | 见14，不与本列跨协议混算 |
 | 27B参照 | 98.59% | 99.33% | 1.33% | — |
 
 C1−v2 +4.00pp [+1.48,+6.52]，rep0 McNemar p=0.0021；C1@400−v2@400为
@@ -87,6 +89,20 @@ R1从C1@400继续，五个checkpoint仅由promo 40选点；R1@400以90.0%入选�
 **结论：MATH有正向信号，但held-out与GSM未确认提升，held-out/GSM的pass还出现数值回退。
 本轮只能判定“未确认继续训练有效”，按预定规则停止R2；不能宣称RSI机制优于直接连续GRPO。**
 
+### 2.5 Filter631@300：当前默认模型
+
+Filter631与原R1同从C1@400继续300步，只改变训练池及相应奖励插件数据路径。450 held-out上，
+Filter avg@3 **88.89%**、pass@3 **96.89%**；同300步相对原R1 avg **+2.37pp [+0.37,+4.44]**、
+rep0 p=0.01866，token **−19.19%**。相对C1 avg **+3.56pp [+1.56,+5.56]**、token **−7.44%**。
+两组pass差异均不显著，且等步数不等于等算力。
+
+因此[Filter631@300保持当前默认](results/current-default-model.json)，C1保留为公共对照基线。
+公共外部验证已完成：GSM8K avg **+2.60pp [+1.36,+3.84]**、rep0 p=0.01904；
+MATH@1536 avg **+3.27pp [+0.80,+5.80]**、rep0 p=0.03631，token分别减少2.28%和1.03%。
+两套公共集pass差异均不显著，公共集未参与训练或选点。Len512计划已由用户取消且从未训练。
+完整训练诊断、公共验证、C/T/F/W和证据边界见
+[14 Filter631最终报告](docs/14-filter631-final.md)。
+
 ## 3. 历史、弃用与不能推出的结论
 
 1. **公共MATH-500@768不进入当前正式报告的数学能力结论**，原始统计、回答、转移和审计仅在
@@ -108,9 +124,9 @@ R1从C1@400继续，五个checkpoint仅由promo 40选点；R1@400以90.0%入选�
 | 基线与参照 | [03](docs/03-grpo-v1-format-only.md)、[04](docs/04-27b-saturation.md) | 历史基线；只代表各自模型和协议 |
 | 主配方、审计与泛化 | [05](docs/05-literature-recipe-v2.md)、[06](docs/06-per-problem-audit.md)、[07](docs/07-pool-generalization.md) | v2阶段证据；不能替代C1当前结果 |
 | 消融、奖励与负面结果 | [08](docs/08-ablation-B-and-D.md)、[09](docs/09-c2-training-complete.md)、[10](docs/10-c1-binary-reward.md)、[11](docs/11-ablation-archive.md) | 配方证据与限制；C2无450结论 |
-| 公共验证与当前综合 | [12](docs/12-public-external-validation.md)、[13](docs/13-c1-multidimensional-report.md) | **12为Init/v2历史记录；13为当前C1/R1入口** |
+| 公共验证与当前综合 | [12](docs/12-public-external-validation.md)、[13](docs/13-c1-multidimensional-report.md)、[14](docs/14-filter631-final.md) | **12为Init/v2历史记录；13为C1/R1入口；14为Filter最终对照与默认模型决策** |
 
-阅读路径：当前结论看本README和13；方法看01/02；消融与复现看11；
+阅读路径：当前结论看本README、13和14；方法看01/02；消融与复现看11；
 任何具体数字都通过[results/README](results/README.md)追溯统计、分解、成本和manifest。
 
 ## 5. 实验报告统一结构
@@ -128,7 +144,7 @@ R1从C1@400继续，五个checkpoint仅由promo 40选点；R1@400以90.0%入选�
 ## 6. 目录与复现
 
 ```text
-docs/         研究报告；13是当前C1/R1综合入口，12及更早文档保留历史阶段
+docs/         研究报告；13是C1/R1综合入口，14是Filter最终对照与默认决策
 experiments/  训练配置、变量和checkpoint选择所需参数
 results/      数据证据；先读results/README.md按结论追溯
 scripts/      评测、配对统计、C/T/F/W、信号审计和题流恢复工具

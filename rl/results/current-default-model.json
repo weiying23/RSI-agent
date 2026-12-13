@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-12",
+  "scope": "Current default for the frozen internal 450-question protocol and the completed GSM8K/MATH public protocols; not an official leaderboard or independent RSI-mechanism claim",
+  "model": "Filter631@300",
+  "adapter": "output/q38-mg-q25-grpo-rsi-r1-filter631-ds300-20261211-232348/v0-20261212-072439/checkpoint-300",
+  "adapter_sha256": "e735036a1d51ea12506cddfe95cc8304274686fc9fedf36476e9e6015351ecd7",
+  "previous_internal_default": "C1@400",
+  "public_comparison_baseline": "C1@400; retained as the matched public comparison baseline after Filter631 public evaluation completed",
+  "heldout_avg_at_3": 0.8888888888888888,
+  "heldout_pass_at_3": 0.9688888888888889,
+  "same_step_comparison": "rl/results/rsi-r1-filter631-heldout-vs-R1-at300.json",
+  "previous_default_comparison": "rl/results/rsi-r1-filter631-heldout-vs-C1.json",
+  "manifest": "rl/results/rsi-r1-filter631-evaluation-manifest.json",
+  "len512_decision": "cancelled_by_user_2026-12-12; never trained or evaluated; not queued",
+  "claim_boundary": "Single-seed continued-training result; equal scheduled steps are not equal generation or compute; public pass-at-3 differences are not significant; no independent RSI mechanism advantage is claimed.",
+  "public_evaluation": {
+    "status": "complete",
+    "gsm8k": {
+      "avg_at_3": 0.8304270912307303,
+      "delta_pp_vs_c1": 2.6029820571139757,
+      "ci95_pp": [
+        1.364670204700531,
+        3.84129390952742
+      ],
+      "mcnemar_rep0_p": 0.019038067571506098,
+      "token_change_vs_c1": -0.022804067340803313,
+      "comparison": "rl/results/public-comparison-gsm8k-Filter631-vs-C1.json"
+    },
+    "math500_len1536": {
+      "avg_at_3": 0.608,
+      "delta_pp_vs_c1": 3.266666666666667,
+      "ci95_pp": [
+        0.8,
+        5.800000000000001
+      ],
+      "mcnemar_rep0_p": 0.03630649114131785,
+      "token_change_vs_c1": -0.010271402784232442,
+      "comparison": "rl/results/public-comparison-math500-Filter631-vs-C1-len1536.json"
+    },
+    "manifest": "rl/results/public-filter631-evaluation-manifest.json",
+    "selection_boundary": "Public sets were evaluated only after training and checkpoint/default selection; they did not participate in training or selection."
+  }
+}

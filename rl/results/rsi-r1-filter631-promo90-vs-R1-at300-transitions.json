@@ -1,0 +1,32 @@
+{
+  "protocol": "270 attempts (90 x 3), baseline_cap=768, trained_cap=768; T=parse_fail retokenized >= cap-1 tok",
+  "baseline_dir": "/workspace/learning/rsi-q38/eval/promo90-q25-R1-ckpt300-h0core-k3",
+  "trained_dir": "/workspace/learning/rsi-q38/eval/promo90-q25-filter631-ckpt300-h0core-k3",
+  "baseline_counts": {
+    "C": 216,
+    "T": 17,
+    "F": 0,
+    "W": 37
+  },
+  "trained_counts": {
+    "C": 238,
+    "T": 1,
+    "F": 0,
+    "W": 31
+  },
+  "delta_pp": 8.15,
+  "net_pp_contribution": {
+    "T": 4.07,
+    "F": 0.0,
+    "W": 4.07
+  },
+  "transition_counts": {
+    "C->C": 199,
+    "C->T": 1,
+    "C->W": 16,
+    "T->C": 12,
+    "T->W": 5,
+    "W->C": 27,
+    "W->W": 10
+  }
+}

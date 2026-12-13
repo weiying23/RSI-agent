@@ -1,6 +1,12 @@
 {
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-12",
   "protocol": "heldout 450 avg@3, 768 tokens, H0-core, no tools, no thinking",
+  "current_internal_default": {
+    "model": "Filter631@300",
+    "adapter": "output/q38-mg-q25-grpo-rsi-r1-filter631-ds300-20261211-232348/v0-20261212-072439/checkpoint-300",
+    "scope": "Default for the internal protocol and completed GSM8K/MATH public protocols; C1 remains the public comparison baseline",
+    "pointer": "rl/results/current-default-model.json"
+  },
   "arms": {
     "init": {
       "status": "evaluated",
@@ -30,15 +36,24 @@
           "pass_at_3": 0.694,
           "parse_fail_rate": 0.052,
           "delta_vs_768_avg_pp": 3.933333333333333,
-          "delta_vs_768_ci95_pp": [1.6, 6.2],
+          "delta_vs_768_ci95_pp": [
+            1.6,
+            6.2
+          ],
           "delta_vs_768_pass_pp": 7.8,
           "rep0_mcnemar_p": 0.2588620001653153,
           "C1_1536_minus_init_1536_avg_pp": 7.3999999999999995,
-          "C1_1536_minus_init_1536_ci95_pp": [4.866666666666667, 9.933333333333334],
+          "C1_1536_minus_init_1536_ci95_pp": [
+            4.866666666666667,
+            9.933333333333334
+          ],
           "C1_1536_minus_init_1536_pass_pp": 2.6,
           "C1_1536_minus_init_1536_pass_mcnemar_p": 0.17106097355391156,
           "C1_1536_minus_init_1536_W_pp": 4.533333333333333,
-          "C1_1536_minus_init_1536_W_ci95_pp": [2.2, 6.866666666666665],
+          "C1_1536_minus_init_1536_W_ci95_pp": [
+            2.2,
+            6.866666666666665
+          ],
           "C1_1536_minus_init_1536_F_pp": 2.933333333333333,
           "C1_1536_minus_init_1536_T_pp": -0.06666666666666667,
           "completion_tokens_total": 710450,
@@ -108,7 +123,10 @@
         "completion_tokens_total": 709931,
         "completion_tokens_mean": 473.2873333333333,
         "C1_minus_v2_avg_pp": 4.6,
-        "C1_minus_v2_ci95_pp": [1.866666666666667, 7.333333333333333],
+        "C1_minus_v2_ci95_pp": [
+          1.866666666666667,
+          7.333333333333333
+        ],
         "C1_minus_v2_rep0_p": 0.030414804699519814,
         "C1_minus_v2_pass_pp": 2.6000000000000014,
         "C1_minus_v2_pass_p": 0.17661055306016413,
@@ -150,7 +168,10 @@
           "avg_at_3": 0.5753333333333334,
           "pass_at_3": 0.72,
           "delta_vs_768_avg_pp": 6.666666666666667,
-          "delta_vs_768_ci95_pp": [3.933333333333334, 9.333333333333332],
+          "delta_vs_768_ci95_pp": [
+            3.933333333333334,
+            9.333333333333332
+          ],
           "delta_vs_768_pass_pp": 6.6,
           "T_contribution_pp": 7.67,
           "F_contribution_pp": 0.4,
@@ -169,7 +190,10 @@
           "v2_avg_at_3": 0.5293333333333333,
           "C1_avg_at_3": 0.5753333333333334,
           "avg_delta_pp": 4.6,
-          "avg_ci95_pp": [1.866666666666667, 7.333333333333333],
+          "avg_ci95_pp": [
+            1.866666666666667,
+            7.333333333333333
+          ],
           "rep0_p": 0.030414804699519814,
           "v2_pass_at_3": 0.694,
           "C1_pass_at_3": 0.72,
@@ -210,7 +234,7 @@
           4.6499873641647715
         ],
         "mcnemar_rep0_p": 0.000819291595159916,
-        "pass_delta_vs_v2_pp": 2.5018953752843063,
+        "pass_delta_vs_v2_pp": 2.5018953752843065,
         "pass_mcnemar_p": 0.0024558111031850413,
         "W_contribution_vs_v2_pp": 3.11,
         "delta_vs_init_pp": 7.278241091736165,
@@ -288,14 +312,20 @@
       "output": "rl/results/pool1410-training-exposure.json",
       "C1_minus_v2_on_C1_at_400_never_accepted": {
         "n": 1102,
-        "delta_pp": 3.2364798534798534,
-        "ci95_pp": [1.7241, 4.8397],
+        "delta_pp": 3.2364798534798536,
+        "ci95_pp": [
+          1.7241,
+          4.8397
+        ],
         "mcnemar_rep0_p": 0.0390390559121714
       },
       "C1_minus_v2_on_none_of_three_evaluated_checkpoints": {
         "n": 916,
         "delta_pp": 2.72930982930983,
-        "ci95_pp": [0.9825, 4.476],
+        "ci95_pp": [
+          0.9825,
+          4.476
+        ],
         "mcnemar_rep0_p": 0.21829362198505015,
         "pass_delta_pp": 2.1834061135371177,
         "pass_mcnemar_p": 0.006600447966810918
@@ -339,9 +369,12 @@
     },
     "paired_C1_minus_v2": {
       "avg_delta_pp": 0.14184397163120543,
-      "avg_ci95_pp": [-1.4657210401891256, 1.7494089834515365],
+      "avg_ci95_pp": [
+        -1.4657210401891256,
+        1.7494089834515365
+      ],
       "avg_mcnemar_rep0_p": 0.6324670839682711,
-      "v2_pass_at_3": 0.9297872340425532,
+      "v2_pass_at_3": 0.9297872340425531,
       "C1_pass_at_3": 0.9468085106382979,
       "pass_mcnemar_p": 0.02785088812566217,
       "binary_mixed_both": 270,
@@ -361,7 +394,13 @@
       "step": 500,
       "total_steps": 500,
       "exit_code": 0,
-      "checkpoints_ready_on_node1": [100, 200, 300, 400, 500],
+      "checkpoints_ready_on_node1": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
       "full_run_wall_time": "11h 15m 05s",
       "selected_checkpoint_400_training_wall_time": "8h 49m 01s",
       "evidence": "rl/results/rsi-r1-pool1410-training-cost.json"
@@ -371,7 +410,13 @@
       "selected_step": 400,
       "promo_accuracy": 0.9,
       "promo_parse_fail": 0.075,
-      "candidate_accuracies_by_step": {"100": 0.8, "200": 0.85, "300": 0.8, "400": 0.9, "500": 0.85},
+      "candidate_accuracies_by_step": {
+        "100": 0.8,
+        "200": 0.85,
+        "300": 0.8,
+        "400": 0.9,
+        "500": 0.85
+      },
       "evidence": "rl/results/selection-q25-rsi-r1-pool1410.json"
     },
     "final_evaluation": {
@@ -383,7 +428,10 @@
         "C1_avg_at_3": 0.8533333333333334,
         "R1_avg_at_3": 0.8674074074074074,
         "avg_delta_pp": 1.4074074074074077,
-        "avg_ci95_pp": [-0.8148148148148145, 3.703703703703704],
+        "avg_ci95_pp": [
+          -0.8148148148148145,
+          3.703703703703704
+        ],
         "C1_pass_at_3": 0.9644444444444444,
         "R1_pass_at_3": 0.9555555555555556,
         "pass_delta_pp": -0.8888888888888888,
@@ -400,7 +448,10 @@
         "C1_avg_at_3": 0.8043972706595905,
         "R1_avg_at_3": 0.796310336113217,
         "avg_delta_pp": -0.8086934546373514,
-        "avg_ci95_pp": [-2.0722769775082135, 0.4801617386909275],
+        "avg_ci95_pp": [
+          -2.0722769775082135,
+          0.4801617386909275
+        ],
         "C1_pass_at_3": 0.9128127369219106,
         "R1_pass_at_3": 0.9052312357846853,
         "pass_delta_pp": -0.7581507136949349,
@@ -416,7 +467,10 @@
         "C1_avg_at_3": 0.5753333333333334,
         "R1_avg_at_3": 0.5986666666666667,
         "avg_delta_pp": 2.3333333333333335,
-        "avg_ci95_pp": [0.0, 4.666666666666667],
+        "avg_ci95_pp": [
+          0.0,
+          4.666666666666667
+        ],
         "C1_pass_at_3": 0.72,
         "R1_pass_at_3": 0.74,
         "pass_delta_pp": 2.0,
@@ -487,6 +541,73 @@
       "purpose": "paired budget control for Init-1536 vs C1-1536 and Init-1536 vs Init-768",
       "analysis_status": "complete; archived locally with paired comparisons, actual token costs under the same generation cap and hashes",
       "evidence": "rl/results/public-comparison-math500-init-C1-len1536.json"
+    }
+  },
+  "filter631": {
+    "status": "complete_current_internal_default_single_seed",
+    "initial_checkpoint": "C1@400",
+    "scheduled_steps": 300,
+    "dataset": "rsi-q38/train-pool-C1-binary-mixed-all-wrong-631.jsonl",
+    "adapter": "output/q38-mg-q25-grpo-rsi-r1-filter631-ds300-20261211-232348/v0-20261212-072439/checkpoint-300",
+    "actual_nonzero_gradient_updates": 263,
+    "zero_gradient_steps": 37,
+    "promo90_vs_original_R1_at300": {
+      "avg_delta_pp": 8.148148148148149,
+      "avg_ci95_pp": [
+        2.2222222222222228,
+        14.074074074074074
+      ],
+      "pass_delta_pp": 0.0,
+      "completion_token_change": -0.2352,
+      "evidence": "rl/results/rsi-r1-filter631-promo90-vs-R1-at300.json"
+    },
+    "heldout_450_768": {
+      "avg_at_3": 0.8888888888888888,
+      "pass_at_3": 0.9688888888888889,
+      "parse_fail_rate": 0.0074,
+      "vs_original_R1_at300": {
+        "baseline_avg_at_3": 0.8651851851851852,
+        "baseline_pass_at_3": 0.9511111111111111,
+        "avg_delta_pp": 2.3703703703703707,
+        "avg_ci95_pp": [
+          0.3703703703703704,
+          4.444444444444445
+        ],
+        "rep0_p": 0.018657260354021005,
+        "pass_delta_pp": 1.7777777777777777,
+        "pass_p": 0.076812744140625,
+        "T_net_pp": 1.19,
+        "F_net_pp": 0.15,
+        "W_net_pp": 1.04,
+        "completion_token_change": -0.1918612524228478,
+        "evidence": "rl/results/rsi-r1-filter631-heldout-vs-R1-at300.json"
+      },
+      "vs_C1_at400": {
+        "avg_delta_pp": 3.5555555555555554,
+        "avg_ci95_pp": [
+          1.5555555555555556,
+          5.555555555555556
+        ],
+        "rep0_p": 0.5900533317766357,
+        "pass_delta_pp": 0.4444444444444444,
+        "pass_p": 0.7744140625,
+        "T_net_pp": 0.07,
+        "F_net_pp": 0.22,
+        "W_net_pp": 3.26,
+        "completion_token_change": -0.07438196368754524,
+        "evidence": "rl/results/rsi-r1-filter631-heldout-vs-C1.json"
+      }
+    },
+    "decision": "Current default. Public GSM8K avg +2.60pp [+1.36,+3.84] and MATH@1536 avg +3.27pp [+0.80,+5.80] versus C1; both rep0 tests significant, pass differences not significant. Len512 was cancelled and never trained.",
+    "claim_boundary": "Single-seed continued-training data-pool comparison; equal scheduled steps are not equal generated tokens or compute. No independent RSI mechanism advantage is claimed.",
+    "training_cost": "rl/results/rsi-r1-filter631-training-cost.json",
+    "manifest": "rl/results/rsi-r1-filter631-evaluation-manifest.json",
+    "report": "rl/docs/14-filter631-final.md",
+    "public_evaluation": {
+      "status": "complete",
+      "gsm8k": "rl/results/public-comparison-gsm8k-Filter631-vs-C1.json",
+      "math500_len1536": "rl/results/public-comparison-math500-Filter631-vs-C1-len1536.json",
+      "manifest": "rl/results/public-filter631-evaluation-manifest.json"
     }
   },
   "D_curve_same_v2_trajectory": [

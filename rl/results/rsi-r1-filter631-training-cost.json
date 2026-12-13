@@ -1,0 +1,41 @@
+{
+  "name": "R1-Filter631@300 training diagnostics",
+  "status": "training_and_promo90_heldout_evaluation_complete",
+  "run_name": "q25-grpo-rsi-r1-filter631-ds300",
+  "run_id": "20261211-232348",
+  "output": "output/q38-mg-q25-grpo-rsi-r1-filter631-ds300-20261211-232348/v0-20261212-072439",
+  "checkpoints": [100, 200, 300],
+  "scheduled_steps": 300,
+  "actual_nonzero_gradient_updates": 263,
+  "zero_gradient_steps": 37,
+  "zero_gradient_rate": 0.12333333333333334,
+  "ds_retry_exhausted_warnings_synchronized": 37,
+  "training_elapsed_time_from_rank2_logging": "4h 57m 19s",
+  "training_elapsed_seconds": 17839,
+  "rank2_mean_accepted_completion_length": 345.51666676843337,
+  "original_R1_first_300_control": {
+    "scheduled_steps": 300,
+    "actual_nonzero_gradient_updates": 212,
+    "zero_gradient_steps": 88,
+    "zero_gradient_rate": 0.29333333333333334,
+    "training_elapsed_time_from_rank2_logging": "6h 25m 56s",
+    "training_elapsed_seconds": 23156,
+    "rank2_mean_accepted_completion_length": 398.70110967023334
+  },
+  "filter_minus_original": {
+    "nonzero_gradient_updates": 51,
+    "nonzero_gradient_update_relative_change": 0.24056603773584906,
+    "zero_gradient_steps": -51,
+    "zero_gradient_rate_pp": -17.0,
+    "training_elapsed_seconds": -5317,
+    "training_elapsed_relative_change": -0.22961651407842465,
+    "rank2_mean_accepted_completion_length_relative_change": -0.13339426856822378
+  },
+  "evidence": "rl/results/training-log-archive-q25-grpo-rsi-r1-filter631-ds300-20261211-232348.json",
+  "accounting_boundary": [
+    "These are training diagnostics, not held-out or public capability results.",
+    "Rank-2 accepted-completion metrics exclude rejected DS rollouts and are not exact global generated-token totals.",
+    "Observed wall time is not a compute-matched comparison; the original R1 had historical concurrency and the dataset differs.",
+    "Fewer zero-gradient steps were hypothesized by the frozen protocol, but all-wrong and stochastic mixed groups still produced 37 warnings; warnings did not reach zero."
+  ]
+}

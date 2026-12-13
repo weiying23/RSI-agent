@@ -1,0 +1,26 @@
+{
+  "scope": "heldout Filter631@300 versus original R1@300, three reps, 768 completion cap; tokenizer completion-token cost",
+  "arms": {
+    "R1_at300": {
+      "n": 1350,
+      "completion_tokens_total": 494769,
+      "completion_tokens_mean": 366.49555555555554,
+      "median": 322.0,
+      "p90": 598,
+      "p95": 690,
+      "max": 768,
+      "at_or_above_cap_minus_1": 38
+    },
+    "Filter631": {
+      "n": 1350,
+      "completion_tokens_total": 399842,
+      "completion_tokens_mean": 296.17925925925925,
+      "median": 258.0,
+      "p90": 472,
+      "p95": 543,
+      "max": 768,
+      "at_or_above_cap_minus_1": 8
+    }
+  },
+  "token_change_Filter631_vs_R1_at300": -0.1918612524228478
+}

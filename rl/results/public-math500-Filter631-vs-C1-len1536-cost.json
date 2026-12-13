@@ -1,0 +1,50 @@
+{
+  "scope": "3 reps, 1536 completion cap; tokenizer completion-token cost and paired output agreement",
+  "protocol": {
+    "baseline_dir": "/workspace/learning/rsi-q38/eval-import/math500-q25-C1-h0core-k3-len1536",
+    "candidate_dir": "/workspace/learning/rsi-q38/eval/math500-q25-filter631-h0core-k3-len1536",
+    "tokenizer": "/workspace/learning/models/Qwen2.5-3B-Instruct",
+    "cap": 1536,
+    "reps": 3
+  },
+  "arms": {
+    "C1": {
+      "n": 1500,
+      "completion_tokens_total": 910197,
+      "completion_tokens_mean": 606.798,
+      "median": 522.0,
+      "p90": 1087.0,
+      "p95": 1268.0,
+      "max": 1536,
+      "at_or_above_cap_minus_1": 35
+    },
+    "Filter631": {
+      "n": 1500,
+      "completion_tokens_total": 900848,
+      "completion_tokens_mean": 600.5653333333333,
+      "median": 520.5,
+      "p90": 1077.0,
+      "p95": 1261.0,
+      "max": 1536,
+      "at_or_above_cap_minus_1": 24
+    }
+  },
+  "token_change_candidate_vs_baseline": -0.010271402784232442,
+  "output_agreement": {
+    "exact_all_attempts": 0.0,
+    "whitespace_normalized_all_attempts": 0.0,
+    "exact_by_rep": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "whitespace_normalized_by_rep": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "baseline_label": "C1",
+  "candidate_label": "Filter631",
+  "raw_data_policy": "No response text or per-response hashes are emitted."
+}

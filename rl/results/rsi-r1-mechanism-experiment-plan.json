@@ -1,8 +1,8 @@
 {
   "protocol": "R1 exploratory mechanism checks, frozen before Filter launch",
   "status": {
-    "filter631": "training_run_20261211-232348",
-    "len512": "prepared_not_queued"
+    "filter631": "complete_current_default_internal_and_public_validated",
+    "len512": "cancelled_by_user_2026-12-12_never_started"
   },
   "common": {
     "initial_checkpoint": "C1@400",
@@ -31,6 +31,7 @@
     ]
   },
   "len512": {
+    "status": "cancelled_by_user_2026-12-12_never_started",
     "only_intended_training_change": "correct responses decay linearly from reward 1 at 512 tokens to 0.5 at 768; wrong responses remain zero",
     "config": "rl/experiments/q25-grpo-rsi-r1-len512-ds300.conf",
     "mechanism_hypothesis": "A mild correct-response length decay may reduce overgeneration without sacrificing correct answers.",
@@ -40,6 +41,66 @@
       "heldout C/T/F/W, avg@3, pass, truncation and completion-token cost",
       "actual nonzero updates, wall time and accepted-completion length"
     ]
+  },
+  "results_and_decision": {
+    "filter631": {
+      "training": "300/300 steps, three-node EXIT:0, 263 nonzero updates and 37 zero-gradient steps",
+      "promo90_vs_original_R1_at300": {
+        "avg_delta_pp": 8.148148148148149,
+        "avg_ci95_pp": [
+          2.2222222222222228,
+          14.074074074074074
+        ],
+        "completion_token_change": -0.2352
+      },
+      "heldout_vs_original_R1_at300": {
+        "avg_delta_pp": 2.3703703703703707,
+        "avg_ci95_pp": [
+          0.3703703703703704,
+          4.444444444444445
+        ],
+        "rep0_p": 0.018657260354021005,
+        "pass_delta_pp": 1.7777777777777777,
+        "pass_p": 0.076812744140625,
+        "completion_token_change": -0.1918612524228478
+      },
+      "heldout_vs_C1_at400": {
+        "avg_delta_pp": 3.5555555555555554,
+        "avg_ci95_pp": [
+          1.5555555555555556,
+          5.555555555555556
+        ],
+        "rep0_p": 0.5900533317766357,
+        "completion_token_change": -0.07438196368754524
+      },
+      "decision": "Current default for the internal and completed public protocols; C1 remains the public comparison baseline. Public evaluation did not participate in training or selection.",
+      "report": "rl/docs/14-filter631-final.md",
+      "manifest": "rl/results/rsi-r1-filter631-evaluation-manifest.json",
+      "public_gsm8k_vs_C1": {
+        "avg_delta_pp": 2.6029820571139757,
+        "avg_ci95_pp": [
+          1.364670204700531,
+          3.84129390952742
+        ],
+        "rep0_p": 0.019038067571506098,
+        "pass_p": 0.29446978456853307,
+        "completion_token_change": -0.022804067340803313,
+        "comparison": "rl/results/public-comparison-gsm8k-Filter631-vs-C1.json"
+      },
+      "public_math500_len1536_vs_C1": {
+        "avg_delta_pp": 3.266666666666667,
+        "avg_ci95_pp": [
+          0.8,
+          5.800000000000001
+        ],
+        "rep0_p": 0.03630649114131785,
+        "pass_p": 0.49438227369550003,
+        "completion_token_change": -0.010271402784232442,
+        "comparison": "rl/results/public-comparison-math500-Filter631-vs-C1-len1536.json"
+      },
+      "public_manifest": "rl/results/public-filter631-evaluation-manifest.json"
+    },
+    "len512": "Cancelled by the user on 2026-12-12. Never trained or evaluated; removed from the experiment queue and current research plan."
   },
   "claim_limits": [
     "Three hundred scheduled steps are not equal generated tokens or equal compute.",

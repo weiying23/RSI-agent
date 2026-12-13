@@ -1,0 +1,27 @@
+{
+  "scope": "promo90 Filter631@300 versus R1_at300, three reps, 768 completion cap; tokenizer completion-token cost",
+  "arms": {
+    "R1_at300": {
+      "n": 270,
+      "completion_tokens_total": 117742,
+      "completion_tokens_mean": 436.0814814814815,
+      "median": 424.5,
+      "p90": 688,
+      "p95": 768,
+      "max": 768,
+      "at_or_above_cap_minus_1": 17
+    },
+    "Filter631": {
+      "n": 270,
+      "completion_tokens_total": 90046,
+      "completion_tokens_mean": 333.5037037037037,
+      "median": 311.5,
+      "p90": 514,
+      "p95": 580,
+      "max": 768,
+      "at_or_above_cap_minus_1": 1
+    }
+  },
+  "token_change_Filter631_vs_baseline": -0.23522617247880961,
+  "baseline_label": "R1_at300"
+}

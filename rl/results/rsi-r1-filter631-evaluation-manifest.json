@@ -1,0 +1,546 @@
+{
+  "date": "2026-12-12",
+  "scope": "Filter631@300 frozen promo90 and final heldout evaluation with original R1@300 and C1@400 controls",
+  "selected_adapter": "output/q38-mg-q25-grpo-rsi-r1-filter631-ds300-20261211-232348/v0-20261212-072439/checkpoint-300",
+  "selected_adapter_sha256": "e735036a1d51ea12506cddfe95cc8304274686fc9fedf36476e9e6015351ecd7",
+  "selection_evidence": "rl/results/rsi-r1-filter631-promo90-vs-R1-at300.json",
+  "training_config": {
+    "path": "rl/experiments/q25-grpo-rsi-r1-filter631-ds300.conf",
+    "sha256": "31ee94d94449221181d68947d7f31cce9ea95c5907f6234155ddb5966b92a432"
+  },
+  "training_pool": {
+    "path": "rsi-q38/train-pool-C1-binary-mixed-all-wrong-631.jsonl",
+    "sha256": "dd82a405497d30e09050d86a118328994590584feeaf0518d906ab713c07c94d"
+  },
+  "raw_data_policy": "Raw generations stay only in rsi-q38/eval outside git. This manifest archives paths, metrics, sizes and SHA256 hashes, not answer text.",
+  "evaluations": {
+    "promo90_Filter631": {
+      "directory": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-filter631-ckpt300-h0core-k3",
+      "summary": {
+        "split": "promo90",
+        "n": 90,
+        "reps": 3,
+        "accuracy_avg_at_reps": 0.8814814814814814,
+        "attempt_metrics": {
+          "n": 270,
+          "accuracy": 0.8815,
+          "mean_resp_chars": 525.8,
+          "multi_boxed_rate": 0.0148,
+          "parse_fail_rate": 0.0037,
+          "no_reasoning_rate": 0.0
+        },
+        "adapter": "/workspace/learning/output/q38-mg-q25-grpo-rsi-r1-filter631-ds300-20261211-232348/v0-20261212-072439/checkpoint-300",
+        "model": "/workspace/learning/models/Qwen2.5-3B-Instruct",
+        "grader": "numeric",
+        "model_type": "qwen2",
+        "template": "qwen2_5",
+        "harness": {
+          "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+          "k_shots": 0,
+          "format_retry": 0,
+          "self_consistency_k": 1,
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_new_tokens": 768,
+          "enable_thinking": null
+        },
+        "vllm_engine_kwargs": null,
+        "raw_files": [
+          "raw-r0.jsonl",
+          "raw-r1.jsonl",
+          "raw-r2.jsonl"
+        ]
+      },
+      "files": {
+        "grades-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-filter631-ckpt300-h0core-k3/grades-r0.jsonl",
+          "bytes": 21398,
+          "sha256": "2cb4598a1e165766a0d140455de38ed3bc413fd115cdc6c0c2ea90152bc73b6f"
+        },
+        "grades-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-filter631-ckpt300-h0core-k3/grades-r1.jsonl",
+          "bytes": 21382,
+          "sha256": "740f272f6d7c42a752e8cc3c24a31894b947b6aeaa6460f083df973e11d90b0f"
+        },
+        "grades-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-filter631-ckpt300-h0core-k3/grades-r2.jsonl",
+          "bytes": 21369,
+          "sha256": "1324b6ed1dfeb4ee3fdba9b89d2406f9b8ba18a42962e3faed2b57caad915925"
+        },
+        "harness.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-filter631-ckpt300-h0core-k3/harness.json",
+          "bytes": 371,
+          "sha256": "5b058281080f7e23f766b8207553c0c283bd8ad46af071c04f55db8130718ed7"
+        },
+        "infer-r0.log": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-filter631-ckpt300-h0core-k3/infer-r0.log",
+          "bytes": 15491,
+          "sha256": "4ddfd3d2e4a3155d125794fa8e04e015d0f99d51b4e525650513f80a071c94b4"
+        },
+        "infer-r1.log": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-filter631-ckpt300-h0core-k3/infer-r1.log",
+          "bytes": 15143,
+          "sha256": "f4b3d9c34fbbcd0362c9b067d3a5c9331911f66560ce64692eea298ef3165280"
+        },
+        "infer-r2.log": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-filter631-ckpt300-h0core-k3/infer-r2.log",
+          "bytes": 15415,
+          "sha256": "3faf1e38f2d7b81c249ba87bc8f9e3d86d84aea312ae83f500f7f520d82bd624"
+        },
+        "input.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-filter631-ckpt300-h0core-k3/input.jsonl",
+          "bytes": 37284,
+          "sha256": "439c026ec46b331e748eef9270fff194fe11eb4cf01e9e6621ffe3dbbc0fc398"
+        },
+        "per_problem.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-filter631-ckpt300-h0core-k3/per_problem.jsonl",
+          "bytes": 7260,
+          "sha256": "48f4b9adb1040044538693f1125ab9e0954ba8fa01bd6b5af62e8e847ef607cf"
+        },
+        "raw-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-filter631-ckpt300-h0core-k3/raw-r0.jsonl",
+          "bytes": 210142,
+          "sha256": "33cc618b4e2f575647eadeccd8f6dba2b4a6bd140d052ca952db5562289359c0"
+        },
+        "raw-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-filter631-ckpt300-h0core-k3/raw-r1.jsonl",
+          "bytes": 207900,
+          "sha256": "ba5b606aa98fcbb6b4ce9b744925e6b6498eef29d2acbd03199fc8578e43c812"
+        },
+        "raw-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-filter631-ckpt300-h0core-k3/raw-r2.jsonl",
+          "bytes": 208246,
+          "sha256": "00e378c02214e01cce5eb394b852c6361739ff98dc80eb6be2c0b4659c280e32"
+        },
+        "summary.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-filter631-ckpt300-h0core-k3/summary.json",
+          "bytes": 1063,
+          "sha256": "ae9e13b04f2304ae01ec72558e8340f5f9c67292b8c788542ebfb7af707dfdb7"
+        }
+      }
+    },
+    "heldout_Filter631": {
+      "directory": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-filter631-ckpt300-h0core-k3",
+      "summary": {
+        "split": "heldout",
+        "n": 450,
+        "reps": 3,
+        "accuracy_avg_at_reps": 0.8888888888888888,
+        "attempt_metrics": {
+          "n": 1350,
+          "accuracy": 0.8889,
+          "mean_resp_chars": 461.5,
+          "multi_boxed_rate": 0.0044,
+          "parse_fail_rate": 0.0074,
+          "no_reasoning_rate": 0.0
+        },
+        "adapter": "/workspace/learning/rsi-q38/eval-adapters/filter631-ckpt300",
+        "model": "/workspace/learning/models/Qwen2.5-3B-Instruct",
+        "grader": "numeric",
+        "model_type": "qwen2",
+        "template": "qwen2_5",
+        "harness": {
+          "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+          "k_shots": 0,
+          "format_retry": 0,
+          "self_consistency_k": 1,
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_new_tokens": 768,
+          "enable_thinking": null
+        },
+        "vllm_engine_kwargs": null,
+        "raw_files": [
+          "raw-r0.jsonl",
+          "raw-r1.jsonl",
+          "raw-r2.jsonl"
+        ]
+      },
+      "files": {
+        "grades-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-filter631-ckpt300-h0core-k3/grades-r0.jsonl",
+          "bytes": 106271,
+          "sha256": "5d450bd63971189bfcaee376610c1ab8fd2a1edd084e4b4efad4985ef9f20940"
+        },
+        "grades-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-filter631-ckpt300-h0core-k3/grades-r1.jsonl",
+          "bytes": 106324,
+          "sha256": "b50422255b35239d5fc1c9ca8319592b68e647da60791c9dbb2b0fe5d4d7f0b6"
+        },
+        "grades-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-filter631-ckpt300-h0core-k3/grades-r2.jsonl",
+          "bytes": 106346,
+          "sha256": "1827abc6b3fdedf858c5543c83700e525e736c20424bec8c47a0c37eb787655a"
+        },
+        "harness.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-filter631-ckpt300-h0core-k3/harness.json",
+          "bytes": 371,
+          "sha256": "5b058281080f7e23f766b8207553c0c283bd8ad46af071c04f55db8130718ed7"
+        },
+        "infer-r0.log": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-filter631-ckpt300-h0core-k3/infer-r0.log",
+          "bytes": 36540,
+          "sha256": "c0982a7c19ca66e1d4ad3235c12efac8648d91387ebc2b9d0d2076139ef42e9a"
+        },
+        "infer-r1.log": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-filter631-ckpt300-h0core-k3/infer-r1.log",
+          "bytes": 35813,
+          "sha256": "a5d58c99584d31c0edf55c4d2951ec2de499a18b17f77c55fda3afbda0b5c509"
+        },
+        "infer-r2.log": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-filter631-ckpt300-h0core-k3/infer-r2.log",
+          "bytes": 36308,
+          "sha256": "ec21878cbf630d74f5bc43d2d1b61d0fb7ef0b34387f73de627d4f86ad5cc8fa"
+        },
+        "input.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-filter631-ckpt300-h0core-k3/input.jsonl",
+          "bytes": 183268,
+          "sha256": "ae3f6ffc902812382879a6ef372f4819af38645038ef701d3cd897a9b68fea1c"
+        },
+        "per_problem.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-filter631-ckpt300-h0core-k3/per_problem.jsonl",
+          "bytes": 36420,
+          "sha256": "07905863fc1dfe7e262f6d5129abb5833f18bdacf427edb1de873b8500214693"
+        },
+        "raw-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-filter631-ckpt300-h0core-k3/raw-r0.jsonl",
+          "bytes": 969350,
+          "sha256": "206d19f75f9fbc57adb10d1c759110a22eb0647afd9f64497b12f5256b61a714"
+        },
+        "raw-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-filter631-ckpt300-h0core-k3/raw-r1.jsonl",
+          "bytes": 957236,
+          "sha256": "1d87838be87ad461ab05caa5b6e3c346af9294704079fc395a3dbff5135488b2"
+        },
+        "raw-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-filter631-ckpt300-h0core-k3/raw-r2.jsonl",
+          "bytes": 967240,
+          "sha256": "6adcde044bbcf5646db1477fac9dc69ca35cabd33bd893aa628c6011273a187d"
+        },
+        "summary.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-filter631-ckpt300-h0core-k3/summary.json",
+          "bytes": 1009,
+          "sha256": "0291474a2931c324dbd7d0984ce854bbb0be77824c63cc533c9561d0ce05b64c"
+        }
+      }
+    },
+    "promo90_original_R1_at300": {
+      "directory": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-R1-ckpt300-h0core-k3",
+      "summary": {
+        "split": "custom:promo90.jsonl",
+        "n": 90,
+        "reps": 3,
+        "accuracy_avg_at_reps": 0.8,
+        "attempt_metrics": {
+          "n": 270,
+          "accuracy": 0.8,
+          "mean_resp_chars": 688.1,
+          "multi_boxed_rate": 0.0444,
+          "parse_fail_rate": 0.063,
+          "no_reasoning_rate": 0.0
+        },
+        "adapter": "/workspace/learning/rsi-q38/eval-adapters/R1-ckpt300",
+        "model": "/workspace/learning/models/Qwen2.5-3B-Instruct",
+        "grader": "numeric",
+        "model_type": "qwen2",
+        "template": "qwen2_5",
+        "harness": {
+          "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+          "k_shots": 0,
+          "format_retry": 0,
+          "self_consistency_k": 1,
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_new_tokens": 768,
+          "enable_thinking": null
+        },
+        "vllm_engine_kwargs": null,
+        "raw_files": [
+          "raw-r0.jsonl",
+          "raw-r1.jsonl",
+          "raw-r2.jsonl"
+        ]
+      },
+      "files": {
+        "grades-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-R1-ckpt300-h0core-k3/grades-r0.jsonl",
+          "bytes": 21338,
+          "sha256": "ea049eca0019b20602862b938dd27b69d1b5b002ce4db84e72246b169168e9b7"
+        },
+        "grades-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-R1-ckpt300-h0core-k3/grades-r1.jsonl",
+          "bytes": 21296,
+          "sha256": "cd047747fd4a99638ba6a7c6cd9e19b7237c36de09b73e253040b72885b9dbd4"
+        },
+        "grades-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-R1-ckpt300-h0core-k3/grades-r2.jsonl",
+          "bytes": 21308,
+          "sha256": "510dd2ae07293edfeefbd50e53ab7eb26eb9c6ce4207f28abec337f4a0c56743"
+        },
+        "harness.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-R1-ckpt300-h0core-k3/harness.json",
+          "bytes": 371,
+          "sha256": "5b058281080f7e23f766b8207553c0c283bd8ad46af071c04f55db8130718ed7"
+        },
+        "infer-r0.log": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-R1-ckpt300-h0core-k3/infer-r0.log",
+          "bytes": 15145,
+          "sha256": "c6ef4910f43b4731b24c775c3fabe0375d82b092f73638f2df7d540b5f8246ba"
+        },
+        "infer-r1.log": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-R1-ckpt300-h0core-k3/infer-r1.log",
+          "bytes": 15067,
+          "sha256": "171d74e53df7f80dea0600c83d9674a3ab2af4fa4658d561c2f49b0a5c93c8f7"
+        },
+        "infer-r2.log": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-R1-ckpt300-h0core-k3/infer-r2.log",
+          "bytes": 15131,
+          "sha256": "cb05a1ec7c59ab8eb44c4c46408191f359bf36709e50aebeb1e846e5de6c36c6"
+        },
+        "input.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-R1-ckpt300-h0core-k3/input.jsonl",
+          "bytes": 37284,
+          "sha256": "439c026ec46b331e748eef9270fff194fe11eb4cf01e9e6621ffe3dbbc0fc398"
+        },
+        "per_problem.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-R1-ckpt300-h0core-k3/per_problem.jsonl",
+          "bytes": 7455,
+          "sha256": "6afb3ba4761848691f4fbb1ec6e551fbff2454e8a072869241509da2359f1a54"
+        },
+        "raw-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-R1-ckpt300-h0core-k3/raw-r0.jsonl",
+          "bytes": 250824,
+          "sha256": "4051b4d00eb94989870d83ff07914bc7f8369f24f49198354e6278512a0d4707"
+        },
+        "raw-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-R1-ckpt300-h0core-k3/raw-r1.jsonl",
+          "bytes": 263364,
+          "sha256": "142eb2ca6c3b28bbb3fe0e8f66b05a9a2db74adfc3597c9258d79c0b24ddd6c0"
+        },
+        "raw-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-R1-ckpt300-h0core-k3/raw-r2.jsonl",
+          "bytes": 252290,
+          "sha256": "20ddcd33b0bc985d913b958072a753bc2924bc65d38fa36e9c76c92b8501fa8b"
+        },
+        "summary.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/promo90-q25-R1-ckpt300-h0core-k3/summary.json",
+          "bytes": 994,
+          "sha256": "29ef8a3162617523d0e976480922cc596ebab90cdefce590f5f6fc870f1fbf5e"
+        }
+      }
+    },
+    "heldout_original_R1_at300": {
+      "directory": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-R1-ckpt300-h0core-k3",
+      "summary": {
+        "split": "heldout",
+        "n": 450,
+        "reps": 3,
+        "accuracy_avg_at_reps": 0.8651851851851852,
+        "attempt_metrics": {
+          "n": 1350,
+          "accuracy": 0.8652,
+          "mean_resp_chars": 573.7,
+          "multi_boxed_rate": 0.0563,
+          "parse_fail_rate": 0.0267,
+          "no_reasoning_rate": 0.0
+        },
+        "adapter": "/workspace/learning/output/q38-mg-q25-grpo-rsi-r1-C1-pool1410-ds500-20261210-083728/v0-20261210-163824/checkpoint-300",
+        "model": "/workspace/learning/models/Qwen2.5-3B-Instruct",
+        "grader": "numeric",
+        "model_type": "qwen2",
+        "template": "qwen2_5",
+        "harness": {
+          "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+          "k_shots": 0,
+          "format_retry": 0,
+          "self_consistency_k": 1,
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_new_tokens": 768,
+          "enable_thinking": null
+        },
+        "vllm_engine_kwargs": null,
+        "raw_files": [
+          "raw-r0.jsonl",
+          "raw-r1.jsonl",
+          "raw-r2.jsonl"
+        ]
+      },
+      "files": {
+        "grades-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-R1-ckpt300-h0core-k3/grades-r0.jsonl",
+          "bytes": 106213,
+          "sha256": "cc27bbb35a940f34eac3a9afc72aab0bb628ddb4e65b33458cb19c4e06ec51d9"
+        },
+        "grades-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-R1-ckpt300-h0core-k3/grades-r1.jsonl",
+          "bytes": 106133,
+          "sha256": "036de16c0302ab46b90a7bf8014f9dcbd81d9c7a4e9ec9b586a03e797ebb3097"
+        },
+        "grades-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-R1-ckpt300-h0core-k3/grades-r2.jsonl",
+          "bytes": 106097,
+          "sha256": "61551cba9721eaba2d300756fa6b2545a16fb54cba4fc43a6b91db391e8669f5"
+        },
+        "harness.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-R1-ckpt300-h0core-k3/harness.json",
+          "bytes": 371,
+          "sha256": "5b058281080f7e23f766b8207553c0c283bd8ad46af071c04f55db8130718ed7"
+        },
+        "infer-r0.log": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-R1-ckpt300-h0core-k3/infer-r0.log",
+          "bytes": 36959,
+          "sha256": "a10f25c2d51d3695299ba755722bbd7637f4bdeb3a64e91ab9311062262b3014"
+        },
+        "infer-r1.log": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-R1-ckpt300-h0core-k3/infer-r1.log",
+          "bytes": 36928,
+          "sha256": "56843cf51b254ff6c5f11989b70e2d293ee514bbfc0b6d9bf0eec0d828e6efee"
+        },
+        "infer-r2.log": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-R1-ckpt300-h0core-k3/infer-r2.log",
+          "bytes": 36984,
+          "sha256": "064f3cbe20278bd24afe6568de5e0eb4f43e8751c4963cecb6d22ada79a48833"
+        },
+        "input.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-R1-ckpt300-h0core-k3/input.jsonl",
+          "bytes": 183268,
+          "sha256": "ae3f6ffc902812382879a6ef372f4819af38645038ef701d3cd897a9b68fea1c"
+        },
+        "per_problem.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-R1-ckpt300-h0core-k3/per_problem.jsonl",
+          "bytes": 36465,
+          "sha256": "e1f580470a08951309d2d261e1c27b471065e13b45c892715d50c716cb2b038e"
+        },
+        "raw-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-R1-ckpt300-h0core-k3/raw-r0.jsonl",
+          "bytes": 1132666,
+          "sha256": "0ece6e8ff1918d6765f7eff435685ffc9ca48cbaafd51967984e0c0805ac39f1"
+        },
+        "raw-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-R1-ckpt300-h0core-k3/raw-r1.jsonl",
+          "bytes": 1129648,
+          "sha256": "fcad1ae09b0a0288da393da61b720116bcf84b418d1a49ddd9655ef45dccb9a1"
+        },
+        "raw-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-R1-ckpt300-h0core-k3/raw-r2.jsonl",
+          "bytes": 1135170,
+          "sha256": "e5cb6f9f6d39f15b43bcdf0ba26a25bce55773d7c851b9cff9e0025b2aa48dab"
+        },
+        "summary.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-R1-ckpt300-h0core-k3/summary.json",
+          "bytes": 1067,
+          "sha256": "ac2ce1b69d60b0c6d1e2ddf8d0b916d39443bde3f7a04f9a756c10ea4a720cd2"
+        }
+      }
+    },
+    "heldout_C1_at400": {
+      "directory": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-grpo-v2-binary-h0core-k3",
+      "summary": {
+        "split": "heldout",
+        "n": 450,
+        "reps": 3,
+        "accuracy_avg_at_reps": 0.8533333333333334,
+        "attempt_metrics": {
+          "n": 1350,
+          "accuracy": 0.8533,
+          "mean_resp_chars": 499.3,
+          "multi_boxed_rate": 0.0289,
+          "parse_fail_rate": 0.0096,
+          "no_reasoning_rate": 0.0
+        },
+        "adapter": "/workspace/learning/output/q38-mg-q25-grpo-rsi-v2-binary-20261209-075749/v0-20261209-155834/checkpoint-400",
+        "model": "/workspace/learning/models/Qwen2.5-3B-Instruct",
+        "model_type": "qwen2",
+        "template": "qwen2_5",
+        "harness": {
+          "instruction": "解下面的数学题。请逐步推理，写出关键计算过程，最终答案写入 \\boxed{} 中。答案若为分数，用最简分数 a/b 表示；若为整数或小数，直接写出。",
+          "k_shots": 0,
+          "format_retry": 0,
+          "self_consistency_k": 1,
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_new_tokens": 768,
+          "enable_thinking": null
+        },
+        "raw_files": [
+          "raw-r0.jsonl",
+          "raw-r1.jsonl",
+          "raw-r2.jsonl"
+        ]
+      },
+      "files": {
+        "grades-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-grpo-v2-binary-h0core-k3/grades-r0.jsonl",
+          "bytes": 106130,
+          "sha256": "01550af359f41aa4a4979f4ce33236f2ec9bc71d5c7f4940f33bf5b8abdd9412"
+        },
+        "grades-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-grpo-v2-binary-h0core-k3/grades-r1.jsonl",
+          "bytes": 106351,
+          "sha256": "dd041c39a1b77c5fa8728c61c5c238875a425c43e32fb65f754c2876eb39d30d"
+        },
+        "grades-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-grpo-v2-binary-h0core-k3/grades-r2.jsonl",
+          "bytes": 106206,
+          "sha256": "7ec665c5723b66642a4c25f0e4996a3691214a417b0fe80196ea97562a7af09a"
+        },
+        "harness.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-grpo-v2-binary-h0core-k3/harness.json",
+          "bytes": 371,
+          "sha256": "5b058281080f7e23f766b8207553c0c283bd8ad46af071c04f55db8130718ed7"
+        },
+        "infer-r0.log": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-grpo-v2-binary-h0core-k3/infer-r0.log",
+          "bytes": 36865,
+          "sha256": "f1c9d462fbb76a7bb98815b9d47dc37aff992ff9051bd3e74d22e3dc5eacbdff"
+        },
+        "infer-r1.log": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-grpo-v2-binary-h0core-k3/infer-r1.log",
+          "bytes": 36360,
+          "sha256": "c42d77d910be5c12cad29713e82463faa105322906c779dda9ae3fc73d346461"
+        },
+        "infer-r2.log": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-grpo-v2-binary-h0core-k3/infer-r2.log",
+          "bytes": 36477,
+          "sha256": "70d77c752ada2172c6d492bdacf35f43539c0e10145482fe3e41bd1cb908b8e6"
+        },
+        "input.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-grpo-v2-binary-h0core-k3/input.jsonl",
+          "bytes": 183268,
+          "sha256": "ae3f6ffc902812382879a6ef372f4819af38645038ef701d3cd897a9b68fea1c"
+        },
+        "per_problem.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-grpo-v2-binary-h0core-k3/per_problem.jsonl",
+          "bytes": 36825,
+          "sha256": "4e378b7872d505714b327cf1d30ad16713d30fd676ba944ec32876da0e93ee89"
+        },
+        "raw-r0.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-grpo-v2-binary-h0core-k3/raw-r0.jsonl",
+          "bytes": 1045008,
+          "sha256": "4cedfb63046d1ad38f00d1acf828907726bdb3e274834e17d1d60b2b0b2660f0"
+        },
+        "raw-r1.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-grpo-v2-binary-h0core-k3/raw-r1.jsonl",
+          "bytes": 1036124,
+          "sha256": "5c6ffa158e0f7e4dc21c12722bbe8e55b162a31e3c6adb328dd1deca1c7dc651"
+        },
+        "raw-r2.jsonl": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-grpo-v2-binary-h0core-k3/raw-r2.jsonl",
+          "bytes": 1044298,
+          "sha256": "f9bf8783d69cfc3ba6b1d947c2e6e51093e2c32ee2009050cf68e5e285ee3766"
+        },
+        "summary.json": {
+          "path": "/home/shanhaizhibian/yw/learning/rsi-q38/eval/heldout-q25-grpo-v2-binary-h0core-k3/summary.json",
+          "bytes": 1003,
+          "sha256": "fac276aed91073fbfcc24e09a6c642e76574adf80c13a1d1e51c732ae7c99f2d"
+        }
+      }
+    }
+  },
+  "comparisons": [
+    "rl/results/rsi-r1-filter631-promo90-vs-R1-at300.json",
+    "rl/results/rsi-r1-filter631-heldout-vs-R1-at300.json",
+    "rl/results/rsi-r1-filter631-heldout-vs-C1.json"
+  ]
+}
