@@ -1,0 +1,782 @@
+{
+  "date": "2026-12-14",
+  "title": "Qwen2.5-3B C1: ms-swift versus verl with shared initialization and PP3/TP1",
+  "scope": "Single-seed descriptive backend comparison; not bitwise parity, an independent RSI advantage claim, or public-checkpoint selection.",
+  "model": {
+    "name": "Qwen2.5-3B-Instruct",
+    "layers": 36,
+    "adapter": "BF16 LoRA rank 8 alpha 32; 504 tensors; fused QKV/FC1 native targets"
+  },
+  "parallelism": {
+    "nodes": 3,
+    "pipeline": 3,
+    "tensor": 1,
+    "pipeline_layout": "12/12/12 layers"
+  },
+  "training": {
+    "dataset": "original C1 train-pool-v2",
+    "steps": 500,
+    "shared_initialization": true,
+    "diagnostics": {
+      "scope": "Descriptive same-step backend diagnostics; not independent significance samples",
+      "steps": {
+        "msswift": 500,
+        "verl": 500,
+        "common": 500,
+        "first_common": 1,
+        "last_common": 500
+      },
+      "metrics": {
+        "reward": {
+          "msswift": {
+            "key": "reward",
+            "n": 500,
+            "mean": 0.6273333467400001,
+            "last": 1.0,
+            "last_100_mean": 0.6633333441000001
+          },
+          "verl": {
+            "key": "critic/score/mean",
+            "n": 500,
+            "mean": 0.616666679918766,
+            "last": 0.6666666865348816,
+            "last_100_mean": 0.6833333456516266
+          },
+          "verl_minus_msswift_mean": -0.010666666821234072
+        },
+        "loss": {
+          "msswift": {
+            "key": "loss",
+            "n": 500,
+            "mean": 3.3840000000000004e-08,
+            "last": 0.0,
+            "last_100_mean": 2.82e-08
+          },
+          "verl": {
+            "key": "actor/loss",
+            "n": 500,
+            "mean": 3.141164779663086e-08,
+            "last": 5.960464477539063e-08,
+            "last_100_mean": 2.562999725341797e-08
+          },
+          "verl_minus_msswift_mean": -2.428352203369143e-09
+        },
+        "grad_norm": {
+          "msswift": {
+            "key": "grad_norm",
+            "n": 500,
+            "mean": 0.42583267248,
+            "last": 0.0,
+            "last_100_mean": 0.3178312405
+          },
+          "verl": {
+            "key": "actor/grad_norm",
+            "n": 500,
+            "mean": 0.5181466917991638,
+            "last": 0.48321470618247986,
+            "last_100_mean": 0.48465223491191867
+          },
+          "verl_minus_msswift_mean": 0.09231401931916383
+        },
+        "learning_rate": {
+          "msswift": {
+            "key": "learning_rate",
+            "n": 500,
+            "mean": 1e-05,
+            "last": 1e-05,
+            "last_100_mean": 1e-05
+          },
+          "verl": {
+            "key": "actor/lr",
+            "n": 500,
+            "mean": 1e-05,
+            "last": 1e-05,
+            "last_100_mean": 1e-05
+          },
+          "verl_minus_msswift_mean": 0.0
+        },
+        "response_length_mean": {
+          "msswift": {
+            "key": "completions/mean_length",
+            "n": 500,
+            "mean": 282.64533302278,
+            "last": 126.66666412,
+            "last_100_mean": 329.49999900800003
+          },
+          "verl": {
+            "key": "response_length/mean",
+            "n": 500,
+            "mean": 281.62800003051757,
+            "last": 334.6666564941406,
+            "last_100_mean": 352.9066665649414
+          },
+          "verl_minus_msswift_mean": -1.0173329922624248
+        },
+        "zero_std_fraction": {
+          "msswift": {
+            "key": "frac_reward_zero_std",
+            "n": 500,
+            "mean": 0.234,
+            "last": 1.0,
+            "last_100_mean": 0.36
+          }
+        },
+        "filtered_groups": {
+          "verl": {
+            "key": "training/filter_groups/evicted_samples",
+            "n": 309,
+            "mean": 2.042071197411003,
+            "last": 1.0,
+            "last_100_mean": 2.22
+          }
+        },
+        "step_seconds": {
+          "msswift": {
+            "key": "train_speed(s/it)",
+            "n": 500,
+            "mean": 45.908778039999994,
+            "last": 53.434318,
+            "last_100_mean": 52.63714835
+          },
+          "verl": {
+            "key": "timing_s/step",
+            "n": 500,
+            "mean": 30.78126306448225,
+            "last": 19.60727973212488,
+            "last_100_mean": 43.284918973825405
+          },
+          "verl_minus_msswift_mean": -15.127514975517744
+        }
+      },
+      "response_token_accounting": {
+        "msswift": {
+          "accepted_responses_per_step": 3,
+          "estimated_accepted_response_tokens": 423967.99953417,
+          "mean_tokens_per_response": 282.64533302278
+        },
+        "verl": {
+          "accepted_responses_per_step": 3,
+          "estimated_accepted_response_tokens": 422442.00004577637,
+          "mean_tokens_per_response": 281.62800003051757
+        },
+        "verl_over_msswift": 0.9964006729515663
+      },
+      "claim_limits": [
+        "Dynamic sampling makes equal steps unequal generated tokens and compute.",
+        "Different backend kernels and RNG streams do not require bit-identical trajectories.",
+        "Single-seed training diagnostics do not establish an independent RSI advantage."
+      ]
+    },
+    "msswift_wall_time": "7:25:17",
+    "verl_wall_time": "4:16:31"
+  },
+  "evaluation": {
+    "GSM8K": {
+      "n": 1319,
+      "reps": 3,
+      "max_new_tokens": 768
+    },
+    "MATH-500": {
+      "n": 500,
+      "reps": 3,
+      "max_new_tokens": 1536
+    },
+    "harness": "H0-core, zero-shot, no tools, temperature 0.7, top_p 0.9; paired per problem and repetition",
+    "statistics": "5000 paired problem-level bootstrap draws; two-sided McNemar on rep0",
+    "public_sets_used_for_training_or_checkpoint_selection": false,
+    "raw_responses_in_git": false
+  },
+  "arms": {
+    "ms-swift@400": {
+      "gsm8k": {
+        "accuracy_avg_at_3": 0.8043972706595905,
+        "pass_at_3": 0.9128127369219106,
+        "per_rep_accuracy": [
+          0.8021228203184231,
+          0.8119787717968158,
+          0.799090219863533
+        ],
+        "never_correct_at_3": 115,
+        "always_correct_at_3": 899,
+        "attempt_metrics": {
+          "n": 3957,
+          "accuracy": 0.8044,
+          "mean_resp_chars": 716.1,
+          "multi_boxed_rate": 0.0232,
+          "parse_fail_rate": 0.0144,
+          "no_reasoning_rate": 0.0
+        }
+      },
+      "math500": {
+        "accuracy_avg_at_3": 0.5753333333333334,
+        "pass_at_3": 0.72,
+        "per_rep_accuracy": [
+          0.58,
+          0.574,
+          0.572
+        ],
+        "never_correct_at_3": 140,
+        "always_correct_at_3": 209,
+        "attempt_metrics": {
+          "n": 1500,
+          "accuracy": 0.5753,
+          "mean_resp_chars": 1347.8,
+          "multi_boxed_rate": 0.0153,
+          "parse_fail_rate": 0.0233,
+          "no_reasoning_rate": 0.0
+        }
+      }
+    },
+    "ms-swift@500": {
+      "gsm8k": {
+        "accuracy_avg_at_3": 0.7811473338387667,
+        "pass_at_3": 0.8984078847611827,
+        "per_rep_accuracy": [
+          0.7664897649734648,
+          0.7877179681576952,
+          0.7892342683851402
+        ],
+        "never_correct_at_3": 134,
+        "always_correct_at_3": 847,
+        "attempt_metrics": {
+          "n": 3957,
+          "accuracy": 0.7811,
+          "mean_resp_chars": 484.1,
+          "multi_boxed_rate": 0.0051,
+          "parse_fail_rate": 0.0154,
+          "no_reasoning_rate": 0.0
+        }
+      },
+      "math500": {
+        "accuracy_avg_at_3": 0.5646666666666667,
+        "pass_at_3": 0.712,
+        "per_rep_accuracy": [
+          0.562,
+          0.586,
+          0.546
+        ],
+        "never_correct_at_3": 144,
+        "always_correct_at_3": 207,
+        "attempt_metrics": {
+          "n": 1500,
+          "accuracy": 0.5647,
+          "mean_resp_chars": 1052.9,
+          "multi_boxed_rate": 0.01,
+          "parse_fail_rate": 0.0187,
+          "no_reasoning_rate": 0.0
+        }
+      }
+    },
+    "verl@400": {
+      "gsm8k": {
+        "accuracy_avg_at_3": 0.7677533484963356,
+        "pass_at_3": 0.890068233510235,
+        "per_rep_accuracy": [
+          0.7573919636087946,
+          0.7702805155420773,
+          0.775587566338135
+        ],
+        "never_correct_at_3": 145,
+        "always_correct_at_3": 830,
+        "attempt_metrics": {
+          "n": 3957,
+          "accuracy": 0.7678,
+          "mean_resp_chars": 466.8,
+          "multi_boxed_rate": 0.0101,
+          "parse_fail_rate": 0.0192,
+          "no_reasoning_rate": 0.0
+        }
+      },
+      "math500": {
+        "accuracy_avg_at_3": 0.528,
+        "pass_at_3": 0.688,
+        "per_rep_accuracy": [
+          0.53,
+          0.52,
+          0.534
+        ],
+        "never_correct_at_3": 156,
+        "always_correct_at_3": 186,
+        "attempt_metrics": {
+          "n": 1500,
+          "accuracy": 0.528,
+          "mean_resp_chars": 938.8,
+          "multi_boxed_rate": 0.0173,
+          "parse_fail_rate": 0.0093,
+          "no_reasoning_rate": 0.0
+        }
+      }
+    },
+    "verl@500": {
+      "gsm8k": {
+        "accuracy_avg_at_3": 0.7730603992923932,
+        "pass_at_3": 0.8938589840788476,
+        "per_rep_accuracy": [
+          0.7725549658832449,
+          0.7717968157695224,
+          0.7748294162244125
+        ],
+        "never_correct_at_3": 140,
+        "always_correct_at_3": 831,
+        "attempt_metrics": {
+          "n": 3957,
+          "accuracy": 0.7731,
+          "mean_resp_chars": 585.3,
+          "multi_boxed_rate": 0.0139,
+          "parse_fail_rate": 0.0273,
+          "no_reasoning_rate": 0.0
+        }
+      },
+      "math500": {
+        "accuracy_avg_at_3": 0.552,
+        "pass_at_3": 0.698,
+        "per_rep_accuracy": [
+          0.568,
+          0.534,
+          0.554
+        ],
+        "never_correct_at_3": 151,
+        "always_correct_at_3": 203,
+        "attempt_metrics": {
+          "n": 1500,
+          "accuracy": 0.552,
+          "mean_resp_chars": 1143.2,
+          "multi_boxed_rate": 0.0253,
+          "parse_fail_rate": 0.0233,
+          "no_reasoning_rate": 0.0
+        }
+      }
+    },
+    "shared-init": {
+      "gsm8k": {
+        "accuracy_avg_at_3": 0.7225170583775588,
+        "pass_at_3": 0.8855193328279,
+        "per_rep_accuracy": [
+          0.7210007581501138,
+          0.730098559514784,
+          0.7164518574677786
+        ],
+        "never_correct_at_3": 151,
+        "always_correct_at_3": 698,
+        "attempt_metrics": {
+          "n": 3957,
+          "accuracy": 0.7225,
+          "mean_resp_chars": 360.6,
+          "multi_boxed_rate": 0.0114,
+          "parse_fail_rate": 0.0778,
+          "no_reasoning_rate": 0.0
+        }
+      },
+      "math500": {
+        "accuracy_avg_at_3": 0.5093333333333333,
+        "pass_at_3": 0.688,
+        "per_rep_accuracy": [
+          0.48,
+          0.514,
+          0.534
+        ],
+        "never_correct_at_3": 156,
+        "always_correct_at_3": 166,
+        "attempt_metrics": {
+          "n": 1500,
+          "accuracy": 0.5093,
+          "mean_resp_chars": 909.2,
+          "multi_boxed_rate": 0.0127,
+          "parse_fail_rate": 0.0547,
+          "no_reasoning_rate": 0.0
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "gsm8k:msswift400-vs-verl500": {
+      "baseline": "ms-swift@400",
+      "candidate": "verl@500",
+      "baseline_accuracy": 0.8043972706595905,
+      "candidate_accuracy": 0.7730603992923932,
+      "candidate_minus_baseline": {
+        "delta_pp": -3.133687136719737,
+        "ci95_pp": [
+          -4.4983573414202676,
+          -1.7437452615617892
+        ],
+        "bootstrap_draws": 5000,
+        "bootstrap_seed": 20261205,
+        "mcnemar_rep0": {
+          "candidate_correct_baseline_wrong": 91,
+          "candidate_wrong_baseline_correct": 130,
+          "p_two_sided": 0.010420769409438837
+        },
+        "rep0_transitions": {
+          "0->0": 170,
+          "0->1": 91,
+          "1->0": 130,
+          "1->1": 928
+        },
+        "pass_at_k_overlap": {
+          "0->0": 78,
+          "0->1": 37,
+          "1->0": 62,
+          "1->1": 1142
+        },
+        "pass_at_k_mcnemar": {
+          "candidate_only": 37,
+          "baseline_only": 62,
+          "p_two_sided": 0.015432364507309008
+        }
+      }
+    },
+    "gsm8k:msswift500-vs-verl500": {
+      "baseline": "ms-swift@500",
+      "candidate": "verl@500",
+      "baseline_accuracy": 0.7811473338387667,
+      "candidate_accuracy": 0.7730603992923932,
+      "candidate_minus_baseline": {
+        "delta_pp": -0.8086934546373516,
+        "ci95_pp": [
+          -2.2744503411675514,
+          0.6065200909780136
+        ],
+        "bootstrap_draws": 5000,
+        "bootstrap_seed": 20261205,
+        "mcnemar_rep0": {
+          "candidate_correct_baseline_wrong": 125,
+          "candidate_wrong_baseline_correct": 117,
+          "p_two_sided": 0.6528167751549667
+        },
+        "rep0_transitions": {
+          "0->0": 183,
+          "0->1": 125,
+          "1->0": 117,
+          "1->1": 894
+        },
+        "pass_at_k_overlap": {
+          "0->0": 76,
+          "0->1": 58,
+          "1->0": 64,
+          "1->1": 1121
+        },
+        "pass_at_k_mcnemar": {
+          "candidate_only": 58,
+          "baseline_only": 64,
+          "p_two_sided": 0.6509598162160707
+        }
+      }
+    },
+    "gsm8k:msswift400-vs-verl400": {
+      "baseline": "ms-swift@400",
+      "candidate": "verl@400",
+      "baseline_accuracy": 0.8043972706595905,
+      "candidate_accuracy": 0.7677533484963356,
+      "candidate_minus_baseline": {
+        "delta_pp": -3.6643922163254996,
+        "ci95_pp": [
+          -5.079605761940864,
+          -2.2491786707101338
+        ],
+        "bootstrap_draws": 5000,
+        "bootstrap_seed": 20261205,
+        "mcnemar_rep0": {
+          "candidate_correct_baseline_wrong": 88,
+          "candidate_wrong_baseline_correct": 147,
+          "p_two_sided": 0.00014366518561901052
+        },
+        "rep0_transitions": {
+          "0->0": 173,
+          "0->1": 88,
+          "1->0": 147,
+          "1->1": 911
+        },
+        "pass_at_k_overlap": {
+          "0->0": 76,
+          "0->1": 39,
+          "1->0": 69,
+          "1->1": 1135
+        },
+        "pass_at_k_mcnemar": {
+          "candidate_only": 39,
+          "baseline_only": 69,
+          "p_two_sided": 0.0050235183334827235
+        }
+      }
+    },
+    "gsm8k:init-vs-verl500": {
+      "baseline": "init",
+      "candidate": "verl@500",
+      "baseline_accuracy": 0.7225170583775588,
+      "candidate_accuracy": 0.7730603992923932,
+      "candidate_minus_baseline": {
+        "delta_pp": 5.054334091483447,
+        "ci95_pp": [
+          3.3864038412939097,
+          6.646449330300733
+        ],
+        "bootstrap_draws": 5000,
+        "bootstrap_seed": 20261205,
+        "mcnemar_rep0": {
+          "candidate_correct_baseline_wrong": 175,
+          "candidate_wrong_baseline_correct": 107,
+          "p_two_sided": 6.130001561684022e-05
+        },
+        "rep0_transitions": {
+          "0->0": 193,
+          "0->1": 175,
+          "1->0": 107,
+          "1->1": 844
+        },
+        "pass_at_k_overlap": {
+          "0->0": 78,
+          "0->1": 73,
+          "1->0": 62,
+          "1->1": 1106
+        },
+        "pass_at_k_mcnemar": {
+          "candidate_only": 73,
+          "baseline_only": 62,
+          "p_two_sided": 0.3895026289761405
+        }
+      }
+    },
+    "gsm8k:init-vs-msswift500": {
+      "baseline": "init",
+      "candidate": "ms-swift@500",
+      "baseline_accuracy": 0.7225170583775588,
+      "candidate_accuracy": 0.7811473338387667,
+      "candidate_minus_baseline": {
+        "delta_pp": 5.863027546120799,
+        "ci95_pp": [
+          4.4225423300480164,
+          7.328784432650999
+        ],
+        "bootstrap_draws": 5000,
+        "bootstrap_seed": 20261205,
+        "mcnemar_rep0": {
+          "candidate_correct_baseline_wrong": 171,
+          "candidate_wrong_baseline_correct": 111,
+          "p_two_sided": 0.0004228981290812993
+        },
+        "rep0_transitions": {
+          "0->0": 197,
+          "0->1": 171,
+          "1->0": 111,
+          "1->1": 840
+        },
+        "pass_at_k_overlap": {
+          "0->0": 87,
+          "0->1": 64,
+          "1->0": 47,
+          "1->1": 1121
+        },
+        "pass_at_k_mcnemar": {
+          "candidate_only": 64,
+          "baseline_only": 47,
+          "p_two_sided": 0.12847543208575976
+        }
+      }
+    },
+    "math500:msswift400-vs-verl500": {
+      "baseline": "ms-swift@400",
+      "candidate": "verl@500",
+      "baseline_accuracy": 0.5753333333333334,
+      "candidate_accuracy": 0.552,
+      "candidate_minus_baseline": {
+        "delta_pp": -2.333333333333333,
+        "ci95_pp": [
+          -4.8,
+          0.0
+        ],
+        "bootstrap_draws": 5000,
+        "bootstrap_seed": 20261205,
+        "mcnemar_rep0": {
+          "candidate_correct_baseline_wrong": 51,
+          "candidate_wrong_baseline_correct": 57,
+          "p_two_sided": 0.6306338345308315
+        },
+        "rep0_transitions": {
+          "0->0": 159,
+          "0->1": 51,
+          "1->0": 57,
+          "1->1": 233
+        },
+        "pass_at_k_overlap": {
+          "0->0": 104,
+          "0->1": 36,
+          "1->0": 47,
+          "1->1": 313
+        },
+        "pass_at_k_mcnemar": {
+          "candidate_only": 36,
+          "baseline_only": 47,
+          "p_two_sided": 0.2722689459720479
+        }
+      }
+    },
+    "math500:msswift500-vs-verl500": {
+      "baseline": "ms-swift@500",
+      "candidate": "verl@500",
+      "baseline_accuracy": 0.5646666666666667,
+      "candidate_accuracy": 0.552,
+      "candidate_minus_baseline": {
+        "delta_pp": -1.2666666666666668,
+        "ci95_pp": [
+          -3.6666666666666674,
+          1.1333333333333333
+        ],
+        "bootstrap_draws": 5000,
+        "bootstrap_seed": 20261205,
+        "mcnemar_rep0": {
+          "candidate_correct_baseline_wrong": 48,
+          "candidate_wrong_baseline_correct": 45,
+          "p_two_sided": 0.8358461346314852
+        },
+        "rep0_transitions": {
+          "0->0": 171,
+          "0->1": 48,
+          "1->0": 45,
+          "1->1": 236
+        },
+        "pass_at_k_overlap": {
+          "0->0": 113,
+          "0->1": 31,
+          "1->0": 38,
+          "1->1": 318
+        },
+        "pass_at_k_mcnemar": {
+          "candidate_only": 31,
+          "baseline_only": 38,
+          "p_two_sided": 0.4703685318581444
+        }
+      }
+    },
+    "math500:msswift400-vs-verl400": {
+      "baseline": "ms-swift@400",
+      "candidate": "verl@400",
+      "baseline_accuracy": 0.5753333333333334,
+      "candidate_accuracy": 0.528,
+      "candidate_minus_baseline": {
+        "delta_pp": -4.733333333333334,
+        "ci95_pp": [
+          -7.2666666666666675,
+          -2.1333333333333337
+        ],
+        "bootstrap_draws": 5000,
+        "bootstrap_seed": 20261205,
+        "mcnemar_rep0": {
+          "candidate_correct_baseline_wrong": 40,
+          "candidate_wrong_baseline_correct": 65,
+          "p_two_sided": 0.01874091540825805
+        },
+        "rep0_transitions": {
+          "0->0": 170,
+          "0->1": 40,
+          "1->0": 65,
+          "1->1": 225
+        },
+        "pass_at_k_overlap": {
+          "0->0": 106,
+          "0->1": 34,
+          "1->0": 50,
+          "1->1": 310
+        },
+        "pass_at_k_mcnemar": {
+          "candidate_only": 34,
+          "baseline_only": 50,
+          "p_two_sided": 0.10113634213880453
+        }
+      }
+    },
+    "math500:init-vs-verl500": {
+      "baseline": "init",
+      "candidate": "verl@500",
+      "baseline_accuracy": 0.5093333333333333,
+      "candidate_accuracy": 0.552,
+      "candidate_minus_baseline": {
+        "delta_pp": 4.2666666666666675,
+        "ci95_pp": [
+          1.666666666666667,
+          6.733333333333334
+        ],
+        "bootstrap_draws": 5000,
+        "bootstrap_seed": 20261205,
+        "mcnemar_rep0": {
+          "candidate_correct_baseline_wrong": 77,
+          "candidate_wrong_baseline_correct": 33,
+          "p_two_sided": 3.296813651959347e-05
+        },
+        "rep0_transitions": {
+          "0->0": 183,
+          "0->1": 77,
+          "1->0": 33,
+          "1->1": 207
+        },
+        "pass_at_k_overlap": {
+          "0->0": 118,
+          "0->1": 38,
+          "1->0": 33,
+          "1->1": 311
+        },
+        "pass_at_k_mcnemar": {
+          "candidate_only": 38,
+          "baseline_only": 33,
+          "p_two_sided": 0.6353076420876662
+        }
+      }
+    },
+    "math500:init-vs-msswift500": {
+      "baseline": "init",
+      "candidate": "ms-swift@500",
+      "baseline_accuracy": 0.5093333333333333,
+      "candidate_accuracy": 0.5646666666666667,
+      "candidate_minus_baseline": {
+        "delta_pp": 5.533333333333334,
+        "ci95_pp": [
+          2.9333333333333336,
+          8.066666666666668
+        ],
+        "bootstrap_draws": 5000,
+        "bootstrap_seed": 20261205,
+        "mcnemar_rep0": {
+          "candidate_correct_baseline_wrong": 76,
+          "candidate_wrong_baseline_correct": 35,
+          "p_two_sided": 0.00012465624490632683
+        },
+        "rep0_transitions": {
+          "0->0": 184,
+          "0->1": 76,
+          "1->0": 35,
+          "1->1": 205
+        },
+        "pass_at_k_overlap": {
+          "0->0": 113,
+          "0->1": 43,
+          "1->0": 31,
+          "1->1": 313
+        },
+        "pass_at_k_mcnemar": {
+          "candidate_only": 43,
+          "baseline_only": 31,
+          "p_two_sided": 0.20067820312938578
+        }
+      }
+    }
+  },
+  "interpretation": [
+    "At 500 steps, ms-swift is numerically above verl on both public sets, but neither paired difference is significant.",
+    "ms-swift@400 has the highest observed values within this comparison; this does not replace the existing Filter631 default model.",
+    "verl improves from 400 to 500 on both sets, but two checkpoints cannot establish convergence or reliably predict step 700.",
+    "Equal steps do not imply equal generated tokens, compute, or identical dynamic-sampling trajectories."
+  ],
+  "source_artifact_sha256": {
+    "q25-c1-pp3-backend-training.json": "cb9eb534c0e2491fedeb3614e86ee39590a51fcd50846d99ca70d96998d4845a",
+    "q25-c1-pp3-gsm8k-msswift400-vs-verl500.json": "c4f37d0ba9413bd1c92fd8e10bd4e35d9324e8c1d2b3f0ca11eeeb388e2da003",
+    "q25-c1-pp3-gsm8k-msswift500-vs-verl500.json": "25698c482cdbfc4fb34986e8d7e5e613b596ec809b857de1c88d71f969d264af",
+    "q25-c1-pp3-gsm8k-msswift400-vs-verl400.json": "6be8d4c3c87adce42a8d4639ed8058f7e34862160e02d858460f513c29f37d78",
+    "q25-c1-pp3-gsm8k-init-vs-verl500.json": "f3796fae6f63d86de0534785c065aebd4413de4fce21de559189713d0d13d353",
+    "q25-c1-pp3-gsm8k-init-vs-msswift500.json": "6b1b34d55be19a29f69d89e5811963431484cf6523e8e2d881e3847698f77520",
+    "q25-c1-pp3-math500-msswift400-vs-verl500.json": "eae62a07466335735b429fd49ea9b1c606506c9891b725af904c75cce1481929",
+    "q25-c1-pp3-math500-msswift500-vs-verl500.json": "b4fe5d8ab6bbcb39b5bb0058feb5f831b26e4ea5bd829486284b17deb5b18ec4",
+    "q25-c1-pp3-math500-msswift400-vs-verl400.json": "f7134cf35940146fdaa8828e0dd54443129481754ad92210d6693edd7ea59889",
+    "q25-c1-pp3-math500-init-vs-verl500.json": "196e9fa6496ef2d2ed897c0155c0670edd13b29494d0d28ea9a9f51610f6820a",
+    "q25-c1-pp3-math500-init-vs-msswift500.json": "351a553db84b79afcc928782bf461fe73dc0d3c6a6a5b4e2f703081bcbe9f064"
+  }
+}

@@ -14,6 +14,7 @@
 | 格式与数学能否混为一谈 | **不能**。GSM的C1−Init总增益中格式项更大；MATH-1536的净增益以W数学项为主 | W是保守的直接数学证据，不覆盖T/F回答内部可能存在的正确推理 | [归因方法](docs/02-attribution-method.md)、[MATH分解](results/public-comparison-math500-init-C1-len1536.json) |
 | R1继续训练是否有效 | **未确认有效，停止R2。**R1@400在held-out avg +1.41pp但不显著、pass −0.89pp；GSM avg −0.81pp；MATH avg +2.33pp但区间触及0且rep0/pass不显著 | 新增400步、累计800步；选中点训练8h49m，完整500步选点运行11h15m；已恢复实际非零更新278/400与344/500，精确全局训练token仍缺失；无等算力非RSI对照 | [R1最终报告](docs/13-c1-multidimensional-report.md)、[结果索引](results/README.md) |
 | Filter631是否成为默认模型 | **成为当前内部及已评测公共协议默认模型。**同300步held-out avg +2.37pp [+0.37,+4.44]；公共GSM avg +2.60pp [+1.36,+3.84]、MATH@1536 avg +3.27pp [+0.80,+5.80] | 单种子；等步数不等算力；pass不显著；公共集未参与训练或选点，C1保留为公共对照基线 | [Filter最终报告](docs/14-filter631-final.md)、[默认模型指针](results/current-default-model.json) |
+| 3B共享初始化下verl与ms-swift有何差异 | **同500步公共精度无显著差异。**ms−verl：GSM +0.81pp、MATH +1.27pp；ms@400观测最高（80.44%/57.53%），verl@500为77.31%/55.20% | 单种子；ms@400对verl@500不是同步数比较；不能据400→500改善直接外推700步；不改变Filter631默认模型 | [15后端对照报告](docs/15-q25-3b-verl-msswift-comparison.md)、[机器可读汇总](results/q25-3b-c1-pp3-backend-comparison.json) |
 
 ## 2. 当前有效实验结果
 
@@ -125,8 +126,9 @@ MATH@1536 avg **+3.27pp [+0.80,+5.80]**、rep0 p=0.03631，token分别减少2.28
 | 主配方、审计与泛化 | [05](docs/05-literature-recipe-v2.md)、[06](docs/06-per-problem-audit.md)、[07](docs/07-pool-generalization.md) | v2阶段证据；不能替代C1当前结果 |
 | 消融、奖励与负面结果 | [08](docs/08-ablation-B-and-D.md)、[09](docs/09-c2-training-complete.md)、[10](docs/10-c1-binary-reward.md)、[11](docs/11-ablation-archive.md) | 配方证据与限制；C2无450结论 |
 | 公共验证与当前综合 | [12](docs/12-public-external-validation.md)、[13](docs/13-c1-multidimensional-report.md)、[14](docs/14-filter631-final.md) | **12为Init/v2历史记录；13为C1/R1入口；14为Filter最终对照与默认模型决策** |
+| 3B后端对照 | [15](docs/15-q25-3b-verl-msswift-comparison.md) | 共享初始化、PP3/TP1下ms-swift与verl的400/500步公共结果、成本与续训边界 |
 
-阅读路径：当前结论看本README、13和14；方法看01/02；消融与复现看11；
+阅读路径：当前结论看本README、13、14和15；方法看01/02；消融与复现看11；
 任何具体数字都通过[results/README](results/README.md)追溯统计、分解、成本和manifest。
 
 ## 5. 实验报告统一结构
