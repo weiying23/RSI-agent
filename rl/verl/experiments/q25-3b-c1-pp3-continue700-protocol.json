@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-14",
+  "objective": "Resume the original verl 3B C1 run from 500 to 700 using the identical training pool, then compare verl@500/@600/@700 and ms-swift@400 on frozen external public sets.",
+  "status": "complete",
+  "completed_at": "2026-12-14T22:20:51-08:00",
+  "initial_ray_job": "raysubmit_UDXHiPvMZ123mm5W",
+  "final_successful_training_ray_job": "raysubmit_1mJ3D8HWd5R5CQA5",
+  "resume": {
+    "mode": "resume_path",
+    "from": "global_step_500",
+    "to": 700,
+    "save_steps": [600, 700],
+    "confirmed_global_step_after_restore": 500,
+    "all_three_nodes_have_nine_shards_metadata_and_dual_cursor_data": true,
+    "checkpoints_600_700_replicated_and_validated": true
+  },
+  "dataset": {
+    "source": "rsi-q38/train-pool-v2.jsonl",
+    "rows": 1410,
+    "source_sha256": "547f1a144002cf423fb5f5f91b944ad80969e8e0724d98a6bf47b4400c938742",
+    "verl_parquet_sha256": "282bb726f996092b7ae707c98c1f0eb9a7ef0c6cdce22daddf7d49e3e6553406",
+    "same_as_original_500_step_run": true
+  },
+  "recipe": "Unchanged from q25-3b-c1-pp3-parity-protocol.json: PP3/TP1, 12/12/12 layers, shared SFT LoRA rank 8 alpha 32, original C1 reward and dynamic sampling.",
+  "evaluation": {
+    "status": "complete",
+    "reuse": ["ms-swift@400", "verl@500"],
+    "new_generations": ["verl@600", "verl@700"],
+    "sets": {
+      "GSM8K": {"n": 1319, "reps": 3, "max_new_tokens": 768},
+      "MATH-500": {"n": 500, "reps": 3, "max_new_tokens": 1536}
+    },
+    "comparisons": ["500/600/700 all pairs", "ms-swift@400 versus each verl checkpoint", "paired token cost versus ms-swift@400"],
+    "ranking_scope": "Fixed training and evaluation completed without public-set early stopping, continuation, or checkpoint selection.",
+    "highest_observed": {
+      "overall": {"GSM8K": "ms-swift@400", "MATH-500": "ms-swift@400"},
+      "within_verl": {"GSM8K": 500, "MATH-500": 600}
+    },
+    "accuracy_avg_at_3": {
+      "ms-swift@400": {"GSM8K": 0.8043972706595905, "MATH-500": 0.5753333333333334},
+      "verl@500": {"GSM8K": 0.7730603992923932, "MATH-500": 0.552},
+      "verl@600": {"GSM8K": 0.7687642153146323, "MATH-500": 0.558},
+      "verl@700": {"GSM8K": 0.760929997472833, "MATH-500": 0.522}
+    },
+    "result": "rsi-q38/eval/q25-c1-pp3-verl500-600-700-vs-ms400.json",
+    "token_cost_result": "rsi-q38/eval/q25-c1-pp3-response-token-cost.json",
+    "git_safe_aggregate": "rl/results/q25-3b-c1-pp3-verl500-600-700-vs-ms400.json",
+    "report": "rl/docs/15-q25-3b-verl-msswift-comparison.md"
+  },
+  "recovery_note": "A recovery guard initially required all three rank shards on node1 before replication, causing redundant resumes after successful saves. It was corrected to accept the local rank-0 shard and gather node2/node3 shards. The redundant active replay was stopped; the final successful 600/700 checkpoints were retained and validated.",
+  "monitoring": {
+    "watchdog_seconds": 600,
+    "failure_poll_seconds": 10,
+    "duplicate_ray_submission_guard": true,
+    "terminal_markers": ["training.complete", "evaluation.complete"],
+    "watchdog_exit": "normal_after_complete"
+  },
+  "raw_responses_in_git": false,
+  "committed_or_pushed_by_continuation": false
+}
