@@ -1,7 +1,7 @@
 # test-RSI：单机双通道自进化回路（RSI demo）
 
 > 纲领见 [PROGRAM.md](PROGRAM.md)，完整设计与研究结论见 [HANDOFF.md](HANDOFF.md)。
-> 本 README 只讲：它是什么、纪律是什么、怎么跑。
+> 本 README 只讲：它是什么、纪律是什么、文档与代码在哪里、怎么跑。
 
 ## 这是什么
 
@@ -34,16 +34,52 @@
 数据纪律：一源五角色一账本——`env_gen` 唯一数据源；实例 ID 全局唯一；
 `state/ledger/` 记录每个 ID 的角色，永不跨角色复用。
 
-## 目录
+## 文档结构
 
+| 入口 | 内容与阅读用途 |
+|---|---|
+| [PROGRAM.md](PROGRAM.md) | 项目纲领、研究问题、RSI 判据、三臂协议和预注册验收标准 |
+| [HANDOFF.md](HANDOFF.md) | 完整设计、实现背景、研究结论与历史交接上下文 |
+| `v1.md`–`v4.md`、`v6_sft_balanced.md`–`v20_v18_continue.md` | 根目录现有版本实验记录；编号代表演进顺序，旧结论不自动覆盖新结论 |
+| [调研文档/README.md](调研文档/README.md) | 论文 PDF、精读笔记、全文文本、文献全景和后续实践方案 |
+| [rl/README.md](rl/README.md) | GRPO 数学能力归因的当前结论、证据边界和报告索引 |
+| [rl/docs/](rl/docs/) | GRPO/RSI 分阶段报告；当前结论、历史记录和 PP3 优化记录在此分层 |
+| [rl/results/README.md](rl/results/README.md) | 机器可读统计、比较结果、成本和 manifest 的证据索引 |
+| [rl/verl/README.md](rl/verl/README.md) | veRL 训练环境、GB10 边界、接入层和三机复现说明 |
+
+建议阅读路径：先读本 README 和 PROGRAM 理解协议，再从 rl/README 查看当前有效结论；需要追溯实验过程时读版本记录与 rl/docs，需要复核数字时进入 rl/results。
+
+## 代码与实验结构
+
+```text
+RSI-agent/
+├── rsi/                         # 核心 Python 包
+│   ├── env_gen.py / taskbank.py # 外生题目环境、任务池与难度生成
+│   ├── grade.py                # 唯一算法判分实现
+│   ├── genome.py / engine.py   # harness 基因组与生成执行
+│   ├── distill.py / train.py   # verified 解蒸馏与 LoRA 训练
+│   ├── orchestrator.py         # 三臂世代编排、晋升与归因
+│   └── run_*.py / eval_*.py    # 各轮 SFT、RSI、clean replay 与评估入口
+├── lockbox/                     # 防篡改 held-out 评估层
+│   ├── heldout_v1.jsonl        # 冻结题库；SHA256 文件随附
+│   ├── freeze.py / run_eval.py # 冻结与独立评估入口
+│   └── grade_heldout.py        # 对 rsi.grade 的只读包装
+├── rl/
+│   ├── docs/                   # GRPO/RSI 研究报告
+│   ├── experiments/            # 训练配置与实验参数
+│   ├── results/                # 统计、比较、成本和结果索引
+│   ├── scripts/                # 评测、配对统计、归因与审计工具
+│   ├── tests/                  # RL 适配层测试
+│   └── verl/                   # veRL 环境、奖励适配、启动脚本、补丁与测试
+├── tests/                      # env_gen、grade、taskbank、timeouts 等核心单元测试
+├── data/                       # 冻结学术题库、外部数据与 SFT 数据格式
+├── arms/                       # 三臂世代档案；各代保存 genome/samples/eval/lineage 等
+├── report/                     # 汇总 JSON、主曲线/归因/成本图及 plot.py
+├── run_full_experiment.sh      # 完整实验入口
+└── status.py                   # 实验状态查看工具
 ```
-rsi/        核心包：env_gen / grade / genome / engine / distill / train / evaluate 编排
-lockbox/    防篡改评估层：heldout_v1.jsonl(+sha256) / run_eval.py / grade_heldout.py / freeze.py
-arms/       三臂世代目录（gen_000…），每代 genome/samples/train/adapters/eval/lineage
-state/      config.json（冻结状态）/ calibration.json / ledger/ / baseline/
-scratch/    P0 开环 smoke 的临时产物
-tests/      单元测试（env_gen 符号自洽 / grade 边界用例）
-```
+
+`state/` 与 `scratch/` 是本地运行时目录，分别保存冻结状态、ledger/baseline 和 smoke 临时产物，已被 `.gitignore` 排除；`arms/*/gen_*/adapters/` 的 LoRA 权重也不入库。因此，仓库树描述的是代码与可追溯证据结构，不表示所有本地产物都会出现在 GitHub。
 
 ## 运行（用 lora/.venv 的 python）
 
