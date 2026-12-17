@@ -1,0 +1,17 @@
+diff --git a/verl/workers/engine/megatron/patch/mcore_patch.py b/verl/workers/engine/megatron/patch/mcore_patch.py
+index 7beb3a3f..ddac85fa 100644
+--- a/verl/workers/engine/megatron/patch/mcore_patch.py
++++ b/verl/workers/engine/megatron/patch/mcore_patch.py
+@@ -629,6 +629,12 @@ def apply_patch_megatron_recomputation_backward():
+     import megatron.core.tensor_parallel.random as rd
+     import torch
+ 
++    # Newer Core moved checkpointing to activation_policy.recompute.checkpointing
++    # and added autocast/recompute state handling. Keep that native implementation
++    # instead of applying this legacy backward patch with missing private imports.
++    if not hasattr(rd, "detach_variable"):
++        return
++
+     _fork_rng = rd._fork_rng
+     _set_all_rng_states = rd._set_all_rng_states
+     detach_variable = rd.detach_variable

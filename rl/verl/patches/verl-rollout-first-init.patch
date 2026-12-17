@@ -1,0 +1,162 @@
+diff --git a/tests/trainer/ppo/v1/test_separate_async_step_switch_on_cpu.py b/tests/trainer/ppo/v1/test_separate_async_step_switch_on_cpu.py
+index 6421e63b..83a86d5c 100644
+--- a/tests/trainer/ppo/v1/test_separate_async_step_switch_on_cpu.py
++++ b/tests/trainer/ppo/v1/test_separate_async_step_switch_on_cpu.py
+@@ -752,12 +752,19 @@ def _manager_with_pending_pool_requests(standalone_calls: list):
+ 
+     return SimpleNamespace(
+         init_hybrid_pool=SimpleNamespace(remote=lambda **kwargs: "hybrid-pool"),
++        sleep_pool=SimpleNamespace(remote=lambda name: "sleep-hybrid-pool"),
+         init_standalone_pool=SimpleNamespace(remote=init_standalone_pool),
+     )
+ 
+ 
+ def _trainer_recording_the_setup_order(
+-    monkeypatch, *, hybrid_enabled, standalone="pending", hybrid_fails=False, trainer_cls=PPOTrainerSeparateAsync
++    monkeypatch,
++    *,
++    hybrid_enabled,
++    standalone="pending",
++    hybrid_fails=False,
++    trainer_cls=PPOTrainerSeparateAsync,
++    rollout_before_actor=False,
+ ):
+     """A trainer that runs the real ``PPOTrainer._setup`` and records its order in ``events``.
+ 
+@@ -782,8 +789,14 @@ def _trainer_recording_the_setup_order(
+ 
+     monkeypatch.setattr(LLMServerManager, "create", classmethod(create))
+     trainer = _trainer_with_real_base_setup(
+-        monkeypatch, hybrid_enabled=hybrid_enabled, hybrid_replicas=3, trainer_cls=trainer_cls
++        monkeypatch,
++        hybrid_enabled=hybrid_enabled,
++        hybrid_replicas=3,
++        trainer_cls=trainer_cls,
++        events=events if rollout_before_actor else None,
+     )
++    if rollout_before_actor:
++        trainer.config.trainer.v1 = {"init_rollout_before_actor": True}
+     trainer._load_checkpoint = lambda: events.append("load checkpoint")
+ 
+     def build_hybrid_manager(**kwargs):
+@@ -800,6 +813,8 @@ def _trainer_recording_the_setup_order(
+     def get(refs):
+         if isinstance(refs, list) and refs:
+             events.append(refs)
++        elif rollout_before_actor:
++            events.append(f"get {refs}")
+         for ref in refs if isinstance(refs, list) else [refs]:
+             assert isinstance(ref, str), f"waited for {refs!r}"
+             if ref == "hybrid-pool" and hybrid_fails:
+@@ -839,6 +854,26 @@ def _trainer_recording_the_setup_order(
+     return trainer, events
+ 
+ 
++def test_setup_can_sleep_hybrid_rollout_before_actor_initialization(monkeypatch):
++    trainer, events = _trainer_recording_the_setup_order(
++        monkeypatch, hybrid_enabled=True, rollout_before_actor=True
++    )
++
++    trainer._setup()
++
++    assert events == [
++        "get hybrid-pool",
++        "get sleep-hybrid-pool",
++        "init trainer models",
++        3,
++        "hybrid checkpoint manager",
++        "load checkpoint",
++        ["standalone-pool"],
++        "get standalone-pool",
++        "standalone checkpoint manager",
++    ]
++
++
+ def test_setup_waits_for_the_hybrid_pool_then_loads_the_checkpoint_then_waits_for_the_standalone_pool(monkeypatch):
+     """The standalone pool is requested before the hybrid pool is waited for, with the
+     first rank the hybrid replicas leave free. The hybrid pool is waited for before
+diff --git a/verl/trainer/config/ppo_trainer.yaml b/verl/trainer/config/ppo_trainer.yaml
+index a47e0847..2a699233 100644
+--- a/verl/trainer/config/ppo_trainer.yaml
++++ b/verl/trainer/config/ppo_trainer.yaml
+@@ -276,6 +276,10 @@ trainer:
+     # Trainer mode: "sync", "colocate_async", "separate_async"
+     trainer_mode: sync
+ 
++    # Load and sleep hybrid rollout before constructing training models. This can
++    # reduce initialization peaks on unified-memory systems; default preserves order.
++    init_rollout_before_actor: false
++
+     # Synchronous PPO trainer
+     sync: {}
+ 
+diff --git a/verl/trainer/ppo/v1/trainer_base.py b/verl/trainer/ppo/v1/trainer_base.py
+index b308a540..cf788678 100644
+--- a/verl/trainer/ppo/v1/trainer_base.py
++++ b/verl/trainer/ppo/v1/trainer_base.py
+@@ -308,6 +308,22 @@ class PPOTrainer(ABC):
+             all_wg.update(spawn_wg)
+             logger.info(f"create worker group {spawn_wg.keys()}")
+ 
++        rollout_preinitialized = self.config.trainer.get("v1", {}).get("init_rollout_before_actor", False)
++        if rollout_preinitialized:
++            if not getattr(self, "_enable_hybrid_replicas", True):
++                raise ValueError("trainer.v1.init_rollout_before_actor requires hybrid rollout replicas")
++            # Loading rollout first avoids overlapping the actor-construction peak with
++            # rollout weight loading on unified-memory systems. Keep it asleep while
++            # the actor is built; the normal checkpoint path takes over below.
++            ray.get(
++                self.llm_server_manager.init_hybrid_pool.remote(
++                    worker_handles=all_wg[str(actor_role)].workers,
++                    rollout_resource_pool=actor_rollout_resource_pool,
++                )
++            )
++            ray.get(self.llm_server_manager.sleep_pool.remote(LLMServerManager.HYBRID_POOL))
++            logger.info("hybrid rollout initialized and put to sleep before actor initialization")
++
+         # 5. initialize critic model engine
+         if self.use_critic:
+             self.critic_wg = all_wg[str(Role.Critic)]
+@@ -364,19 +380,20 @@ class PPOTrainer(ABC):
+         # Trainers that set ``_enable_hybrid_replicas = False`` (separate_async with
+         # hybrid_rollout.enable_switch=False) get no hybrid pool on the training GPUs.
+         if getattr(self, "_enable_hybrid_replicas", True):
+-            hybrid_pool = self.llm_server_manager.init_hybrid_pool.remote(
+-                worker_handles=self.actor_rollout_wg.workers,
+-                rollout_resource_pool=actor_rollout_resource_pool,
+-            )
+-            # Wait for the hybrid pool, but stop as soon as it or a pool started above fails.
+-            waiting = [hybrid_pool, *pending_pools]
+-            while hybrid_pool in waiting:
+-                ready, waiting = ray.wait(waiting, num_returns=1)
+-                ray.get(ready)
+-            # A pool that failed by now is reported before the checkpoint loads; the others
+-            # are waited for once it is loaded.
+-            if pending_pools:
+-                ray.get(ray.wait(pending_pools, num_returns=len(pending_pools), timeout=0)[0])
++            if not rollout_preinitialized:
++                hybrid_pool = self.llm_server_manager.init_hybrid_pool.remote(
++                    worker_handles=self.actor_rollout_wg.workers,
++                    rollout_resource_pool=actor_rollout_resource_pool,
++                )
++                # Wait for the hybrid pool, but stop as soon as it or a pool started above fails.
++                waiting = [hybrid_pool, *pending_pools]
++                while hybrid_pool in waiting:
++                    ready, waiting = ray.wait(waiting, num_returns=1)
++                    ray.get(ready)
++                # A pool that failed by now is reported before the checkpoint loads; the others
++                # are waited for once it is loaded.
++                if pending_pools:
++                    ray.get(ray.wait(pending_pools, num_returns=len(pending_pools), timeout=0)[0])
+             self.checkpoint_manager: CheckpointEngineManager = CheckpointEngineManager(
+                 config=checkpoint_engine_config,
+                 actor_wg=self.actor_rollout_wg,
+@@ -389,7 +406,7 @@ class PPOTrainer(ABC):
+             logger.info("hybrid rollout replicas are disabled: no checkpoint engine manager")
+ 
+         # Put the hybrid engines to sleep to free their memory for the checkpoint.
+-        if self.checkpoint_manager is not None:
++        if self.checkpoint_manager is not None and not rollout_preinitialized:
+             self.checkpoint_manager.sleep_replicas()
+         self._load_checkpoint()
+         ray.get(pending_pools)

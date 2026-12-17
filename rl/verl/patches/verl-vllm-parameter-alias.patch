@@ -1,0 +1,80 @@
+diff --git a/tests/utils/test_vllm_kv_cache_scale_reset_on_cpu.py b/tests/utils/test_vllm_kv_cache_scale_reset_on_cpu.py
+index 3f3b586c..bc2a7398 100644
+--- a/tests/utils/test_vllm_kv_cache_scale_reset_on_cpu.py
++++ b/tests/utils/test_vllm_kv_cache_scale_reset_on_cpu.py
+@@ -163,3 +163,26 @@ def test_initial_post_load_keeps_scales_of_a_kv_cache_scheme(quant_utils):
+     wrapped(layer.quant_method, layer)
+ 
+     assert _scales(layer) == pytest.approx([_DUMMY_SCALE] * 8)
++
++
++def test_move_parameter_fallback_preserves_parameter_alias(quant_utils, monkeypatch):
++    vllm_package = types.ModuleType("vllm")
++    executor_package = types.ModuleType("vllm.model_executor")
++    executor_utils = types.ModuleType("vllm.model_executor.utils")
++    executor_package.utils = executor_utils
++    vllm_package.model_executor = executor_package
++    monkeypatch.setitem(sys.modules, vllm_package.__name__, vllm_package)
++    monkeypatch.setitem(sys.modules, executor_package.__name__, executor_package)
++    monkeypatch.setitem(sys.modules, executor_utils.__name__, executor_utils)
++
++    layer = nn.Module()
++    param = nn.Parameter(torch.ones(2), requires_grad=False)
++    param.weight_loader = lambda *_args: None
++    layer.register_parameter("weight_packed", param)
++
++    quant_utils.move_parameter(layer, "weight_packed", "weight")
++
++    assert layer.weight is param
++    assert layer.weight_packed is param
++    assert layer.weight.runtime_name == "weight"
++    assert layer.weight.weight_loader is param.weight_loader
+diff --git a/verl/workers/rollout/vllm/patch/nvfp4_per_token_patch.py b/verl/workers/rollout/vllm/patch/nvfp4_per_token_patch.py
+index 47b5aaf4..0cd04ec6 100644
+--- a/verl/workers/rollout/vllm/patch/nvfp4_per_token_patch.py
++++ b/verl/workers/rollout/vllm/patch/nvfp4_per_token_patch.py
+@@ -44,7 +44,7 @@ def install_nvfp4_per_token_compressed_tensors_patch():
+         CompressedTensorsMoEMethod,
+         compressed_tensors_moe_w4a4_nvfp4,
+     )
+-    from vllm.model_executor.utils import move_parameter
++    from verl.workers.rollout.vllm.patch.quant_patch import move_parameter
+ 
+     if getattr(CompressedTensorsMoEMethod, "_verl_nvfp4_per_token_method", None) is not None:
+         return
+diff --git a/verl/workers/rollout/vllm/patch/quant_patch.py b/verl/workers/rollout/vllm/patch/quant_patch.py
+index af560eb7..1897a3d9 100644
+--- a/verl/workers/rollout/vllm/patch/quant_patch.py
++++ b/verl/workers/rollout/vllm/patch/quant_patch.py
+@@ -29,6 +29,23 @@ _MXFP4_SF_BLOCK = 32
+ _vllm_patches: list = []
+ 
+ 
++def move_parameter(layer: torch.nn.Module, src_name: str, dst_name: str) -> None:
++    """Alias a checkpoint parameter under its kernel name across vLLM versions."""
++    from vllm.model_executor import utils
++
++    native_move = getattr(utils, "move_parameter", None)
++    if native_move is not None:
++        native_move(layer, src_name, dst_name)
++        return
++
++    param = getattr(layer, src_name)
++    existing = layer._parameters.get(dst_name)
++    if existing is not None and existing is not param:
++        raise ValueError(f"{dst_name!r} is already registered as another parameter")
++    layer.register_parameter(dst_name, param)
++    param.runtime_name = dst_name
++
++
+ def _is_nvfp4_quantization(quantization_config: Mapping[str, Any]) -> bool:
+     """Whether a quantization config contains the NVFP4 format."""
+     values = []
+@@ -161,7 +178,6 @@ def install_mxfp4_mxfp8_compressed_tensors_patch():
+     )
+     from vllm.model_executor.layers.quantization.mxfp4 import Mxfp4MoEMethod
+     from vllm.model_executor.layers.quantization.utils.quant_utils import kFp8Dynamic128Sym
+-    from vllm.model_executor.utils import move_parameter
+ 
+     CompressedTensorsW4A4Mxfp4MoEMethod = compressed_tensors_moe_w4a4_mxfp4.CompressedTensorsW4A4Mxfp4MoEMethod
+     if getattr(CompressedTensorsMoEMethod, "_verl_mxfp4_mxfp8_patch", False):

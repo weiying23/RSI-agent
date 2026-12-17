@@ -46,8 +46,18 @@
 | [rl/docs/](rl/docs/) | GRPO/RSI 分阶段报告；当前结论、历史记录和 PP3 优化记录在此分层 |
 | [rl/results/README.md](rl/results/README.md) | 机器可读统计、比较结果、成本和 manifest 的证据索引 |
 | [rl/verl/README.md](rl/verl/README.md) | veRL 训练环境、GB10 边界、接入层和三机复现说明 |
+| [rl/verl/pp3-single-opt/README.md](rl/verl/pp3-single-opt/README.md) | 2026-12-17 的 3B/27B 同权重 BF16 单基座共享 A/B：性能/整机内存、精度、踩坑、三机接入手册、汇总数据与脚本 |
 
-建议阅读路径：先读本 README 和 PROGRAM 理解协议，再从 rl/README 查看当前有效结论；需要追溯实验过程时读版本记录与 rl/docs，需要复核数字时进入 rl/results。
+建议阅读路径：先读本 README 和 PROGRAM 理解协议，再从 rl/README 查看当前有效结论；需要追溯实验过程时读版本记录与 rl/docs，需要复核数字时进入 rl/results；3B/27B veRL 单基座共享 A/B 先读 [rl/verl/pp3-single-opt/README.md](rl/verl/pp3-single-opt/README.md)。
+
+## 3B/27B veRL 单基座共享 A/B（2026-12-17）
+
+在 3×DGX Spark 上，同一份 BF16 权重、Megatron PP3/TP1/DP1 + 单个 vLLM PP3 rollout 副本、冻结未合并 LoRA，仅切换 `SHARE_MEGATRON_BASE`：
+
+- **3B**：同刻三节点峰值 69.89 → 64.24 GiB（-5.64 GiB / -8.1%），基线增量 48.08 → 42.14 GiB（-12.4%）；`full_determinism=true` 严格组两臂输出逐字一致、全部精度指标逐位相同。
+- **27B**：同刻峰值 177.84 → 118.64 GiB（-59.21 GiB / -33.3%），增量 155.60 → 95.94 GiB（-38.3%）；同 BF16 目录对齐样本两臂输出逐字一致、actor 重算指标逐位相同，vLLM `rollout_log_ppl` 差约 `1.1e-3` 且同臂复跑存在非确定性，结论为“未观察到精度退化”，不宣称逐 token 位级一致。
+- 共享臂三 rank 均 `copied_base_bytes=0`、`MEGATRON_BASE_AUDIT_OK`；27B 另通过非零 LoRA 训练、checkpoint、新进程 resume/rebind 与固定 greedy。
+- 详细报告、数据与三机接入手册见 [rl/verl/pp3-single-opt/README.md](rl/verl/pp3-single-opt/README.md)；完整源码与可复用接入手册同时归档在 `multi-dgx-setup/04-verl训推单副本-优化代码文档/`。
 
 ## 代码与实验结构
 
@@ -71,6 +81,7 @@ RSI-agent/
 │   ├── scripts/                # 评测、配对统计、归因与审计工具
 │   ├── tests/                  # RL 适配层测试
 │   └── verl/                   # veRL 环境、奖励适配、启动脚本、补丁与测试
+│       └── pp3-single-opt/     # 3B/27B 单基座共享 A/B 报告、汇总数据、脚本与诊断
 ├── tests/                      # env_gen、grade、taskbank、timeouts 等核心单元测试
 ├── data/                       # 冻结学术题库、外部数据与 SFT 数据格式
 ├── arms/                       # 三臂世代档案；各代保存 genome/samples/eval/lineage 等

@@ -1,0 +1,27 @@
+diff --git a/src/megatron/bridge/models/model_provider.py b/src/megatron/bridge/models/model_provider.py
+index 3a1ce39..2b570c6 100644
+--- a/src/megatron/bridge/models/model_provider.py
++++ b/src/megatron/bridge/models/model_provider.py
+@@ -801,7 +801,7 @@ def get_model(
+             use_megatron_fsdp=use_megatron_fsdp,
+             use_torch_fsdp2=use_torch_fsdp2,
+             use_layer_wise_distributed_optimizer=use_layer_wise_distributed_optimizer,
+-            use_layer_wise_param_layout=use_layer_wise_param_layout,
++            layer_wise_param_layout="padded" if use_layer_wise_param_layout else "compact",
+             pg_collection=pg_collection,
+         )
+ 
+diff --git a/tests/unit_tests/models/test_model_instantiation.py b/tests/unit_tests/models/test_model_instantiation.py
+index 7517ac2..71067c0 100644
+--- a/tests/unit_tests/models/test_model_instantiation.py
++++ b/tests/unit_tests/models/test_model_instantiation.py
+@@ -425,6 +425,9 @@ class TestGetModel:
+         mock_print_params.assert_called_once()
+         mock_ddp_wrap.assert_called_once()
+         assert mock_ddp_wrap.call_args.kwargs["use_layer_wise_distributed_optimizer"] is use_layer_wise
++        expected_layout = "padded" if use_layer_wise_param_layout else "compact"
++        assert mock_ddp_wrap.call_args.kwargs["layer_wise_param_layout"] == expected_layout
++        assert "use_layer_wise_param_layout" not in mock_ddp_wrap.call_args.kwargs
+         effective_ddp_config = mock_ddp_wrap.call_args.args[2]
+         assert effective_ddp_config.use_distributed_optimizer is expected_distributed_optimizer
+         assert ddp_config.use_distributed_optimizer is initial_distributed_optimizer

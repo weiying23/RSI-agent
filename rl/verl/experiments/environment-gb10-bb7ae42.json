@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-12",
+  "status": "pp3_infrastructure_fresh_lora_two_steps_passed_shared_adapter_pending_msswift_control_running",
+  "container": "q38-mg / nvcr.io/nvidia/vllm:26.10-py3",
+  "venv": "/workspace/learning/verl/.venv-gb10",
+  "source_commits": {
+    "verl": "bb7ae42ac4a935d43973ac60b1470db97e08dc49",
+    "megatron_lm": "fa4e739c04bc6b628d716d1d5dc980b65e94bf5e",
+    "megatron_bridge": "c9451327102e19cffb8f7702425160e37e78c9d5"
+  },
+  "source_registration": ".venv-gb10/lib/python3.12/site-packages/rsi_verl_sources.pth; order Bridge, Core, verl, then system site packages",
+  "runtime": {
+    "python": "3.12.3",
+    "platform": "aarch64",
+    "packages": {
+      "ray": "2.61.0",
+      "tensordict": "0.14.3",
+      "torchdata": "0.11.0",
+      "transferqueue": "0.2.0",
+      "pyvers": "0.2.3",
+      "hydra-core": "1.3.8",
+      "orjson": "3.13.0",
+      "transformers": "5.22.2",
+      "vllm": "0.31.0+88641915.nv26.10.75644909",
+      "megatron-core": "0.20.0",
+      "transformer-engine": "2.20.2+6ea2a74a",
+      "flash-linear-attention": "0.4.2",
+      "peft": "0.20.0",
+      "nvidia-modelopt": "0.49.0rc0",
+      "pulp": "3.3.2"
+    },
+    "torch": "2.15.0a0+875d815502.nv26.10",
+    "verl_version_file": "0.11.0.dev",
+    "source_paths": {
+      "verl": "/workspace/learning/verl/verl/__init__.py",
+      "megatron_core": "/workspace/learning/Megatron-LM/megatron/core/__init__.py",
+      "megatron_bridge": "/workspace/learning/Megatron-Bridge/src/megatron/bridge/__init__.py"
+    },
+    "backend_imports": [
+      "megatron.bridge.models.conversion.auto_bridge",
+      "verl.workers.engine.megatron.transformer_impl"
+    ]
+  },
+  "validation": {
+    "verl_import_outside_source": true,
+    "target_hydra_compose": "grpo + megatron + vllm: passed",
+    "main_ppo_config_print": "passed",
+    "ray_local_cpu_task": "passed",
+    "verl_official_protocol_cpu_tests": "78 passed, 1 third-party deprecation warning",
+    "project_adapter_tests": "2 passed",
+    "datasets": {
+      "train-pool-v2": {
+        "rows": 1410,
+        "parquet_sha256": "282bb726f996092b7ae707c98c1f0eb9a7ef0c6cdce22daddf7d49e3e6553406",
+        "heldout_id_overlap": 0,
+        "heldout_question_overlap": 0
+      },
+      "filter631": {
+        "rows": 631,
+        "parquet_sha256": "1a8ec4499f13cd3aca6e3ffb58e169e002eaee2ced6d803a9681ff70347a9b52",
+        "heldout_id_overlap": 0,
+        "heldout_question_overlap": 0
+      }
+    },
+    "bootstrap_idempotent": true,
+    "duplicate_torch_or_cuda_wheels_in_venv": false,
+    "three_node_ray_cluster": "3 alive nodes, 3 GPUs, per-node CPU affinity smoke passed",
+    "q38_27b_c1_pp3_hydra": "1130-line rendered config; 14/14 semantic assertions passed",
+    "q38_27b_c1_pp3_hydra_hf_export": "500-step automatic-resume render passed with actor checkpoint save/load contents model, optimizer, extra and hf_model; native dist checkpoint remains the resume source and HF PEFT adapter export is enabled for frozen evaluation.",
+    "installed_vllm_qwen35_lora": "Qwen3_5ForConditionalGeneration inherits SupportsLoRA and exposes hybrid packed mappings; runtime smoke in progress",
+    "standalone_vllm_fp8_lora": "Passed: native FP8 base + shared BF16 SFT LoRA, generation and sleep/wake output stable. Short deterministic base/adapter texts matched; this is not proof of adapter numerical effect or verl runtime adapter reload.",
+    "ray_master_nodeid_patch": "Passed on all three nodes; full WorkerGroup master 192.168.0.1 and official master-address unit test passed.",
+    "three_node_workergroup_gloo": "Passed: exact RayWorkerGroup on three CPU workers; non-loopback master, per-node Gloo/NCCL interface assertions, all-reduce result 6.",
+    "native_core_checkpoint": "Passed: current Core CheckpointFunction.backward identity is unchanged by verl compatibility hook.",
+    "pp3_layer_layout": "Passed: Et*22|t*21|t*21L parses to 22/21/21 decoder blocks, 64 total; actor/ref Hydra values are strings.",
+    "modelopt_checkpoint_import": "Passed on all three nodes: modelopt opt plugins and Bridge apply_peft_adapter_filter_to_state_dict import successfully; NGC torch path unchanged.",
+    "fresh_lora_guard": "Hydra default retains shared adapter path; explicit ADAPTER= plus ALLOW_FRESH_LORA_SMOKE=1 renders adapter_path=null for infrastructure-only smoke.",
+    "new_core_ddp_layout": "Passed: Bridge TestGetModel.test_get_model_basic 3/3 with current Core string layout keyword.",
+    "megatron_lora_cpu_regression": "Passed: verl Muon LayerWise Bridge DDP and LoRA CPU tests, 22/22.",
+    "vllm_parameter_alias": "Passed: CPU regression file 7/7; apply_vllm_quant_patches imports and executes on all three nodes.",
+    "pp3_active_job": "Running two-step fresh-LoRA rollout-first PP3 with auto/u0.30 and expandable_segments removed; infrastructure only, not parity.",
+    "dummy_full_base_sync": "Failed closed before training: node2 Ray memory monitor killed four workers at 117.22 GiB/121.69 GiB; job raysubmit_857Wp5xkiBtKPZu2 stopped deliberately after losing a rollout replica.",
+    "auto_base_adapter_only": "Hydra render verified load_format=auto, gpu_memory_utilization=0.30, adapter_path=null only under fresh-LoRA guard, resync_base=false; verl sets base_sync_done=True for non-dummy loading.",
+    "auto_base_util040": "Failed before training: all 66 FP8 shards loaded, then node1 Ray memory monitor killed four workers at 116.12 GiB/121.69 GiB; job raysubmit_fN8fmAALAec6tEkD.",
+    "vllm_util025_probe": "Expected fail-closed probe: model weights 28.64 GiB but available KV cache -2.64 GiB; budget not used for PP3.",
+    "vllm_util030_sleep_wake": "Passed on node1 with verl worker extension: 28.64 GiB model, 3.51 GiB KV cache, 14950 tokens, 14.60x concurrency at 1024 tokens; sleep/wake/second-sleep completed. Standalone teardown still emitted CUDA invalid argument and force-killed EngineCore; monitor PP3 teardown.",
+    "vllm_integrated_sleep_cpu": "Passed 28/28 on all three nodes; unified-memory assertion is ignored only for the exact vLLM message on integrated GPUs and remains fatal on discrete GPUs.",
+    "reference_policy_memory": "C1 has use_kl_in_reward=false and use_kl_loss=false; trainer selects actor_rollout, so no reference-model copy is constructed.",
+    "auto_base_util030": "Failed before KV allocation/training: node1 host OOM at 116.22 GiB/121.69 GiB during native-FP8 model loading; job raysubmit_te5TgSmjKgjDPEPw. Reducing KV budget alone does not address the model-load peak.",
+    "memdiag2": "Failed before training after all 66 FP8 shards loaded: actor Torch GPU allocated/reserved was only 0.03/0.04 GB, while pre-rollout unified device memory was 52.67 GB on node2 and 65.65 GB on node1/node3; node1 OOM 116.78/121.69 GB. Actor offload works; initialization overlap is the target.",
+    "rollout_first_init": "CPU setup-order regression passed 88/88 on all three nodes. Opt-in trainer.v1.init_rollout_before_actor launches and sleeps hybrid rollout before actor construction; default false preserves historical order. Current combined V1 setup/async-alignment regression passes 93/93 on node1.",
+    "rollout_first_init_run": "raysubmit_EtXKp2V1yC6Ay1Xq failed before actor initialization: all three rollout replicas read 66/66 FP8 shards, then node2 OOMed at 119.04/121.69 GB. No training step. Rollout-first ordering alone is insufficient.",
+    "exact_server_flags_node2_probe": "Passed model initialization, sleep and wake with the same native-FP8 auto/0.30, worker extension, LoRA rank 8 and tower-connector settings. Measured host-memory peak 88.3943 GiB; integrated Ray OOM therefore includes about 30 GiB additional peak/baseline accounting to localize.",
+    "memcurve": "raysubmit_my4ZSMNJxfyYgmVB OOMed on all three nodes during rollout initialization before actor construction; zero training steps.",
+    "runtime_env_allocator_reproduction": "Exact standalone node2 vLLM probe passed at 88.3943 GiB host peak without Ray runtime environment. Repeating with VLLM_ALLOW_RUNTIME_LORA_UPDATING, CUDA_DEVICE_MAX_CONNECTIONS, TOKENIZERS_PARALLELISM and PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True passed only after swap stalls and reached 121.0270 GiB. Removed expandable_segments from both launcher runtime-env paths; no OOM-monitor setting changed.",
+    "pp3_fresh_lora_resident_two_step": "Passed: Ray job raysubmit_fJEd2KWB5RaZaNi9 exited 0 with Training Progress 2/2. Step times 666.52s and 434.55s; gradient norms 0.4047 and 0.4464; post-step LoRA synchronization about 2s with 366/366 tensors per PP stage and vLLM loaded_params=1212. Host maxima about 113/98/108 GiB on node1/node2/node3; actor peak 19.70 GB allocated and 23.68 GB reserved. Resident vLLM used free_cache_engine=false and enable_sleep_mode=false with model/optimizer offload around generation. SAVE_FREQ=-1: no checkpoint or save/resume claim; fresh LoRA is infrastructure-only.",
+    "allocator_and_resident_regression": "Passed 26/26 focused tests independently on node1, node2 and node3: new actual-method allocator tests cover naive and checkpoint-engine paths, previous setting false/true, success and injected failure; existing global-step and resident LoRA-sync regressions also pass. The new tests exposed missing naive-path restoration on exceptions, fixed with try/finally. Expanded node1 checkpoint-engine/weight-transfer regression passed 47/47.",
+    "c1_objective_config_regression": "Passed 28/28 on node1 across new C1 objective-parity tests and existing core/dynamic policy-loss tests. GRPO advantage epsilon is configurable with default 1e-6; clip_ratio_c=null disables only dual clipping while default C=3 remains unchanged. Hydra render confirms C1 epsilon=1e-4, seq-mean-token-mean, Adam beta2=0.95, three dynamic refills and decoupled_gdn_lora=true for shared SFT.",
+    "bounded_dynamic_sampling_regression": "Passed 133/133 focused tests independently on node1, node2 and node3, including original-batch fallback after three refills, independent same-seed refill schedule, dual-cursor checkpoint round trip and fail-closed legacy/incomplete resume. Default unlimited single-stream behavior is unchanged; custom bounded dataloaders and non-sync limits are rejected or warned rather than silently accepted.",
+    "decoupled_gdn_wrapper_regression": "Passed 7/7 wrapper tests and 4/4 default/custom configuration regressions in the GB10 venv. Combined conversion/model-bridge/wrapper suites passed 128/128 independently on node1, node2 and node3. The wrapper preserves fused/non-GDN defaults, native QKVZ||BA ordering, tuple returns, disabled equivalence and independent finite nonzero A/B gradients.",
+    "decoupled_gdn_conversion_and_real_checkpoint": "Passed 121/121 model-bridge tests in the GB10 venv. Real shared adapter SHA256 629d853f8049f3beb7aa23e33ec863db700cb8e2156f98f60b49cfeb32e19261 passed strict key/shape/BF16/rank/alpha/paired-A validation and exact 992-tensor round trip through 608 native parameters (PP 210/200/198). All 48 QKVZ versus BA A pairs are independent. Aggregate evidence: logs/verl/q38-real-shared-adapter-roundtrip.json; validator: logs/verl/validate_real_q38_adapter.py.",
+    "peft_default_and_verl_integration_regression": "Passed 106 Bridge PEFT utility tests (1 skip) and 19 verl Megatron LoRA CPU integration tests after the decoupled-GDN changes. Existing fused/default behavior remains covered.",
+    "msswift_hf_export_preparation": "Added a three-node PP3 native mcore-to-HF adapter export stage before public evaluation, with fail-closed rank/alpha/992-BF16-tensor validation. Shell syntax, all three worker copies and argument-only PRINT_ONLY rendering passed; the metadata validator passed against the real 992-tensor shared SFT adapter. A trained checkpoint-500 export is not yet available, so distributed export itself remains runtime-unvalidated."
+  },
+  "compatibility_boundaries": [
+    "transformers 5.22.2 exceeds verl setup.py <5.19; import/config tests pass but training compatibility is unverified.",
+    "torch 2.15.0a0 and vLLM 0.31.0 differ from the current verl lock; no second torch/CUDA wheel stack is installed in the venv.",
+    "Megatron-Bridge declares Core submodule d6679f488a4091ed5fd2622cc3aadf08bb402569; this custom environment uses independently pinned fa4e739c04bc6b628d716d1d5dc980b65e94bf5e, which provides the required interface and passes imports.",
+    "Megatron-Core 0.20 distribution metadata remains in NGC but source loading is explicitly overridden to the independent Megatron-LM commit.",
+    "verl recipe submodule is optional and remains uninitialized after network timeouts.",
+    "Three-node Ray CPU execution, standalone vLLM generation, fresh-LoRA Megatron PP3 training and adapter-only reload are validated. Shared-SFT decoupled-GDN conversion, required tower/connector synchronization, full-base synchronization, save/resume, matched long runs, 70B+ training and async runs remain unverified.",
+    "Installed flash-linear-attention is 0.4.2, below verl 0.5.2 and Megatron-LM 0.5.1 declarations; existing ms-swift uses the same installed stack, but verl/Megatron GDN training still requires GPU validation."
+  ],
+  "next_gate": "Strict real-adapter conversion and CPU round trip have passed. Synchronize the validated sources to all nodes; when the ms-swift control releases the GPUs, run actual shared-adapter PP3 import/export, rollout tensor equivalence and native save/resume before the verl long arm.",
+  "file_hashes": {
+    "bootstrap": "301822d99aef1935f710e4a4f3d410a3f8058a43a658552428619bcc53afa3fd",
+    "reward_adapter": "ef26aa1dd68fd58aae145f3a883d06ea994e86af4980563a837604cdf59f72b3",
+    "data_converter": "273a00ebac9a1d8c7259d74a5ac210248db0554d56d0c8f90b77f997fa61e83d",
+    "q38_27b_c1_pp3_launcher": "ad14ad72bc71dcee653aab7dc1b34b184a5bc74e3e47b5e9214362befa7a5330",
+    "verl_engine_workers": "849b5c4b5e867756f9382933d5f14d2b5f1e1b5cf1de9aa25e3020783a44cf5e",
+    "q38_pp3_watchdog": "3c7aeefe6b1a2165557760d305a5872074c3ff04c12ae1ef1a4188c8718dd286",
+    "q38_pp3_overnight_driver": "18e2e88c0d2f2a7658c4dac74a5ea60c607d2e3bbb5c4f5dd837389727c63d47",
+    "q38_pp3_eval_and_compare": "3844029c00ae8bbf7df8a95a9e7f8c84e01eeac43e5e454a0ddfc2d53f1276a9",
+    "q38_mg_export_adapter_worker": "e6a9b9cf83aa1b3bb6d913fd3b13470ed6769732b0caa9f91b8321e33598977d",
+    "q38_mg_export_adapter_driver": "f114ea875c7ad3ea84230ddccee9cdc57f46d8195e7897168f8aec7be947088c",
+    "ray_master_node_id_patch": "4389ef019e05dac636a5724a98805fb68e681bff682f91e1044bf0581cc45852",
+    "ray_socket_ifname_patch": "6407d7565e7646c354598ff57a4db00ab9ebdcfb7611ab8f02e22df942c56dff",
+    "ray_cluster_control": "87ed9248903391501423e98136b43929824ad2e5fe3c642d67f271e26c13377b",
+    "ray_workergroup_smoke": "a7e98e29f97aa6f9147ceff9082839022709499891dda5e2e9ff7aa4e4d80279",
+    "megatron_core_native_checkpoint_patch": "87183b0df85a112dbd566b89db49eab8641eea3a97b0e0f45870a0ddd892fb0f",
+    "megatron_bridge_new_core_ddp_layout_patch": "4120cdf99a7a1a579adf1f0093d7113ee14eeed7c6581183afddd0088f939b7d",
+    "verl_new_core_unwrap_patch": "bf5b4cef9ae1e49237ec271d44d60f1f88faf58ead8a46b879eb41f4cff5df29",
+    "verl_megatron_utils": "e313e58c745f83643138e6c2818f1b218945adcdeab694240e0b8589e3929bc8",
+    "verl_vllm_parameter_alias_patch": "c89b8826a79892862c6b103dfe46ef6bd4f523107bc3c34ba06bc56313718d45",
+    "verl_vllm_quant_patch": "bb55e4d8a3fabc5cbe82b7be2d2752596650d27a43235d72435c9ee7054ba347",
+    "verl_vllm_integrated_sleep_patch": "4feea8d30914e31adbf1729214a6a6ca2abd4f04bb8427ce59f049a4206b5d41",
+    "verl_vllm_utils": "a02659ced56deffbd1ac03e5ff3e739d7e11a273dde71c196efeaff4738c67bb",
+    "verl_rollout_first_init_patch": "bb294389b480e2c1f932401325c3a9ad6cc1865f88d586e66da6b4c4902d25c3",
+    "verl_megatron_init_memory_log_patch": "e6e9d10e93de89990f20fdba6b0ff845ebf23885f9dcc9c25a332de8eccce7e0",
+    "verl_trainer_base": "6252fde3b8dbd55d33f639fbb17a429faeea79762b281bcd26c0bb7c91a6aff7",
+    "verl_streaming_dataloader": "b5599ad83d474949e77de72a14fbfba9caeb77c86543376a3ac2bd20d750a1b2",
+    "bridge_decoupled_gdn_lora": "0451684df7a038dfcf8490bc28d23388069ab434051b4bc4a08804801634c658",
+    "bridge_decoupled_gdn_auto_import": "1a65f6763f505372cf2379effa1628fb9b1b43f6607c39f6859907871663e402",
+    "bridge_decoupled_gdn_param_mapping": "cc43e8c67d35fc0065336e604a782eb0076e4d033a5a1dec44c09e4576d0595d",
+    "bridge_decoupled_gdn_peft_bridge": "086ab4cec41e3532f0769672557c2ffc90b8d20390b28ea096c5bc7a92126934",
+    "q38_vllm_server_flags_probe": "5daea21e01ea442830cd73133d8763cd10fb5f218a9d1024aa86124efdf17770"
+  },
+  "current_target": {
+    "model": "/opt/models/Qwen3.8-27B-FP8",
+    "parallelism": "PP3 TP1 CP1 on three GB10 nodes",
+    "recipe": "C1 algorithmic parameters with shared 27B SFT init",
+    "protocol": "rl/verl/experiments/q38-27b-c1-pp3-parity-protocol.json"
+  },
+  "source_patches": {
+    "ray_master_node_id": {
+      "path": "rl/verl/patches/ray-master-node-id.patch",
+      "target": "verl/verl/single_controller/ray/base.py",
+      "sha256": "4389ef019e05dac636a5724a98805fb68e681bff682f91e1044bf0581cc45852",
+      "reason": "Placement-group task returned loopback from ray.util.get_node_ip_address; resolve NodeManagerAddress by runtime NodeID."
+    },
+    "ray_socket_ifname": {
+      "path": "rl/verl/patches/ray-socket-ifname.patch",
+      "targets": [
+        "verl/verl/single_controller/base/worker.py",
+        "verl/verl/utils/distributed/net_utils.py"
+      ],
+      "sha256": "6407d7565e7646c354598ff57a4db00ab9ebdcfb7611ab8f02e22df942c56dff",
+      "reason": "Container hostnames resolve to loopback and Ray IPs use different interfaces per node; configure Gloo/NCCL from each actor Ray NodeManagerAddress."
+    },
+    "megatron_core_native_checkpoint": {
+      "path": "rl/verl/patches/megatron-core-native-checkpoint.patch",
+      "target": "verl/verl/workers/engine/megatron/patch/mcore_patch.py",
+      "sha256": "87183b0df85a112dbd566b89db49eab8641eea3a97b0e0f45870a0ddd892fb0f",
+      "reason": "Current Core moved checkpointing and owns new autocast/RNG state; preserve native backward instead of applying legacy private-API patch."
+    },
+    "megatron_bridge_new_core_ddp_layout": {
+      "path": "rl/verl/patches/megatron-bridge-new-core-ddp-layout.patch",
+      "target": "Megatron-Bridge/src/megatron/bridge/models/model_provider.py",
+      "sha256": "4120cdf99a7a1a579adf1f0093d7113ee14eeed7c6581183afddd0088f939b7d",
+      "reason": "Map Bridge boolean compact/padded selection to current Core layer_wise_param_layout string API."
+    },
+    "verl_new_core_unwrap": {
+      "path": "rl/verl/patches/verl-new-core-unwrap.patch",
+      "target": "verl/verl/workers/engine/megatron/utils/megatron_utils.py",
+      "sha256": "bf5b4cef9ae1e49237ec271d44d60f1f88faf58ead8a46b879eb41f4cff5df29",
+      "reason": "Filter current Core FSDP factory functions from isinstance checks in unwrap and training hooks."
+    },
+    "verl_vllm_parameter_alias": {
+      "path": "rl/verl/patches/verl-vllm-parameter-alias.patch",
+      "target": "verl/verl/workers/rollout/vllm/patch/quant_patch.py",
+      "sha256": "c89b8826a79892862c6b103dfe46ef6bd4f523107bc3c34ba06bc56313718d45",
+      "reason": "Provide move_parameter alias semantics when current vLLM exposes only replace_parameter; preserve reloadable checkpoint/kernel parameter identity."
+    },
+    "verl_vllm_integrated_sleep": {
+      "path": "rl/verl/patches/verl-vllm-integrated-sleep.patch",
+      "target": "verl/verl/workers/rollout/vllm/utils/vllm_utils.py",
+      "sha256": "4feea8d30914e31adbf1729214a6a6ca2abd4f04bb8427ce59f049a4206b5d41",
+      "reason": "On integrated GPUs, level-1 sleep backs weights into the same physical CPU/GPU pool; ignore only vLLM's exact post-sleep free-memory assertion after sleep completes."
+    },
+    "verl_rollout_first_init": {
+      "path": "rl/verl/patches/verl-rollout-first-init.patch",
+      "target": "verl/verl/trainer/ppo/v1/trainer_base.py",
+      "sha256": "bb294389b480e2c1f932401325c3a9ad6cc1865f88d586e66da6b4c4902d25c3",
+      "reason": "Opt-in rollout-first initialization and sleep to avoid overlapping actor and rollout load peaks on unified-memory systems."
+    },
+    "verl_megatron_init_memory_log": {
+      "path": "rl/verl/patches/verl-megatron-init-memory-log.patch",
+      "target": "verl/verl/workers/engine/megatron/transformer_impl.py",
+      "sha256": "e6e9d10e93de89990f20fdba6b0ff845ebf23885f9dcc9c25a332de8eccce7e0",
+      "reason": "Log post-offload GPU allocated/reserved/unified usage on every PP rank for initialization diagnostics."
+    }
+  }
+}

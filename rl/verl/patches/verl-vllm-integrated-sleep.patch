@@ -1,0 +1,69 @@
+diff --git a/tests/workers/rollout/test_vllm_weight_update_utils_on_cpu.py b/tests/workers/rollout/test_vllm_weight_update_utils_on_cpu.py
+index 3dcb9803..6d28483d 100644
+--- a/tests/workers/rollout/test_vllm_weight_update_utils_on_cpu.py
++++ b/tests/workers/rollout/test_vllm_weight_update_utils_on_cpu.py
+@@ -579,10 +579,13 @@ def _make_engram_worker(
+     *,
+     load_format: str = "dummy",
+     architecture: str = "Qwen4ExpForConditionalGeneration",
++    sleep_assertion: bool = False,
+ ):
+     class _BaseWorker:
+         def sleep(self, level: int = 1):
+             self.sleep_levels.append(level)
++            if sleep_assertion:
++                raise AssertionError("Memory usage increased after sleeping.")
+             return level
+ 
+     class _ComposedWorker(_BaseWorker, vLLMColocateWorkerExtension):
+@@ -626,6 +629,25 @@ def test_engram_model_architectures_enable_weight_tracking(tmp_path, architectur
+     assert worker._is_engram_model is True
+ 
+ 
++@pytest.mark.parametrize("is_integrated", [False, True])
++def test_sleep_memory_assertion_only_ignored_on_integrated_gpu(monkeypatch, tmp_path, is_integrated):
++    worker = _make_engram_worker(_FakeEngramRolloutModel(), tmp_path, sleep_assertion=True)
++    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
++    monkeypatch.setattr(torch.cuda, "current_device", lambda: 0)
++    monkeypatch.setattr(
++        torch.cuda,
++        "get_device_properties",
++        lambda _device: types.SimpleNamespace(is_integrated=is_integrated),
++    )
++
++    if is_integrated:
++        assert worker.sleep(level=1) is None
++    else:
++        with pytest.raises(AssertionError, match="Memory usage increased after sleeping"):
++            worker.sleep(level=1)
++    assert worker.sleep_levels == [1]
++
++
+ def test_non_engram_model_skips_name_matching_and_parameter_scan(monkeypatch, tmp_path):
+     _install_fake_reload(monkeypatch, [])
+ 
+diff --git a/verl/workers/rollout/vllm/utils/vllm_utils.py b/verl/workers/rollout/vllm/utils/vllm_utils.py
+index 4db4ff16..7d75cef7 100644
+--- a/verl/workers/rollout/vllm/utils/vllm_utils.py
++++ b/verl/workers/rollout/vllm/utils/vllm_utils.py
+@@ -248,7 +248,19 @@ class vLLMColocateWorkerExtension:
+             @functools.wraps(orig_sleep)
+             def _sleep_with_engram_tracking(self, level: int = 1, *args, **sleep_kwargs):
+                 engram_reset = self._is_engram_model and level == 2 and self._has_unpreserved_device_engram()
+-                result = orig_sleep(self, level, *args, **sleep_kwargs)
++                try:
++                    result = orig_sleep(self, level, *args, **sleep_kwargs)
++                except AssertionError as exc:
++                    # On integrated GPUs, level-1 sleep backs weights up to CPU memory in the
++                    # same physical pool.  The backup can reduce free memory even though the
++                    # device allocations were released correctly, invalidating vLLM's assertion.
++                    is_integrated = torch.cuda.is_available() and getattr(
++                        torch.cuda.get_device_properties(torch.cuda.current_device()), "is_integrated", False
++                    )
++                    if str(exc) != "Memory usage increased after sleeping." or not is_integrated:
++                        raise
++                    logger.warning("Ignoring unified-memory sleep accounting assertion on integrated GPU")
++                    result = None
+                 if engram_reset:
+                     self._engram_weights_loaded = False
+                 return result

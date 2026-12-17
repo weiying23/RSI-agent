@@ -1,0 +1,35 @@
+diff --git a/verl/workers/engine/megatron/utils/megatron_utils.py b/verl/workers/engine/megatron/utils/megatron_utils.py
+index 22dcb1c7..bc4b8bb5 100644
+--- a/verl/workers/engine/megatron/utils/megatron_utils.py
++++ b/verl/workers/engine/megatron/utils/megatron_utils.py
+@@ -389,7 +389,11 @@ try:
+     from megatron.core.distributed.fsdp.mcore_fsdp_adapter import FullyShardedDataParallel as _MegatronFSDP
+     from megatron.core.distributed.fsdp.src.megatron_fsdp.megatron_fsdp import MegatronFSDP
+ 
+-    ALL_MODULE_WRAPPER_CLASSNAMES = (DDP, Float16Module, _MegatronFSDP, MegatronFSDP)
++    # New Core exposes the legacy FSDP adapter as a factory function rather
++    # than a class; keep only actual classes for isinstance-based unwrapping.
++    ALL_MODULE_WRAPPER_CLASSNAMES = tuple(
++        cls for cls in (DDP, Float16Module, _MegatronFSDP, MegatronFSDP) if isinstance(cls, type)
++    )
+ except ImportError:
+     ALL_MODULE_WRAPPER_CLASSNAMES = (DDP, Float16Module)
+ 
+@@ -1102,6 +1106,8 @@ def register_megatron_training_hooks(model: list[torch.nn.Module], optimizer):
+     except ImportError:
+         megatron_FSDP = DDP
+ 
++    fsdp_or_ddp_types = tuple(cls for cls in (megatron_FSDP, DDP) if isinstance(cls, type))
++
+     finalize_fn = _get_megatron_grad_finalizer(model)
+ 
+     # register some callbacks for megatron training, following https://github.com/NVIDIA/Megatron-LM/blob/core_v0.15.0rc7/megatron/training/training.py#L2039-L2057
+@@ -1115,7 +1121,7 @@ def register_megatron_training_hooks(model: list[torch.nn.Module], optimizer):
+         align_grad_reduce = True  # default to True, seldom to be false
+         align_param_gather = getattr(one_model.ddp_config, "align_param_gather", False)
+ 
+-        if isinstance(model[0], megatron_FSDP | DDP) and overlap_grad_reduce:
++        if isinstance(model[0], fsdp_or_ddp_types) and overlap_grad_reduce:
+             assert config.no_sync_func is None, (
+                 "When overlap_grad_reduce is True, config.no_sync_func must be None; "
+                 "a custom no_sync_func is not supported when overlapping grad-reduce"

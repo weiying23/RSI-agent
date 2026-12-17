@@ -1,0 +1,52 @@
+diff --git a/verl/single_controller/base/worker.py b/verl/single_controller/base/worker.py
+index 66854c5e..643e2a0a 100644
+--- a/verl/single_controller/base/worker.py
++++ b/verl/single_controller/base/worker.py
+@@ -189,6 +189,9 @@ class Worker(WorkerHelper):
+         # it is executed remotely
+         import os
+ 
++        from verl.utils.distributed.net_utils import configure_ray_socket_ifname
++
++        configure_ray_socket_ifname()
+         self._setup_env_cuda_visible_devices()
+ 
+         world_size = int(os.environ["WORLD_SIZE"])
+diff --git a/verl/utils/distributed/net_utils.py b/verl/utils/distributed/net_utils.py
+index 0c6ee35d..5588654c 100644
+--- a/verl/utils/distributed/net_utils.py
++++ b/verl/utils/distributed/net_utils.py
+@@ -28,6 +28,33 @@ import ipaddress
+ import socket
+ 
+ 
++def configure_ray_socket_ifname() -> str | None:
++    """Select the interface owning this Ray node's address for Gloo and NCCL.
++
++    Container hostnames can resolve to loopback, and multi-homed nodes need not
++    use the same interface name. Inherited interface settings are corrected to
++    the interface that owns the Ray node manager address.
++    """
++    import os
++
++    import psutil
++    import ray
++
++    if not ray.is_initialized():
++        return None
++    node_id = ray.get_runtime_context().get_node_id()
++    node_ip = next((node["NodeManagerAddress"] for node in ray.nodes() if node["NodeID"] == node_id), None)
++    if node_ip is None:
++        return None
++    for ifname, addresses in psutil.net_if_addrs().items():
++        for address in addresses:
++            if address.family in (socket.AF_INET, socket.AF_INET6) and address.address.split("%")[0] == node_ip:
++                os.environ["GLOO_SOCKET_IFNAME"] = ifname
++                os.environ["NCCL_SOCKET_IFNAME"] = ifname
++                return ifname
++    return None
++
++
+ def is_ipv4(ip_str: str) -> bool:
+     """
+     Check if the given string is an IPv4 address

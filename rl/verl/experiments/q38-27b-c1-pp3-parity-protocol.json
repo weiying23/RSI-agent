@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-12",
+  "objective": "Run the existing Qwen3.8-27B-FP8 with verl and ms-swift under the C1 algorithmic recipe, then compare training diagnostics and open-dataset evaluation.",
+  "status": {
+    "filter_public_evaluation": "complete_gsm8k_avg_0.830427_math500_len1536_avg_0.608",
+    "verl_environment_sync": "node2_and_node3_complete",
+    "verl_pp3_smoke": "passed_two_steps_exit0_fresh_lora_resident_vllm_u028_infrastructure_only_not_parity",
+    "msswift_matched_control": "running_fresh_after_timeout_fix_shared_sft_pp3_watchdog_enabled_previous_run_step1_passed",
+    "cross_backend_public_evaluation": "not_started",
+    "ray_cluster": "three_nodes_started_cpu_node_affinity_smoke_passed",
+    "standalone_vllm_fp8_lora_smoke": "passed_native_fp8_lora_generation_and_sleep_wake",
+    "ray_master_address_patch": "three_node_nodeid_manager_address_smoke_passed",
+    "ray_socket_ifname_patch": "three_node_workergroup_gloo_allreduce_passed",
+    "initial_adapter_public_evaluation": "pending_user_paused_for_pp3_no_metrics",
+    "shared_sft_adapter_verl_load": "real_992_tensor_bf16_roundtrip_passed_pp3_runtime_validation_pending",
+    "verl_bounded_dynamic_sampling": "implemented_133_focused_tests_passed_dual_cursor_checkpoint_fail_closed",
+    "dummy_full_base_sync": "stopped_host_oom_node2_117.22GiB_of_121.69GiB_before_any_training_step",
+    "auto_base_util040": "failed_host_oom_node1_116.12GiB_of_121.69GiB_after_fp8_load_before_training_step",
+    "vllm_u030_sleep_wake_probe": "passed_node1_native_fp8_verl_extension_14950_kv_tokens",
+    "auto_base_util030": "failed_host_oom_node1_116.22GiB_during_fp8_model_load_before_kv_or_training",
+    "memdiag2": "failed_host_oom_after_fp8_load_actor_torch_gpu_offload_confirmed",
+    "rollout_first": "failed_host_oom_during_rollout_init_before_actor_init_zero_steps",
+    "memory_root_cause": "expandable_segments_and_sleep_wake_unified_memory_pressure_resolved_by_allocator_removal_resident_vllm_and_training_offload_two_step_passed"
+  },
+  "shared_model_and_initialization": {
+    "base_model": "/opt/models/Qwen3.8-27B-FP8",
+    "initial_adapter": "output/q38-mg-sft-20261204-054307/v0-20261204-134317/checkpoint-1",
+    "note": "This is the 27B shared SFT adapter, not the incompatible 3B C1@400 adapter."
+  },
+  "c1_algorithmic_recipe": {
+    "reward": "binary correct=1, wrong/unparseable=0 through rsi.grade.grade_one",
+    "dataset": "rsi-q38/train-pool-v2.jsonl; 1410 train-only questions",
+    "dynamic_sampling": true,
+    "dynamic_sampling_max_refills": 3,
+    "dynamic_sampling_fallback": "After three refill batches, train on the original batch including zero-variance groups; refills use an independent same-seed iterator.",
+    "scheduled_steps": 500,
+    "save_steps": 100,
+    "group_size": 3,
+    "global_batch_size": 3,
+    "steps_per_generation": 1,
+    "learning_rate": 1e-05,
+    "lr_schedule": "constant",
+    "weight_decay": 0.0,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.95,
+    "adam_epsilon": 1e-08,
+    "loss_aggregation": "seq-mean-token-mean",
+    "grpo_advantage_epsilon": 0.0001,
+    "dual_clip": false,
+    "kl_beta": 0,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_total_length": 1024,
+    "max_completion_length": 768,
+    "seed": 42,
+    "enable_thinking": false,
+    "verl_batch_mapping": "train_batch_size=1 accepted prompt group, rollout.n=3, ppo_mini_batch_size=1; matches ms-swift global_batch_size=3 and generation_batch_size=3"
+  },
+  "model_specific_recipe": {
+    "parallelism": "Actor Megatron PP=3, TP=1, CP=1 with 22/21/21 HF blocks; three independent TP=1 vLLM replicas",
+    "pipeline_first_layers": 22,
+    "lora": "rank=8, alpha=32, dropout=0, all-linear, bf16 adapters",
+    "precision": "verl imports native FP8 checkpoint to BF16 for LoRA training; vLLM retains native FP8 base with BF16 adapters. TE-FP8 training is not in the baseline.",
+    "offload": "match existing model/optimizer/bridge offload where supported"
+  },
+  "execution_order": [
+    "Environment, standalone FP8+LoRA, three-node communication and two-step fresh-LoRA PP3 infrastructure validation are complete; the smoke used SAVE_FREQ=-1 and is not parity evidence.",
+    "Run the matched 500-step ms-swift control on the three nodes while implementing and CPU-testing strict shared-SFT decoupled-GDN conversion for verl.",
+    "After the control releases the nodes, validate verl shared-adapter PP3 synchronization and native checkpoint save/resume, then run its 500-step arm with automatic resume.",
+    "Keep training arms sequential on the same three nodes; the ten-minute watchdog records status and restarts failed stages without changing model, data, reward or sampling settings.",
+    "Evaluate both matched 27B adapters on GSM8K and MATH-500 with the same frozen prompts, graders, generation budgets, seeds and repetitions, then compute paired statistics, token cost and output agreement."
+  ],
+  "comparison_protocol": {
+    "training": "Compare reward, loss, gradient norm, nonzero updates, dynamic-sampling rejection, accepted lengths, wall time and available token accounting. Do not require bitwise-identical trajectories across different backend kernels and RNG streams.",
+    "public": "GSM8K 1319 x 3 at 768 tokens and MATH-500 500 x 3 at 1536 tokens; enable_thinking=false to match C1; report paired avg/pass deltas, bootstrap CI, rep0 McNemar, C/T/F/W, token cost and output agreement.",
+    "raw_data_policy": "Raw responses stay outside git; only hashes and aggregate metrics enter results.",
+    "consistency_definition": "Statistical and behavioral agreement under a declared backend comparison, not exact floating-point or verbatim-generation equality.",
+    "initial_adapter_public_script": "rl/scripts/eval_q38_27b_public.sh",
+    "paired_public_script": "rl/scripts/compare_paired_evals.py",
+    "token_cost_and_agreement_script": "rl/scripts/analyze_eval_cost.py",
+    "training_diagnostic_script": "rl/verl/scripts/compare_q38_pp3_training.py",
+    "overnight_driver": "rl/verl/scripts/run_q38_27b_pp3_overnight_driver.sh",
+    "watchdog": "rl/verl/scripts/watchdog_q38_27b_pp3.sh"
+  },
+  "claim_limits": [
+    "The historical 3B C1 score is not a same-model baseline for a 27B verl run.",
+    "The historical 27B GRPO-80 arm used 80 hard questions, G=6 and thinking=true, so it is not a matched C1 control.",
+    "Equal scheduled steps do not guarantee equal generated tokens or compute with dynamic sampling.",
+    "A smoke success is not evidence of full-run numerical or performance parity."
+  ],
+  "pending_tasks": [
+    {
+      "id": "current27b-public-init-nothink",
+      "status": "pending",
+      "reason": "User paused public generation to prioritize verl PP3 bring-up.",
+      "paused_utc": "20261213-042333",
+      "node1_command": "docker exec q38-mg bash /workspace/learning/RSI-agent/rl/scripts/eval_q38_27b_public.sh gsm8k",
+      "node2_command": "ssh node2 docker exec q38-mg bash /workspace/learning/RSI-agent/rl/scripts/eval_q38_27b_public.sh math500",
+      "resume_policy": "Start clean full three-rep runs; paused partial generations are not metrics.",
+      "paused_artifacts": {
+        "node1": "rsi-q38/eval/gsm8k-q38-init-nothink-h0core-k3-paused-20261213-042333",
+        "node2": "rsi-q38/eval/math500-q38-init-nothink-h0core-k3-len1536-paused-20261213-042333"
+      },
+      "protocol": "Shared 27B SFT init; enable_thinking=false; GSM8K 1319x3@768 and MATH-500 500x3@1536; frozen inputs and graders."
+    },
+    {
+      "id": "verl-shared-sft-adapter-gdn-decoupled-load",
+      "status": "pending_before_matched_pp3_run",
+      "reason": "Shared ms-swift SFT used linear_decoupled_in_proj=true. Its GDN qkvz and ba LoRA A factors differ, so a single rank-8 in_proj adapter cannot represent them; silent fused loading is forbidden.",
+      "constraint": "Preserve the exact shared SFT model behavior and document any packed representation before matched training.",
+      "evidence": "992 BF16 HF adapter tensors; QKV and FC1 fused A factors match, while GDN A factors differ as expected for decoupled qkvz/ba adapters.",
+      "research_status": "strict_conversion_and_real_checkpoint_roundtrip_complete_pp3_runtime_pending",
+      "recommended_mode": "opt-in decoupled_gdn_lora with independent rank-8 adapter_qkvz and adapter_ba under each GDN in_proj; preserve fused QKV/FC1 behavior and reject silent fused import",
+      "expected_schema": {
+        "pp0_native_tensors": 210,
+        "pp1_native_tensors": 200,
+        "pp2_native_tensors": 198,
+        "total_native_tensors": 608,
+        "total_hf_tensors": 992
+      },
+      "acceptance": "Exact 992-tensor HF round trip, independent nonzero QKVZ/BA gradients, adapter-only vLLM tensor equivalence, native optimizer/save/resume equivalence; PP3/TP1 required."
+    }
+  ],
+  "execution_notes": [
+    "2026-12-13: load_format=dummy requires initial full-base export and hit Ray host-memory OOM on node2 after actor/ref initialization. Changed PP3 launcher to load_format=auto so vLLM streams the unchanged native-FP8 base and base_sync_done=True selects adapter-only synchronization; model, LoRA, sampling and training parameters unchanged.",
+    "2026-12-13: auto/u0.40 loaded all FP8 shards but hit host OOM before rollout initialization completed. A standalone probe rejected u0.25 (-2.64 GiB KV), then passed u0.30 with 3.51 GiB KV. Reduced PP3 rollout budget to u0.30 without changing model, sampling or training volume. Added an integrated-GPU-only compatibility catch for vLLM's invalid post-sleep free-memory assertion; CPU tests passed 28/28 on all three nodes and native-FP8 sleep/wake passed on node1.",
+    "2026-12-13: auto/u0.30 still OOMed during FP8 model loading before KV allocation. Started an INFO memory-diagnostic run to capture actor offload residency rather than lowering the KV budget further. GDN adapter research recommends explicit decoupled rank-8 QKVZ/BA branches with strict HF import and exact export; implementation has not started.",
+    "2026-12-13: memdiag2 proved actor Torch GPU allocated/reserved was 0.03/0.04 GB after offload, but pre-rollout unified memory was already 52.67-65.65 GB and FP8 loading then OOMed. Added opt-in trainer.v1.init_rollout_before_actor to initialize and sleep rollout before actor construction; 88/88 setup tests passed on all three nodes, default behavior unchanged.",
+    "GDN runtime layout verified from Megatron Core: contiguous [query | key | value | z | beta | alpha] using in_proj_split_sections, not per-head [q,k,v,z,b,a] interleaving. Conversion and wrapper tests must assert explicit section indices.",
+    "2026-12-13: rollout-first job raysubmit_EtXKp2V1yC6Ay1Xq reached 66/66 FP8 shards on all replicas but OOMed on node2 at 119.04/121.69 GB before actor initialization; initialization overlap is not the sole cause. Exact standalone vLLM server-flags probe on node2 then passed init/sleep/wake with 88.3943 GiB host peak, so the next instrumented run samples per-node memory and top RSS to identify the roughly 30 GiB Ray-integrated delta.",
+    "2026-12-13: controlled node2 probe isolated the Ray runtime environment as the memory blow-up: identical vLLM settings peaked at 88.3943 GiB without it and 121.0270 GiB with PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True (plus unrelated runtime flags). Removed expandable_segments from the PP3 launcher and reran; did not disable or loosen Ray OOM monitoring.",
+    "2026-12-13: fresh-LoRA PP3 infrastructure run q38-27b-pp3-infra-fresh-lora-resident-20261213-154659 completed 2/2 steps with Ray exit code 0. Step times were 666.52s and 434.55s, gradient norms 0.4047 and 0.4464, and adapter hot updates took about two seconds. The successful lifecycle keeps vLLM resident and offloads Megatron model/optimizer around generation, matching ms-swift sleep_level=0 practice. SAVE_FREQ=-1 means checkpoint save/resume remains unvalidated; this is not matched-parity evidence.",
+    "2026-12-13: started the sequential overnight driver and ten-minute watchdog. The ms-swift matched arm was restarted before its first optimizer step after rendered arguments exposed weight_decay=0.1; the control now explicitly uses the C1 value 0.0, saves optimizer/RNG state, and aligns prefix caching, eager execution and max_num_seqs with verl.",
+    "2026-12-13: ms-swift matched run 20261213-082453 completed step 1/500 in 925.55s with the shared SFT adapter. The first accepted group had reward=1, zero reward variance, loss=0 and grad_norm=0 after the configured dynamic-sampling retry cap; this is C1 control behavior, not a completed accuracy result. verl must reproduce the retry-cap semantics before its matched arm.",
+    "2026-12-13: semantic audit exposed verl Adam beta2=0.999, global token-mean loss, unlimited dynamic refill, advantage epsilon=1e-6 and dual clipping versus the ms-swift C1 values 0.95, seq-mean-token-mean, three refills with original-batch fallback, epsilon=1e-4 and ordinary clipping. Launcher/config fixes are in place; bounded refill and independent refill-stream implementation tests are pending before the verl arm.",
+    "2026-12-13: restarted the ms-swift control before checkpoint-100 after finding its 86400s watchdog timeout would terminate the roughly 128-hour run before the first checkpoint. The new timeout is 604800s. Added opt-in native mcore_adapter/finetune=false resume discovery for future failures; dynamic refill-engine RNG/cursor exactness remains a declared resume limitation.",
+    "2026-12-13: ms-swift run 20261213-090652 verified shared SFT initialization, weight_decay=0, no_save_optim=false and no_save_rng=false in its rendered configuration, then was stopped before its first optimizer step to align the standalone rollout server's actual max_num_seqs from 4 to 3. The replacement is 20261213-091258. A separate argument-construction probe was terminated before model loading after its inherited master-port conflict; it is not training evidence and produced no checkpoint. New launches wait for master port 29500 to close before rendezvous.",
+    "2026-12-13: configurable GRPO advantage epsilon and optional dual clipping regression tests passed 28/28 together with existing core/dynamic policy-loss tests. Defaults retain epsilon=1e-6 and dual clip C=3; only the C1 launcher selects epsilon=1e-4 and clip_ratio_c=null.",
+    "2026-12-13: bounded V1 sync DAPO implementation passed 133 focused tests. It performs original plus at most three independently sourced refill batches, retains original rejected trajectories for zero-variance fallback, checkpoints both prompt cursors, and rejects incomplete/legacy bounded resume state. Unlimited default and non-sync behavior remain unchanged.",
+    "2026-12-13: opt-in LoRALinearDecoupledGDN wrapper passed 7/7 focused tests plus 4 default/custom configuration regressions in the GB10 environment. Independent QKVZ/BA forward layout, disabled equivalence and nonzero A/B gradients are covered; strict 992-tensor conversion/import/export remains the next gate.",
+    "2026-12-13: current ms-swift control run 20261213-091408 completed step 1/500 in 899.10s. The previous 091258 rollout silently selected port 8001, was rejected and automatically restarted; the current rollout uses max_num_seqs=3 on the required port 8000.",
+    "2026-12-13: strict conversion/import/export passed 121/121 model-bridge tests. The actual root-owned shared checkpoint was read successfully inside q38-mg (host permissions were not a container blocker): SHA256 629d853f8049f3beb7aa23e33ec863db700cb8e2156f98f60b49cfeb32e19261, all 992 tensors BF16, 608 native tensors with PP counts 210/200/198, 48 independent QKVZ/BA A pairs, and exact real-value round trip for every tensor. Evidence: logs/verl/q38-real-shared-adapter-roundtrip.json. Actual distributed PP3 import, rollout equivalence and native save/resume remain unvalidated.",
+    "2026-12-13: default PEFT/integration regressions passed 106 Bridge tests (1 skip) plus 19 verl CPU tests. The evaluation driver now exports the trained ms-swift native PP3 checkpoint to a dedicated HF adapter before public generation and rejects anything other than rank 8, alpha 32 and exactly 992 BF16 tensors. Export argument rendering and metadata validation passed; actual checkpoint-500 distributed export remains pending."
+  ]
+}

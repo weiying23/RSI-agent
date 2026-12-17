@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-13",
+  "objective": "Compare verl and ms-swift using Qwen2.5-3B-Instruct, the shared 3B SFT LoRA initialization, original C1, PP3/TP1 and 500 training steps; evaluate both against the frozen public sets and the shared initialization.",
+  "status": {
+    "wrong_27b_pipeline": "stopped_by_user_all_training_and_rollout_processes_killed_outputs_retained",
+    "msswift_control": "completed_historical_original_c1_500_steps_reused_after_init_data_reward_recipe_audit",
+    "verl_smoke": "passed_q25-3b-c1-pp3-verl-smoke-20261213-173216_two_steps_save_at_step2",
+    "verl_native_resume": "passed_explicit_global_step_2_to_3_with_all_ranks_and_dual_cursors_replicated",
+    "verl_matched_training": "completed_raysubmit_L6ujy58SCVmCB2Ad_500_steps_without_restart_in_4h16m31s",
+    "frozen_public_evaluation": "complete: init, ms-swift@400/@500 and verl@400/@500 GSM8K/MATH-500 avg@3 summaries and requested paired comparisons are present"
+  },
+  "model": {
+    "path": "/workspace/learning/models/Qwen2.5-3B-Instruct",
+    "model_type": "qwen2",
+    "template": "qwen2_5",
+    "num_hidden_layers": 36,
+    "hidden_size": 2048,
+    "dtype": "bfloat16"
+  },
+  "parallelism": {
+    "nodes": 3,
+    "gpus_per_node": 1,
+    "pipeline_model_parallel_size": 3,
+    "tensor_model_parallel_size": 1,
+    "context_parallel_size": 1,
+    "pipeline_layout": "Et*12|t*12|t*12L",
+    "rollout": "three single-GPU TP1 vLLM replicas"
+  },
+  "initialization": {
+    "path": "/workspace/learning/output/q38-mg-q25-sft-init-20261205-072637/v0-20261205-152647/checkpoint-1",
+    "adapter_sha256": "76e4b02ed8a58b68dc85231d098e443584d5856243264f491edba9b0cfacc2d3",
+    "hf_tensor_count": 504,
+    "dtype": "BF16",
+    "rank": 8,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "native_targets": [
+      "linear_qkv",
+      "linear_proj",
+      "linear_fc1",
+      "linear_fc2"
+    ],
+    "decoupled_gdn_lora": false,
+    "tower_connector_lora": false
+  },
+  "msswift_control": {
+    "run": "q38-mg-q25-grpo-rsi-v2-binary-20261209-075749/v0-20261209-155834",
+    "final_checkpoint": "/workspace/learning/output/q38-mg-q25-grpo-rsi-v2-binary-20261209-075749/v0-20261209-155834/checkpoint-500",
+    "final_adapter_sha256": "51a2fde0b425784bf8c868cc2b1556b9e409f186a6fe08b81ddcebe2fe4505fa",
+    "training_log": "/workspace/learning/rsi-q38/training-log-archive/q25-grpo-rsi-v2-binary-20261209-075749/logging.jsonl",
+    "training_log_sha256": "ec307d16966cf8c4f468958cb16c52cea5b2e1634a0f3c3e783a4d3f71efc398",
+    "elapsed_time": "7h 25m 17s",
+    "mean_step_seconds": 53.434318,
+    "logged_steps": 500,
+    "actual_nonzero_gradient_updates": 383,
+    "zero_gradient_steps": 117,
+    "r1_continuation_is_not_control": true
+  },
+  "recipe": {
+    "source_dataset": "/workspace/learning/rsi-q38/train-pool-v2.jsonl",
+    "source_rows": 1410,
+    "source_sha256": "547f1a144002cf423fb5f5f91b944ad80969e8e0724d98a6bf47b4400c938742",
+    "verl_parquet_sha256": "282bb726f996092b7ae707c98c1f0eb9a7ef0c6cdce22daddf7d49e3e6553406",
+    "reward": "binary rsi_grade through the shared RSI grader",
+    "steps": 500,
+    "save_every": 100,
+    "train_batch_prompts": 1,
+    "rollout_n": 3,
+    "global_response_batch": 3,
+    "ppo_mini_batch_prompts": 1,
+    "learning_rate": 1e-05,
+    "lr_schedule": "constant",
+    "warmup_steps": 0,
+    "weight_decay": 0.1,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.95,
+    "adam_epsilon": 1e-08,
+    "gradient_clip": 1.0,
+    "loss_aggregation": "seq-mean-token-mean",
+    "grpo_advantage_epsilon": 0.0001,
+    "dual_clip": false,
+    "kl": 0,
+    "entropy_coefficient": 0,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": -1,
+    "max_response_tokens": 768,
+    "verl_max_prompt_tokens": 256,
+    "actual_max_prompt_tokens": 105,
+    "prompts_over_256": 0,
+    "dynamic_sampling_max_refills": 3,
+    "dynamic_sampling_fallback": "original batch including zero-variance groups",
+    "main_seed": 42,
+    "refill_seed": "verl uses an independent iterator with seed 42; historical ms-swift uses seed 43, so exact refill trajectories are not claimed"
+  },
+  "runtime": {
+    "launcher": "RSI-agent/rl/verl/scripts/run_q25_3b_c1_pp3.sh",
+    "launcher_sha256": "a7d605fd08a366c6d3deb3f9445abf787ce0592e51cc8832623f448e27244d46",
+    "ray_cluster": "60 CPU / 3 GPU idle before smoke; RAY_memory_usage_threshold=0.99",
+    "resident_vllm": true,
+    "free_cache_engine": false,
+    "enable_sleep_mode": false,
+    "model_optimizer_offload_around_generation": true,
+    "rollout_gpu_memory_utilization": 0.3,
+    "enforce_eager": false,
+    "prefix_caching": true
+  },
+  "validation": {
+    "first_smoke_failure": "raysubmit_Yay7qxGwscKGUECE failed before training because the legacy hook treated an ordinary HF safetensors adapter as a native distributed checkpoint",
+    "hf_adapter_dispatch_fix": "HF adapter_model.safetensors now selects strict AutoBridge.load_hf_adapter for both fused QKV and decoupled GDN; native distributed adapter loading remains unchanged",
+    "focused_tests": "26/26 passed: fused/decoupled dispatch, native fallback, merge rejection, existing Megatron LoRA integration and C1 objective tests",
+    "bridge_tests_after_fused_entry_fix": "129/129 passed",
+    "real_smoke": {
+      "ray_job": "raysubmit_GvqzC61wbTRPQp7W",
+      "result": "succeeded",
+      "steps": 2,
+      "step_seconds": [
+        22.13282707100734,
+        26.163584822090343
+      ],
+      "grad_norm": [
+        0.774162769317627,
+        0.6533198356628418
+      ],
+      "adapter_sync": "all three rollout replicas synchronized before each training step",
+      "checkpoint": "global_step_2 contains model, optimizer, extra and full 504-tensor BF16 HF PEFT adapter; native rank shards exist on all three nodes",
+      "resume_data_state": "global_step_2/data.pt contains _v1_bounded_dapo_dual_cursor with separate main and dapo_refill cursors"
+    },
+    "megatron_utils_sha256": "75a38e4d170b4a122130a05854cdbfe1e81e358e681befeec3f8da943d2afc99",
+    "formal_driver_sha256": "28ee20df0d11feb0d47c35b9d20f6ae6913b3e9f22fae1e8434539585d693e78",
+    "watchdog_sha256": "0e50cf8f33a4f239e7ca1cf8d7f28825b72ba28bac505e71e694810f5c5af5db",
+    "evaluation_driver_sha256": "140831f85719ba5ee24bde6e68c62846981a12ad36186ed49eb8ec5c30e4b09b",
+    "public_eval_worker_sha256": "385109049b2baac2603dc68dff337be63079eb3fd0adff7f47b68d309a3f1bda",
+    "failed_auto_resume": {
+      "ray_job": "raysubmit_D1u2bgyvYTUUttUk",
+      "result": "job_succeeded_but_resume_validation_failed",
+      "observed": "Training Progress started at 0/3 and three new steps ran because TaskRunner moved from node3 to node1 and node1 lacked latest_checkpointed_iteration.txt",
+      "disposition": "not accepted as resume evidence; formal training remains blocked",
+      "fix": "explicit resume_path plus formal-driver discovery of the latest checkpoint complete on all three nodes"
+    },
+    "native_local_filesystem_findings": {
+      "tracker": "latest_checkpointed_iteration.txt is local to the TaskRunner node, so auto mode can miss checkpoints after rescheduling",
+      "metadata": "rank-0 .metadata is required locally by every rank",
+      "shards": "default distributed checkpoint reads are global; all __0_0/__1_0/__2_0.distcp files must be visible on every node",
+      "resolution": "mirror all nine model/optimizer/extra shards and metadata plus data.pt to all three nodes before resume",
+      "global_step_2_distcp_count_per_node": 9,
+      "global_step_2_distcp_aggregate_sha256": "f834042516eccef7f845f000e152f68e9702a5fcb76fc391dd34be591eb997bd",
+      "global_step_2_data_sha256": "4b00acecc0d9c80dce59c34d98c8218b3307d115b8e1fd59337d29bf27712820"
+    },
+    "real_native_resume": {
+      "ray_job": "raysubmit_HPRWTWmerspgRpKe",
+      "result": "succeeded",
+      "resume_from": "global_step_2",
+      "progress_initial": "2/3",
+      "progress_final": "3/3",
+      "steps_executed": 1,
+      "training_global_step": 3,
+      "grad_norm": 0.40935009717941284,
+      "step_seconds": 30.940638267900795,
+      "adapter_sync": "all three rollout replicas loaded 504 adapter tensors after resume"
+    },
+    "auto_bridge_sha256": "aba182e539d2f177dcb62a1bd53e2131a28bcd2d6e6acec416801ee1718d33a6"
+  },
+  "claim_boundaries": [
+    "The completed R1 continuation from C1 checkpoint-400 is not the original-C1 control and is excluded.",
+    "Cross-backend agreement is statistical and behavioral, not bitwise trajectory equality.",
+    "The original-C1 historical run did not save optimizer/RNG state; new verl checkpoints do, which changes resumability but not the scheduled optimization recipe.",
+    "No public example is used for training or checkpoint selection.",
+    "Public accuracy claims are reported only from completed frozen paired evaluations; no preliminary accuracy was used for training or checkpoint selection."
+  ],
+  "evaluation_plan": {
+    "early_preview": "complete: ms-swift C1@400 versus verl C1@500; unequal training steps, descriptive only",
+    "final_matched_comparison": "complete: ms-swift C1@500 versus verl C1@500; verl@400 matched comparison also complete",
+    "ms500_continuation_driver_pid": 63618,
+    "ms500_continuation_node": "node3",
+    "verl500_nodes": [
+      "node1",
+      "node2"
+    ],
+    "operator_error": "An obsolete ms@500 generation was mistakenly stopped and restarted on node3; partial outputs retained but excluded from completed-result accounting"
+  },
+  "evaluation_completion": {
+    "completed_at": "2026-12-14T05:59:29-08:00",
+    "all_generation_and_comparison_drivers_exited": true,
+    "five_minute_monitor_exited_after_all_completion_markers": true,
+    "all_three_nodes_gpu_idle_at_verification": true,
+    "accuracy_avg_at_3": {
+      "ms-swift@400": {
+        "GSM8K": 0.8043972706595905,
+        "MATH-500": 0.5753333333333334
+      },
+      "ms-swift@500": {
+        "GSM8K": 0.7811473338387667,
+        "MATH-500": 0.5646666666666667
+      },
+      "verl@400": {
+        "GSM8K": 0.7677533484963356,
+        "MATH-500": 0.528
+      },
+      "verl@500": {
+        "GSM8K": 0.7730603992923932,
+        "MATH-500": 0.552
+      }
+    },
+    "comparison_scope": "ms@400 versus verl@500 is an unequal-step best-checkpoint comparison; @400 and @500 pairs are matched-step descriptive comparisons; public sets were not used for training"
+  }
+}
